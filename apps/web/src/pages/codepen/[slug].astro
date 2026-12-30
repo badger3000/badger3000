@@ -5,7 +5,7 @@
  * context: page /codepen/[slug] · main.stage · experimentBySlugQuery ← codepen
  *
  *   Pen      the live CodePen embed, chromeless (PRO theme), the full stage
- *   Menu     coral, floating: back, full screen, pager | Code | Fork, View.
+ *   Menu     coral, floating, bottom right until it is dragged: back, full screen, pager | Code | Fork, View.
  *            Shrinks to Code while the pen is in use
  *   Drawer   the golf page's (Drawer.astro): title display 30 · excerpt · date ·
  *            tabs (the pen's own files, from CodePen's API at build time, then
@@ -103,6 +103,7 @@ const seo: SeoProps = {
     <main class="stage" id="main" data-pen-page>
       <h1 class="sr">{title}</h1>
       <div class="pen" style={`background:${gradientFor(pen.id)}`}>
+        <span class="cover-title" aria-hidden="true">{title}</span>
         {
           urls ? (
             <iframe
@@ -118,6 +119,9 @@ const seo: SeoProps = {
       </div>
 
       <nav class="menu" aria-label="Pen controls" data-pen-menu>
+        <button type="button" class="act move" aria-label="Move the menu" title="Drag to move, double-click to put it back" data-pen-move>
+          <Icon name="grip-vertical" size={16} />
+        </button>
         <a class="act square" href="/codepen" aria-label="Back to Experiments" title="Back to Experiments">
           <Icon name="arrow-left" size={17} />
         </a>
@@ -125,11 +129,11 @@ const seo: SeoProps = {
           <Icon name="maximize-2" size={16} />
         </button>
         <span class="pager">
-          <a class="act square" href={`/codepen/${previous}`} aria-label="Previous pen" title="Previous pen">
+          <a class="act square" href={`/codepen/${previous}`} rel="prev" aria-label="Previous pen" title="Previous pen">
             <Icon name="chevron-left" size={17} />
           </a>
           <span class="count">{position} of {total}</span>
-          <a class="act square" href={`/codepen/${next}`} aria-label="Next pen" title="Next pen">
+          <a class="act square" href={`/codepen/${next}`} rel="next" aria-label="Next pen" title="Next pen">
             <Icon name="chevron-right" size={17} />
           </a>
         </span>
@@ -156,7 +160,7 @@ const seo: SeoProps = {
       </nav>
     </main>
 
-    <Drawer id="source-drawer" labelledby="source-title" eyebrow="Source" closeLabel="Close source" data-pen-source>
+    <Drawer id="source-drawer" labelledby="source-title" eyebrow="Source" closeLabel="Close source" resizable data-pen-source>
       <header class="head">
         <h2 id="source-title">{title}</h2>
         <p>
@@ -283,17 +287,46 @@ const seo: SeoProps = {
   .pen {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    view-transition-name: pen-stage;
   }
   .pen iframe {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     border: 0;
+    transition: opacity 0.5s ease;
+  }
+  /* The cover's title holds the stage until the embed has loaded. */
+  .cover-title {
+    position: absolute;
+    top: 50%;
+    left: 48px;
+    max-width: min(760px, calc(100% - 96px));
+    font-family: var(--af-display), ui-serif, Georgia, serif;
+    font-size: clamp(38px, 7cqi, 72px);
+    line-height: 1.05;
+    color: var(--a-on-cover);
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 0.3s ease;
+  }
+  .pen[data-loading] iframe {
+    opacity: 0;
+    transition: none;
+  }
+  .pen[data-loading] .cover-title {
+    opacity: 1;
+    transition: none;
   }
   .no-preview {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
     margin: 0;
+    text-align: center;
     font-size: 14px;
     color: var(--a-on-cover);
   }
@@ -316,6 +349,17 @@ const seo: SeoProps = {
     /* Past its edges, so the shadow shows. */
     clip-path: inset(-48px round 18px);
     transition: clip-path var(--duration-fast) var(--ease-smooth-out);
+    view-transition-name: pen-menu;
+    /* Dragged from anywhere on it: lib/pen-menu.ts sets the transform. */
+    touch-action: none;
+    user-select: none;
+  }
+  .stage[data-moving] .menu,
+  .stage[data-moving] .menu * {
+    cursor: grabbing;
+  }
+  .stage[data-moving] iframe {
+    pointer-events: none;
   }
   .stage[data-busy] .menu {
     clip-path: inset(0 var(--clip-r) 0 var(--clip-l) round 18px);
@@ -348,6 +392,11 @@ const seo: SeoProps = {
     width: 34px;
     padding: 0;
   }
+  .menu .move {
+    width: 22px;
+    padding: 0;
+    cursor: grab;
+  }
   .menu [hidden] {
     display: none;
   }
@@ -374,7 +423,12 @@ const seo: SeoProps = {
 
   /* 680 and under: icons only, in the middle. */
   @container (max-width: 680px) {
+    .cover-title {
+      left: 24px;
+      max-width: calc(100% - 48px);
+    }
     .menu :global(.word),
+    .menu .move,
     .menu [data-pen-full] {
       display: none;
     }
