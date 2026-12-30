@@ -1,15 +1,17 @@
 ---
 /**
- * Experiments — Cutaway (`codepen`). Pen `aO5t8`.
+ * Experiments — Cutaway (`codepen`). Pens `pPu7Z` (closed), `aO5t8` (open) and
+ * the phone's `LSt51`, `I8IIQ`, `fuue0`, `vxv6l`.
  * context: page /codepen/[slug] · main.cutaway · experimentBySlugQuery ← codepen
  *
- *   Pen      the live CodePen embed, chromeless (PRO theme), left of the seam
- *   Source   title display 36 · excerpt · date · tabs (the pen's own files, from
+ *   Pen      the live CodePen embed, chromeless (PRO theme), always the full stage
+ *   Source   slides over the pen, from the right or, narrow, as a bottom sheet:
+ *            title display 36 · excerpt · date · tabs (the pen's own files, from
  *            CodePen's API at build time, then About) · Copy
- *   Menu     coral, rides the seam: back, full screen, pager | grip | Fork, View.
+ *   Menu     coral, rides the panel's edge: back, full screen, pager | grip | Fork, View.
  *            Shrinks to the grip while the pen is in use
  *
- * The pen owns the whole content section, so there is no TopBar or Footer. The
+ * The pen owns the whole content section, so there is no TopBar, Footer or phone bars. The
  * behaviour is in lib/cutaway.ts; the URLs and the source in lib/codepen.ts.
  * `penUrl` is the pen's id; when the author pasted CodePen's embed snippet
  * (`embedCode`), its user and id win, but its `<script>` is never injected.
@@ -91,12 +93,9 @@ const seo: SeoProps = {
     active="experiments"
     counts={counts}
     settings={settings}
-    mobileBar="page"
-    mobileTitle="Experiments"
-    mobileBottom="tabs"
     immersive
   >
-    <main class="cutaway" id="main" data-cutaway data-view="pen">
+    <main class="cutaway" id="main" data-cutaway data-closed="true">
       <div class="pen" style={`background:${gradientFor(pen.id)}`}>
         {
           urls ? (
@@ -113,7 +112,7 @@ const seo: SeoProps = {
       </div>
 
       <article class="panel">
-        <header class="head">
+        <header class="head" data-cutaway-head>
           <h1>{title}</h1>
           <p>
             {pen.excerpt && `${pen.excerpt} · `}
@@ -157,7 +156,7 @@ const seo: SeoProps = {
               files.length > 0 && (
                 <button type="button" class="copy" data-cutaway-copy>
                   <Icon name="copy" size={14} />
-                  <span data-label aria-live="polite">Copy</span>
+                  <span class="copy-label" data-label aria-live="polite">Copy</span>
                 </button>
               )
             }
@@ -223,16 +222,15 @@ const seo: SeoProps = {
           aria-label="Reveal the source"
           aria-valuemin="0"
           aria-valuemax="100"
-          aria-valuenow="47"
-          title="Drag to reveal the source, click to open or close"
+          aria-valuenow="0"
+          title="Drag or click to show the source"
           data-cutaway-grip
         >
-          <Icon name="move-horizontal" size={20} />
+          <Icon name="code" size={17} class="when-closed" />
+          <span class="when-closed">Code</span>
+          <Icon name="move-horizontal" size={20} class="when-open sideways" />
+          <Icon name="move-vertical" size={20} class="when-open upright" />
         </span>
-        <button type="button" class="act swap" aria-pressed="false" data-cutaway-swap>
-          <Icon name="code" size={16} />
-          Code
-        </button>
         {
           urls?.fork && (
             <ExternalLink href={urls.fork} class="act" cue={false} aria-label="Fork on CodePen">
@@ -260,9 +258,10 @@ const seo: SeoProps = {
 
 <style>
   .cutaway {
-    --seam: 53%;
+    --open: 0px;
+    --size: 47%;
     position: relative;
-    container-type: inline-size;
+    container-type: size;
     overflow: hidden;
     background: var(--a-surface);
   }
@@ -270,14 +269,9 @@ const seo: SeoProps = {
   /* ---- the running pen ---- */
   .pen {
     position: absolute;
-    inset: 0 auto 0 0;
-    z-index: 1;
+    inset: 0;
     display: grid;
     place-items: center;
-    width: var(--seam);
-    box-shadow:
-      2px 0 6px color-mix(in srgb, var(--a-scrim) 25%, transparent),
-      10px 0 36px color-mix(in srgb, var(--a-scrim) 35%, transparent);
   }
   .pen iframe {
     display: block;
@@ -286,7 +280,6 @@ const seo: SeoProps = {
     border: 0;
   }
   .cutaway[data-dragging] {
-    cursor: ew-resize;
     user-select: none;
   }
   .cutaway[data-dragging] iframe {
@@ -301,11 +294,25 @@ const seo: SeoProps = {
   /* ---- the source ---- */
   .panel {
     position: absolute;
-    inset: 0 0 0 var(--seam);
+    inset: 0 0 0 auto;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    min-width: 320px;
+    width: var(--size);
     background: var(--a-surface);
+    box-shadow:
+      -2px 0 6px color-mix(in srgb, var(--a-scrim) 25%, transparent),
+      -10px 0 36px color-mix(in srgb, var(--a-scrim) 35%, transparent);
+    transform: translateX(calc(var(--size) - var(--open)));
+  }
+  .cutaway[data-closed="true"] .panel {
+    /* its shadow would still reach into the pen */
+    box-shadow: none;
+  }
+  .cutaway[data-ready]:is(:not([data-dragging]), [data-easing]) :is(.panel, .seam, .menu) {
+    transition:
+      transform var(--duration-fast) var(--ease-smooth-out),
+      clip-path var(--duration-fast) var(--ease-smooth-out);
   }
   .head {
     padding: 32px 28px 0 32px;
@@ -457,22 +464,24 @@ const seo: SeoProps = {
   .seam {
     position: absolute;
     top: 0;
+    right: -6px;
     bottom: 0;
-    left: calc(var(--seam) - 6px);
     z-index: 2;
     width: 12px;
     background: linear-gradient(var(--a-accent-text), var(--a-accent-text)) center / 2px 100% no-repeat;
     cursor: ew-resize;
     touch-action: none;
+    transform: translateX(calc(-1 * var(--open)));
+  }
+  .cutaway[data-closed="true"] .seam {
+    pointer-events: none;
+    opacity: 0;
   }
   .menu {
     position: absolute;
+    right: 16px;
     bottom: 20px;
-    left: clamp(
-      16px,
-      calc(var(--seam) - var(--grip-x, 222px)),
-      calc(100% - var(--menu-w, 490px) - 16px)
-    );
+    transform: translate(var(--menu-x, 0px), var(--menu-y, 0px));
     z-index: 3;
     display: flex;
     align-items: center;
@@ -485,7 +494,6 @@ const seo: SeoProps = {
     color: var(--a-bg);
     /* Past its edges, so the shadow shows. */
     clip-path: inset(-48px round 18px);
-    transition: clip-path var(--duration-fast) var(--ease-smooth-out);
   }
   .cutaway[data-busy] .menu {
     clip-path: inset(0 var(--clip-r) 0 var(--clip-l) round 18px);
@@ -518,8 +526,7 @@ const seo: SeoProps = {
     width: 34px;
     padding: 0;
   }
-  .menu [hidden],
-  .menu .swap {
+  .menu [hidden] {
     display: none;
   }
   .pager {
@@ -533,66 +540,107 @@ const seo: SeoProps = {
     font-variant-numeric: tabular-nums;
   }
   .grip {
-    display: grid;
-    place-items: center;
-    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
     height: 40px;
+    padding: 0 12px;
     border-radius: 11px;
     background: var(--a-bg);
+    font-size: 13px;
+    font-weight: 600;
     color: var(--a-accent-text);
     cursor: ew-resize;
+    user-select: none;
     touch-action: none;
+  }
+  .cutaway[data-closed="true"] .grip {
+    cursor: pointer;
+  }
+  .cutaway[data-closed="false"] .grip :global(.when-closed),
+  .cutaway[data-closed="true"] .grip :global(.when-open),
+  .grip :global(.upright) {
+    display: none;
   }
   .menu .grip:focus-visible {
     outline-color: var(--a-accent-text);
     outline-offset: -5px;
   }
 
-  /* No room for both: the button swaps them. 680 is COMPACT in lib/cutaway.ts. */
+  /* The panel is a sheet from the bottom. 680 is COMPACT in lib/cutaway.ts. */
   @container (max-width: 680px) {
-    .pen {
-      width: 100%;
-      box-shadow: none;
-    }
     .panel {
-      --gutter: 16px;
-      inset: 0;
-      visibility: hidden;
-    }
-    .cutaway[data-view="code"] .panel {
-      z-index: 2;
-      visibility: visible;
+      --gutter: 20px;
+      inset: auto 0 0;
+      width: auto;
+      height: var(--size);
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -10px 36px color-mix(in srgb, var(--a-scrim) 35%, transparent);
+      transform: translateY(calc(var(--size) - var(--open)));
     }
     .head {
-      padding: 24px 16px 0;
+      /* clears the menu, which overlaps the sheet by half */
+      padding: 46px 20px 0;
+      touch-action: none;
     }
     .head h1 {
-      font-size: 30px;
+      font-size: 28px;
+    }
+    .panel-body {
+      margin-top: 8px;
     }
     .bar {
-      margin-left: 16px;
+      margin-left: 20px;
+    }
+    .tabs {
+      gap: 18px;
+    }
+    .tabs button,
+    .copy {
+      min-height: 44px;
+    }
+    .copy-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .copy {
+      justify-content: center;
+      min-width: 32px;
     }
     .about {
-      padding: 20px 16px 104px;
+      padding: 20px 20px 40px;
     }
     .seam,
-    .grip,
-    .menu :global(.word) {
+    .menu :global(.word),
+    .menu [data-cutaway-full] {
       display: none;
     }
     .menu {
       right: 0;
-      bottom: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
       left: 0;
-      gap: 2px;
+      gap: 4px;
       margin-inline: auto;
     }
-    .menu .swap {
-      display: flex;
+    .menu .square {
+      width: 38px;
     }
-    .menu .swap[aria-pressed="true"] {
-      background: var(--a-bg);
-      color: var(--a-accent-text);
+    .grip {
+      cursor: grab;
+    }
+    .cutaway[data-closed="false"] .grip {
+      min-width: 64px;
+    }
+    .grip :global(.sideways) {
+      display: none;
+    }
+    .cutaway[data-closed="false"] .grip :global(.upright) {
+      display: block;
     }
   }
 </style>

@@ -1,10 +1,14 @@
 /**
- * The seam on a pen page: drag it and the running pen gives way to its source.
+ * The source on a pen page: a panel that slides over the running pen.
  *
- * `--seam` on the stage is the pen's width. The pen is laid out at that width,
- * so it responds like a resized window and nothing in it is ever covered. In a
- * narrow stage (`COMPACT`, the same number as the container query in
- * pages/codepen/[slug].astro) there is no room for both, and a button swaps them instead.
+ * The pen always fills the stage and is never resized. In a wide stage the panel
+ * comes from the right and rests wherever it is dragged. In a narrow one
+ * (`COMPACT`, the same number as the container query in
+ * pages/codepen/[slug].astro) it is a sheet from the bottom that rests closed,
+ * half open or full. The menu rides the panel's leading edge either way.
+ *
+ * `--open` is how much of the panel shows and `--size` how big it is laid out,
+ * so closing slides it away instead of squashing it.
  *
  * While the pen is in use the menu shrinks to its handle, so it covers as little
  * of the pen as it can. It is clipped, not laid out again: the handle never
@@ -13,73 +17,113 @@
 import { island } from "./island.ts";
 
 const COMPACT = 680;
-/** Neither side is useful below this. */
+/** Wide: the narrowest useful panel, and the strip of pen a wide one leaves. */
 const MIN = 320;
-const DEFAULT = 0.53;
-const KEY = "badger-seam";
+const PEN_LEFT = 120;
+const DEFAULT = 0.47;
+/** Narrow: the half-way rest, and the strip of pen above a full sheet. */
+const HALF = 0.55;
+const PEN_ABOVE = 64;
+/** Faster than this (px/ms) on release goes on to the next rest that way. */
+const FLICK = 0.35;
+/** Half the menu's height: the sheet's edge runs through its middle. */
+const MENU_HALF = 28;
+const KEY = "badger-source";
 
-const recall = () => {
+/** Kept for the session, so a reader paging through source keeps seeing it. */
+interface Saved {
+  open: boolean;
+  /** Share of a wide stage. */
+  share: number;
+}
+const recall = (): Saved => {
   try {
-    const saved = Number(sessionStorage.getItem(KEY) ?? DEFAULT);
-    return saved > 0 && saved <= 1 ? saved : DEFAULT;
+    const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Partial<Saved> | null;
+    const share = Number(saved?.share);
+    return { open: saved?.open === true, share: share > 0 && share < 1 ? share : DEFAULT };
   } catch {
-    return DEFAULT;
+    return { open: false, share: DEFAULT };
   }
 };
-const remember = (seam: number) => {
+const remember = (saved: Saved) => {
   try {
-    sessionStorage.setItem(KEY, String(seam));
+    sessionStorage.setItem(KEY, JSON.stringify(saved));
   } catch {
-    // Private mode: the next pen opens at the default.
+    // Private mode: the next pen opens with the source closed.
   }
 };
+
+const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), Math.max(low, high));
 
 island("[data-cutaway]", (stage) => {
   const menu = stage.querySelector<HTMLElement>("[data-cutaway-menu]");
   const body = stage.querySelector<HTMLElement>("[data-cutaway-body]");
+  const head = stage.querySelector<HTMLElement>("[data-cutaway-head]");
   const grip = stage.querySelector<HTMLElement>("[data-cutaway-grip]");
   const edge = stage.querySelector<HTMLElement>("[data-cutaway-edge]");
-  const swap = stage.querySelector<HTMLElement>("[data-cutaway-swap]");
   const full = stage.querySelector<HTMLElement>("[data-cutaway-full]");
-  if (!menu || !body || !grip || !edge) return;
+  if (!menu || !body || !head || !grip || !edge) return;
 
   const off = new AbortController();
   const on = { signal: off.signal };
 
-  let seam = recall();
-  let opened = seam < 1 ? seam : DEFAULT;
-
+  const saved = recall();
   const compact = () => stage.clientWidth <= COMPACT;
-  const alone = () => document.fullscreenElement === stage;
+  /** The stage's length along the way the panel moves. */
+  const length = () => (compact() ? stage.clientHeight : stage.clientWidth);
+  const most = () => length() - (compact() ? PEN_ABOVE : PEN_LEFT);
+  /** Where the source rests when it is opened with a tap. */
+  const rest = () => (compact() ? length() * HALF : clamp(saved.share * length(), MIN, most()));
+
+  /** How much of the panel shows, in px. */
+  let open = saved.open ? rest() : 0;
+
+  /** From the handle's middle to the stage's edge, with the source closed. */
+  let reach = 0;
 
   const paint = () => {
-    const width = stage.clientWidth;
-    const shown = alone() ? 1 : seam;
-    const px = shown >= 1 ? width : Math.min(Math.max(shown * width, MIN), width - MIN);
-    stage.style.setProperty("--seam", `${px}px`);
-    stage.dataset.closed = String(px >= width);
-    grip.setAttribute("aria-valuenow", String(Math.round((1 - px / width) * 100)));
-    grip.setAttribute("aria-valuetext", px >= width ? "Source hidden" : `Source ${Math.round((1 - px / width) * 100)}% open`);
+    const small = compact();
+    stage.dataset.closed = String(open <= 0);
+    stage.style.setProperty("--open", `${open}px`);
+    stage.style.setProperty("--size", `${open > 0 ? Math.max(open, small ? length() * HALF : MIN) : rest()}px`);
     // Covered controls must not take focus.
-    body.inert = compact() ? stage.dataset.view !== "code" : px >= width;
+    body.inert = open <= 0;
 
-    menu.style.setProperty("--menu-w", `${menu.offsetWidth}px`);
-    menu.style.setProperty("--grip-x", `${grip.offsetLeft + grip.offsetWidth / 2}px`);
-    const handle = compact() && swap ? swap : grip;
-    menu.style.setProperty("--clip-l", `${handle.offsetLeft - 8}px`);
-    menu.style.setProperty("--clip-r", `${menu.offsetWidth - handle.offsetLeft - handle.offsetWidth - 8}px`);
+    const shown = Math.round((open / length()) * 100);
+    grip.setAttribute("aria-orientation", small ? "vertical" : "horizontal");
+    grip.setAttribute("aria-valuenow", String(shown));
+    grip.setAttribute("aria-valuetext", open > 0 ? `Source ${shown}% open` : "Source closed");
+
+    // The menu sits in the bottom corner (narrow: bottom middle) and is moved
+    // from there. The handle's label comes and goes above, so measure now.
+    const middle = grip.offsetLeft + grip.offsetWidth / 2;
+    const bottom = parseFloat(getComputedStyle(menu).bottom) || 0;
+    if (small) {
+      reach = bottom + MENU_HALF;
+      menu.style.setProperty("--menu-x", "0px");
+      menu.style.setProperty("--menu-y", `${-Math.max(0, open - reach)}px`);
+    } else {
+      const right = 16;
+      reach = right + menu.offsetWidth - middle;
+      const spare = stage.clientWidth - menu.offsetWidth - right * 2;
+      menu.style.setProperty("--menu-x", `${-clamp(open - reach, 0, spare)}px`);
+      menu.style.setProperty("--menu-y", "0px");
+    }
+    menu.style.setProperty("--clip-l", `${grip.offsetLeft - 8}px`);
+    menu.style.setProperty("--clip-r", `${menu.offsetWidth - grip.offsetLeft - grip.offsetWidth - 8}px`);
   };
   const set = (next: number) => {
-    const width = stage.clientWidth;
-    // Closer to the edge than a usable panel: half of that closes it.
-    seam = next * width > width - MIN / 2 ? 1 : Math.min(Math.max(next, MIN / width), 1 - MIN / width);
-    if (seam < 1) opened = seam;
+    open = clamp(next, 0, most());
     paint();
   };
-  const toggle = () => {
-    set(seam < 1 ? 1 : opened);
-    remember(seam);
+  const settle = (next: number) => {
+    set(next);
+    if (!compact() && open > 0) saved.share = open / length();
+    saved.open = open > 0;
+    remember(saved);
   };
+  const toggle = () => settle(open > 0 ? 0 : rest());
+  const stops = () => [0, length() * HALF, most()];
 
   // --- shrink while the pen is in use ---
   const pen = stage.querySelector<HTMLIFrameElement>("iframe");
@@ -110,27 +154,61 @@ island("[data-cutaway]", (stage) => {
   addEventListener("focus", grow, on);
 
   // --- drag ---
-  let from: { x: number; seam: number; moved: boolean; shrunk: boolean } | undefined;
-  for (const handle of [grip, edge]) {
+  let from: { at: number; open: number; moved: boolean; shrunk: boolean } | undefined;
+  /** The last two moves, for a flick. */
+  let trail: { at: number; time: number }[] = [];
+  let easing: ReturnType<typeof setTimeout> | undefined;
+  /** Grows as the pointer moves the way the panel opens. */
+  const along = (event: PointerEvent) => -(compact() ? event.clientY : event.clientX);
+
+  for (const handle of [grip, edge, head]) {
     handle.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      from = { x: event.clientX, seam: seam * stage.clientWidth, moved: false, shrunk: stage.dataset.busy === "true" };
+      // The heading drags a sheet; beside the pen it is text to select.
+      if (event.button !== 0 || (handle === head && !compact())) return;
+      from = {
+        at: along(event),
+        open: open > 0 ? open : reach,
+        moved: false,
+        shrunk: stage.dataset.busy === "true",
+      };
+      trail = [];
       handle.setPointerCapture(event.pointerId);
       // The iframe would swallow the moves otherwise.
       stage.dataset.dragging = "true";
+      if (open <= 0) {
+        // The panel has to catch up with the handle once: ease that, then track.
+        stage.dataset.easing = "true";
+        easing = setTimeout(() => delete stage.dataset.easing, 250);
+      }
     }, on);
+    // A mouse press would also start selecting text, and the next drag would
+    // then drag that text instead of the panel.
+    if (handle !== head) handle.addEventListener("mousedown", (event) => event.preventDefault(), on);
     handle.addEventListener("pointermove", (event) => {
       if (!from) return;
-      const dx = event.clientX - from.x;
-      if (Math.abs(dx) > 3) from.moved = true;
-      if (from.moved) set((from.seam + dx) / stage.clientWidth);
+      const moved = along(event) - from.at;
+      if (Math.abs(moved) > 4) from.moved = true;
+      trail = [...trail.slice(-1), { at: along(event), time: event.timeStamp }];
+      if (from.moved) set(from.open + moved);
     }, on);
     const end = (event: PointerEvent) => {
       if (!from) return;
       const { moved, shrunk } = from;
       from = undefined;
+      clearTimeout(easing);
       delete stage.dataset.dragging;
-      if (moved) remember(seam);
+      delete stage.dataset.easing;
+      if (moved) {
+        if (compact()) {
+          const [a, b] = trail;
+          // A pause before letting go is not a flick.
+          const speed = a && b && b.time > a.time && event.timeStamp - b.time < 80 ? (b.at - a.at) / (b.time - a.time) : 0;
+          if (Math.abs(speed) > FLICK) step(speed > 0 ? 1 : -1);
+          else settle(stops().reduce((best, stop) => (Math.abs(stop - open) < Math.abs(best - open) ? stop : best)));
+        } else {
+          settle(open < MIN * 0.75 ? 0 : Math.max(open, MIN));
+        }
+      }
       // A tap on the shrunken menu only brings it back.
       else if (shrunk) grow();
       else if (handle === grip && event.type === "pointerup") toggle();
@@ -140,14 +218,23 @@ island("[data-cutaway]", (stage) => {
   }
 
   // --- keyboard ---
+  const step = (direction: 1 | -1) => {
+    if (compact()) {
+      const at = stops();
+      settle(direction > 0 ? (at.find((stop) => stop > open + 1) ?? open) : (at.findLast((stop) => stop < open - 1) ?? 0));
+    } else {
+      const next = open + direction * length() * 0.04;
+      settle(next < MIN ? (direction > 0 ? MIN : 0) : next);
+    }
+  };
   grip.addEventListener("keydown", (event) => {
-    const step = 0.04;
-    const max = 1 - MIN / stage.clientWidth;
     const moves: Record<string, () => void> = {
-      ArrowLeft: () => set(Math.min(seam, max + step) - step),
-      ArrowRight: () => set(seam + step),
-      Home: () => set(1),
-      End: () => set(0),
+      ArrowLeft: () => step(1),
+      ArrowUp: () => step(1),
+      ArrowRight: () => step(-1),
+      ArrowDown: () => step(-1),
+      Home: () => settle(0),
+      End: () => settle(most()),
       Enter: toggle,
       " ": toggle,
     };
@@ -155,27 +242,18 @@ island("[data-cutaway]", (stage) => {
     if (!move) return;
     event.preventDefault();
     move();
-    remember(seam);
-  }, on);
-
-  // --- compact: one or the other ---
-  swap?.addEventListener("click", () => {
-    const code = stage.dataset.view !== "code";
-    stage.dataset.view = code ? "code" : "pen";
-    swap.setAttribute("aria-pressed", String(code));
-    grow();
-    paint();
   }, on);
 
   // --- full screen ---
   if (full && document.fullscreenEnabled) {
+    const alone = () => document.fullscreenElement === stage;
     full.hidden = false;
     full.addEventListener("click", () => {
       void (alone() ? document.exitFullscreen() : stage.requestFullscreen()).catch(() => {});
     }, on);
     document.addEventListener("fullscreenchange", () => {
       full.setAttribute("aria-pressed", String(alone()));
-      paint();
+      if (alone()) set(0);
     }, on);
   }
 
@@ -220,15 +298,31 @@ island("[data-cutaway]", (stage) => {
     navigator.clipboard.writeText(code).then(() => say("Copied"), () => say("Copy failed"));
   }, on);
 
-  const observer = new ResizeObserver(paint);
+  // A new stage size (rotation, window, fonts) keeps the source open or closed,
+  // at the rest that fits the new shape.
+  let was = { small: compact(), length: length() };
+  const observer = new ResizeObserver(() => {
+    if (from) return;
+    const now = { small: compact(), length: length() };
+    if (open > 0 && (now.small !== was.small || now.length !== was.length)) {
+      const wasFull = was.small && now.small && open > was.length * HALF + 1;
+      open = wasFull ? most() : rest();
+    }
+    was = now;
+    paint();
+  });
   observer.observe(stage);
   observer.observe(menu);
   paint();
+  // Nothing slides on the first paint.
+  const ready = requestAnimationFrame(() => requestAnimationFrame(() => (stage.dataset.ready = "true")));
 
   return () => {
     off.abort();
     observer.disconnect();
     clearTimeout(timer);
     clearTimeout(shrinking);
+    clearTimeout(easing);
+    cancelAnimationFrame(ready);
   };
 });

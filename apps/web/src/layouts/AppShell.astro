@@ -48,7 +48,8 @@ interface Props {
       agent home (pen `RQ1cQ`). */
   mobileBottom?: "tabs" | "footer";
   /** `<main>` owns the whole content section and scrolls inside itself: no
-      TopBar, no Footer (a pen's page, `aO5t8`). */
+      TopBar, no Footer, and no bars on a phone (a pen's page, `pPu7Z`). It has
+      to carry its own way back. */
   immersive?: boolean;
 }
 
@@ -71,12 +72,14 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
   <Sidebar counts={counts} active={active} profile={profile} />
   <div class="main">
     {!immersive && <TopBar resumeHref={resumeHref} />}
-    <MobileTopBar
-      variant={mobileBar}
-      title={mobileTitle ?? "Badger3000"}
-      count={mobileCount}
-      initials={profile?.name?.split(" ").map((p) => p.charAt(0)).slice(0, 2).join("")}
-    />
+    {!immersive && (
+      <MobileTopBar
+        variant={mobileBar}
+        title={mobileTitle ?? "Badger3000"}
+        count={mobileCount}
+        initials={profile?.name?.split(" ").map((p) => p.charAt(0)).slice(0, 2).join("")}
+      />
+    )}
     <div class:list={["body", { immersive }]} transition:name="content" transition:animate={fade({ duration: "0.2s" })}>
       <slot />
       {!immersive && (
@@ -87,7 +90,7 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
         />
       )}
     </div>
-    {mobileBottom === "tabs" && <MobileTabBar active={mobileTab} />}
+    {!immersive && mobileBottom === "tabs" && <MobileTabBar active={mobileTab} />}
   </div>
   <MobileDrawer counts={counts} active={active} profile={profile} />
 </div>
