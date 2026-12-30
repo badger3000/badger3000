@@ -105868,8 +105868,8 @@
           "id": "aO5t8",
           "x": 13146,
           "y": 5877,
-          "name": "Experiments — Cutaway",
-          "context": "page /codepen/[slug] · variation of Experiments — Stage. Inspired by a watch's exhibition caseback: the pen keeps running while a seam slides it aside to show its source",
+          "name": "Experiments — Cutaway · Source open",
+          "context": "page /codepen/[slug] · state: source drawer open. Same drawer and behaviour as Browse — Golf · Course drawer",
           "width": 1280,
           "height": 880,
           "fill": "$a-bg",
@@ -105930,7 +105930,7 @@
               "type": "frame",
               "id": "r7VQG",
               "name": "Cutaway Stage",
-              "context": "main.cutaway · --seam sets the split. Default 53%, 320px minimum each side, closes at the right edge. Stage 680px or narrower: a Code button swaps pen and source instead",
+              "context": "main.stage · the pen always fills it",
               "width": "fill_container",
               "height": "fill_container",
               "fill": "$a-surface",
@@ -105939,20 +105939,341 @@
               "children": [
                 {
                   "type": "frame",
-                  "id": "P0rrgK",
-                  "x": 540,
+                  "id": "ad615",
+                  "x": 0,
                   "y": 0,
-                  "name": "Pen Source",
-                  "context": "section.source · files ← CodePen API v2 GET /pens/{penUrl}/files at build time (CODEPEN_API_KEY). Tab names follow each file's extension; empty files and CodePen's own page wrapper (index.html beside a preprocessor file) are left out. No key or no files → no source panel, seam fixed at 100%",
-                  "width": 476,
+                  "name": "Running Pen",
+                  "context": "div.pen · always the full stage. Opening the source never resizes it, the panel slides over it",
+                  "width": 1016,
                   "height": 880,
-                  "layout": "vertical",
-                  "gap": 20,
+                  "fill": "$a-code-bg",
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "ZaTs0",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Pen Result",
+                      "context": "iframe ← codepen.io/{user}/embed/{penUrl}?default-tab=result&theme-id=58522 (PRO theme with no header, tabs or footer)",
+                      "width": 1016,
+                      "height": 880,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/codepen/stage-gsap-hero.jpg",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Hcrgl",
+                  "x": 471,
+                  "y": 804,
+                  "name": "Pen Menu",
+                  "context": "nav aria-label='Pen controls' · fixed in the corner of the stage. While the pointer or focus is in the pen it shrinks to the Code button, which stays where it is; hover, focus or tap brings it back",
+                  "height": 56,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#0C0C0A4D",
+                    "offset": {
+                      "x": 0,
+                      "y": 10
+                    },
+                    "blur": 28
+                  },
+                  "fill": "$a-accent-text",
+                  "cornerRadius": 18,
+                  "gap": 6,
+                  "padding": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sRIyV",
+                      "name": "Pen Controls",
+                      "gap": 2,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "LANeb",
+                          "type": "ref",
+                          "ref": "HFjfa",
+                          "name": "Back to Experiments",
+                          "context": "a href=/codepen",
+                          "width": 34,
+                          "height": 40,
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
+                          "descendants": {
+                            "PQHSe": {
+                              "fill": "$a-bg",
+                              "icon": "arrow-left"
+                            }
+                          }
+                        },
+                        {
+                          "id": "xDIjI",
+                          "type": "ref",
+                          "ref": "HFjfa",
+                          "name": "Full Screen",
+                          "context": "button · closes the seam and fills the screen",
+                          "width": 34,
+                          "height": 40,
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
+                          "descendants": {
+                            "PQHSe": {
+                              "fill": "$a-bg",
+                              "icon": "maximize-2"
+                            }
+                          }
+                        },
+                        {
+                          "id": "IBrBp",
+                          "type": "ref",
+                          "ref": "HFjfa",
+                          "name": "Previous Pen",
+                          "context": "a · previous pen",
+                          "width": 34,
+                          "height": 40,
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
+                          "descendants": {
+                            "PQHSe": {
+                              "fill": "$a-bg",
+                              "icon": "chevron-left"
+                            }
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "KkCEy",
+                          "name": "Pen Position",
+                          "fill": "$a-bg",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "content": "2 of 29"
+                        },
+                        {
+                          "id": "R2z2m",
+                          "type": "ref",
+                          "ref": "HFjfa",
+                          "name": "Next Pen",
+                          "context": "a · next pen",
+                          "width": 34,
+                          "height": 40,
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
+                          "descendants": {
+                            "PQHSe": {
+                              "fill": "$a-bg",
+                              "icon": "chevron-right"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ipdXb",
+                      "name": "Code Button",
+                      "context": "button aria-haspopup=dialog · opens dialog#source-drawer",
+                      "height": 40,
+                      "fill": "$a-bg",
+                      "cornerRadius": 11,
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "a4zYVH",
+                          "name": "Grip Icon",
+                          "width": 17,
+                          "height": 17,
+                          "library": "lucide",
+                          "icon": "code",
+                          "fill": "$a-accent-text"
+                        },
+                        {
+                          "type": "text",
+                          "id": "C3VaNH",
+                          "name": "Code Label",
+                          "fill": "$a-accent-text",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Code"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "BvBcv",
+                      "type": "ref",
+                      "ref": "CTvHL",
+                      "name": "Fork",
+                      "context": "Button ← https://codepen.io/pen?template={penUrl} (new tab)",
+                      "height": 40,
+                      "fill": "#FFFFFF00",
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        10
+                      ],
+                      "descendants": {
+                        "JBkQr": {
+                          "fill": "$a-bg",
+                          "icon": "git-fork"
+                        },
+                        "rlJpG": {
+                          "fill": "$a-bg",
+                          "content": "Fork",
+                          "fontSize": 13
+                        }
+                      }
+                    },
+                    {
+                      "id": "Qouy0",
+                      "type": "ref",
+                      "ref": "CTvHL",
+                      "name": "View on CodePen",
+                      "context": "Button ← https://codepen.io/{user}/pen/{penUrl} (new tab)",
+                      "height": 40,
+                      "fill": "#FFFFFF00",
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        10
+                      ],
+                      "descendants": {
+                        "JBkQr": {
+                          "fill": "$a-bg",
+                          "icon": "external-link"
+                        },
+                        "rlJpG": {
+                          "fill": "$a-bg",
+                          "content": "View on CodePen",
+                          "fontSize": 13
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "QWkjl",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "context": "::backdrop · click closes the drawer",
+              "opacity": 0.55,
+              "layoutPosition": "absolute",
+              "width": 1280,
+              "height": 880,
+              "fill": "$a-scrim"
+            },
+            {
+              "type": "frame",
+              "id": "M8ap5",
+              "x": 800,
+              "y": 0,
+              "name": "Source Drawer",
+              "context": "dialog#source-drawer · Drawer, the same one as CourseDrawer: slides in from the right 240ms, Esc / scrim / close dismiss, focus returns to Code, ?source={tab} in the URL. min(480px, 100vw)",
+              "layoutPosition": "absolute",
+              "width": 480,
+              "height": 880,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000033",
+                "offset": {
+                  "x": -6,
+                  "y": 0
+                },
+                "blur": 30
+              },
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "left": 1
+              },
+              "fill": "$a-surface",
+              "layout": "vertical",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "uW4g7",
+                  "name": "bar",
+                  "context": "header · drawer bar",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
                   "padding": [
-                    32,
-                    12,
+                    14,
+                    20
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nwjLV",
+                      "name": "k",
+                      "context": "span · eyebrow (mono)",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1,
+                      "content": "SOURCE"
+                    },
+                    {
+                      "id": "HoIpx",
+                      "type": "ref",
+                      "ref": "HFjfa",
+                      "name": "Close",
+                      "context": "button[aria-label='Close source']",
+                      "width": 32,
+                      "height": 32,
+                      "descendants": {
+                        "PQHSe": {
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P0rrgK",
+                  "name": "Drawer Body",
+                  "context": "heading and tabs stay, the code scrolls ← CodePen API v2 files at build time",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$a-surface",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    20,
                     0,
-                    32
+                    0,
+                    24
                   ],
                   "clip": true,
                   "children": [
@@ -105978,9 +106299,9 @@
                           "width": "fill_container",
                           "fill": "$a-ink",
                           "fontFamily": "$af-display",
-                          "fontSize": 36,
+                          "fontSize": 30,
                           "fontWeight": "normal",
-                          "lineHeight": 1.05,
+                          "lineHeight": 1.15,
                           "content": "GSAP + Locomotive Scrolling Landing Page",
                           "textGrowth": "fixed-width"
                         },
@@ -108096,75 +108417,156 @@
                   ]
                 },
                 {
-                  "type": "rectangle",
-                  "id": "JQy5O",
-                  "x": 540,
-                  "y": 740,
-                  "name": "Source Fade",
-                  "width": 476,
-                  "height": 140,
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 0,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "$a-surface",
-                        "position": 0
-                      },
-                      {
-                        "color": "$a-surface",
-                        "position": 0.35
-                      },
-                      {
-                        "color": "#FFFFFF00",
-                        "position": 1
+                  "type": "frame",
+                  "id": "L16L0U",
+                  "name": "actions",
+                  "context": "footer · drawer actions (pinned)",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "fill": "$a-surface",
+                  "gap": 10,
+                  "padding": [
+                    14,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "Isyxe",
+                      "type": "ref",
+                      "ref": "CTvHL",
+                      "name": "View on CodePen",
+                      "context": "Button primary ← codepen.io pen page (new tab)",
+                      "width": "fill_container",
+                      "fill": "$a-accent-text",
+                      "descendants": {
+                        "JBkQr": {
+                          "icon": "external-link"
+                        },
+                        "rlJpG": {
+                          "content": "View on CodePen"
+                        }
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "id": "Ex1U5",
+                      "type": "ref",
+                      "ref": "CTvHL",
+                      "name": "Fork",
+                      "context": "Button secondary ← https://codepen.io/pen?template={penUrl} (new tab) · omitted for CodePen 2.0 pens",
+                      "fill": "$a-bg",
+                      "stroke": "$a-line-2",
+                      "strokeWidth": 1,
+                      "descendants": {
+                        "JBkQr": {
+                          "fill": "$a-ink",
+                          "icon": "git-fork"
+                        },
+                        "rlJpG": {
+                          "fill": "$a-ink",
+                          "content": "Fork"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pPu7Z",
+          "x": 14506,
+          "y": 5877,
+          "name": "Experiments — Cutaway",
+          "context": "page /codepen/[slug] · how it loads: the pen has the whole stage. Code opens the source drawer",
+          "width": 1280,
+          "height": 880,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "id": "eT9Ka",
+              "type": "ref",
+              "ref": "pL9CR",
+              "name": "Sidebar",
+              "context": "Sidebar active=experiments",
+              "width": 264,
+              "height": "fill_container",
+              "descendants": {
+                "D7r5Z": {
+                  "enabled": false
                 },
+                "kxf4q/L9Ep2Y": {
+                  "content": "8"
+                },
+                "uhWef": {
+                  "fill": "$a-surface",
+                  "stroke": "$a-line",
+                  "strokeWidth": 1
+                },
+                "uhWef/J73kS": {
+                  "fill": "$a-accent",
+                  "icon": "code"
+                },
+                "uhWef/lenPF": {
+                  "fill": "$a-ink",
+                  "fontWeight": "600"
+                },
+                "uhWef/L9Ep2Y": {
+                  "content": "29"
+                },
+                "KgH40/L9Ep2Y": {
+                  "content": "13"
+                },
+                "MF1qb": {
+                  "enabled": false
+                },
+                "zgnh0/L9Ep2Y": {
+                  "content": "4"
+                },
+                "DQz0d/L9Ep2Y": {
+                  "content": "5"
+                },
+                "lGi1g/L9Ep2Y": {
+                  "content": "888"
+                },
+                "bAMjw/L9Ep2Y": {
+                  "content": "27"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "FpCDV",
+              "name": "Cutaway Stage",
+              "context": "main.cutaway · opens with the source closed. Drag or tap the handle: the panel slides in from the right, over the pen. Open 47%, 320px minimum each side, closes at the right edge. Stage 680px or narrower: the seam turns horizontal, see Mobile — Pen",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "$a-surface",
+              "layout": "none",
+              "clip": true,
+              "children": [
                 {
                   "type": "frame",
-                  "id": "ad615",
+                  "id": "Pqc1k",
                   "x": 0,
                   "y": 0,
                   "name": "Running Pen",
-                  "context": "div.pen · width = --seam. The iframe is laid out at that width, so the pen responds like a resized window and nothing in it is covered",
-                  "width": 540,
+                  "context": "div.pen · always the full stage. Opening the source never resizes it, the panel slides over it",
+                  "width": 1016,
                   "height": 880,
-                  "effect": [
-                    {
-                      "type": "shadow",
-                      "shadowType": "outer",
-                      "color": "#0C0C0A59",
-                      "offset": {
-                        "x": 10,
-                        "y": 0
-                      },
-                      "blur": 36
-                    },
-                    {
-                      "type": "shadow",
-                      "shadowType": "outer",
-                      "color": "#0C0C0A40",
-                      "offset": {
-                        "x": 2,
-                        "y": 0
-                      },
-                      "blur": 6
-                    }
-                  ],
                   "fill": "$a-code-bg",
                   "layout": "none",
                   "clip": true,
                   "children": [
                     {
                       "type": "rectangle",
-                      "id": "ZaTs0",
+                      "id": "SS9n2",
                       "x": 0,
                       "y": 0,
                       "name": "Pen Result",
@@ -108181,22 +108583,12 @@
                   ]
                 },
                 {
-                  "type": "rectangle",
-                  "id": "T1VaG",
-                  "x": 539,
-                  "y": 0,
-                  "name": "Seam",
-                  "width": 2,
-                  "height": 880,
-                  "fill": "$a-accent-text"
-                },
-                {
                   "type": "frame",
-                  "id": "PnxwT",
-                  "x": 318,
+                  "id": "SHrPP",
+                  "x": 471,
                   "y": 804,
-                  "name": "Seam Menu",
-                  "context": "nav aria-label='Pen controls' · rides the seam: pen controls left, source actions right. Clamped 16px inside the stage. While the pointer or focus is in the pen it shrinks to the grip, which stays where it is; hover, focus or tap brings it back",
+                  "name": "Pen Menu",
+                  "context": "nav aria-label='Pen controls' · fixed in the corner of the stage. While the pointer or focus is in the pen it shrinks to the Code button, which stays where it is; hover, focus or tap brings it back",
                   "height": 56,
                   "effect": {
                     "type": "shadow",
@@ -108216,65 +108608,65 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "YZstk",
+                      "id": "S5qEfn",
                       "name": "Pen Controls",
                       "gap": 2,
                       "alignItems": "center",
                       "children": [
                         {
-                          "id": "CoNDn",
+                          "id": "z8Sbjl",
                           "type": "ref",
                           "ref": "HFjfa",
                           "name": "Back to Experiments",
-                          "strokeWidth": 0,
-                          "fill": "#FFFFFF00",
+                          "context": "a href=/codepen",
                           "width": 34,
                           "height": 40,
-                          "context": "a href=/codepen",
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
                           "descendants": {
                             "PQHSe": {
-                              "icon": "arrow-left",
-                              "fill": "$a-bg"
+                              "fill": "$a-bg",
+                              "icon": "arrow-left"
                             }
                           }
                         },
                         {
-                          "id": "DLPJ0",
+                          "id": "abm8B",
                           "type": "ref",
                           "ref": "HFjfa",
                           "name": "Full Screen",
-                          "strokeWidth": 0,
-                          "fill": "#FFFFFF00",
+                          "context": "button · closes the seam and fills the screen",
                           "width": 34,
                           "height": 40,
-                          "context": "button · closes the seam and fills the screen",
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
                           "descendants": {
                             "PQHSe": {
-                              "icon": "maximize-2",
-                              "fill": "$a-bg"
+                              "fill": "$a-bg",
+                              "icon": "maximize-2"
                             }
                           }
                         },
                         {
-                          "id": "X9XXQ",
+                          "id": "Z7USe",
                           "type": "ref",
                           "ref": "HFjfa",
                           "name": "Previous Pen",
-                          "strokeWidth": 0,
-                          "fill": "#FFFFFF00",
+                          "context": "a · previous pen",
                           "width": 34,
                           "height": 40,
-                          "context": "a · previous pen",
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
                           "descendants": {
                             "PQHSe": {
-                              "icon": "chevron-left",
-                              "fill": "$a-bg"
+                              "fill": "$a-bg",
+                              "icon": "chevron-left"
                             }
                           }
                         },
                         {
                           "type": "text",
-                          "id": "Ux8F1",
+                          "id": "UI1DC",
                           "name": "Pen Position",
                           "fill": "$a-bg",
                           "fontFamily": "$af-ui",
@@ -108283,19 +108675,19 @@
                           "content": "2 of 29"
                         },
                         {
-                          "id": "b8ZYIy",
+                          "id": "hvLXA",
                           "type": "ref",
                           "ref": "HFjfa",
                           "name": "Next Pen",
-                          "strokeWidth": 0,
-                          "fill": "#FFFFFF00",
+                          "context": "a · next pen",
                           "width": 34,
                           "height": 40,
-                          "context": "a · next pen",
+                          "fill": "#FFFFFF00",
+                          "strokeWidth": 0,
                           "descendants": {
                             "PQHSe": {
-                              "icon": "chevron-right",
-                              "fill": "$a-bg"
+                              "fill": "$a-bg",
+                              "icon": "chevron-right"
                             }
                           }
                         }
@@ -108303,75 +108695,2684 @@
                     },
                     {
                       "type": "frame",
-                      "id": "jdfht",
-                      "name": "Seam Grip",
-                      "context": "role=slider aria-label='Reveal source' · drag or arrow keys, double-click closes",
-                      "width": 44,
+                      "id": "DECce",
+                      "name": "Code Button",
+                      "context": "button aria-haspopup=dialog · opens dialog#source-drawer",
                       "height": 40,
                       "fill": "$a-bg",
                       "cornerRadius": 11,
+                      "gap": 7,
+                      "padding": [
+                        0,
+                        12
+                      ],
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "icon",
-                          "id": "NlURu",
+                          "id": "m72Nd",
                           "name": "Grip Icon",
-                          "width": 20,
-                          "height": 20,
+                          "width": 17,
+                          "height": 17,
                           "library": "lucide",
-                          "icon": "move-horizontal",
+                          "icon": "code",
                           "fill": "$a-accent-text"
+                        },
+                        {
+                          "type": "text",
+                          "id": "nRV2A",
+                          "name": "Code Label",
+                          "fill": "$a-accent-text",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 13,
+                          "fontWeight": "600",
+                          "content": "Code"
                         }
                       ]
                     },
                     {
-                      "id": "RfgA7",
+                      "id": "eJbzz",
                       "type": "ref",
                       "ref": "CTvHL",
+                      "name": "Fork",
+                      "context": "Button ← https://codepen.io/pen?template={penUrl} (new tab)",
                       "height": 40,
+                      "fill": "#FFFFFF00",
+                      "gap": 7,
                       "padding": [
                         0,
                         10
                       ],
-                      "gap": 7,
-                      "fill": "#FFFFFF00",
-                      "name": "Fork",
-                      "context": "Button ← https://codepen.io/pen?template={penUrl} (new tab)",
                       "descendants": {
                         "JBkQr": {
-                          "icon": "git-fork",
-                          "fill": "$a-bg"
+                          "fill": "$a-bg",
+                          "icon": "git-fork"
                         },
                         "rlJpG": {
-                          "content": "Fork",
                           "fill": "$a-bg",
+                          "content": "Fork",
                           "fontSize": 13
                         }
                       }
                     },
                     {
-                      "id": "F6HevZ",
+                      "id": "tXKQR",
                       "type": "ref",
                       "ref": "CTvHL",
+                      "name": "View on CodePen",
+                      "context": "Button ← https://codepen.io/{user}/pen/{penUrl} (new tab)",
                       "height": 40,
+                      "fill": "#FFFFFF00",
+                      "gap": 7,
                       "padding": [
                         0,
                         10
                       ],
-                      "gap": 7,
-                      "fill": "#FFFFFF00",
-                      "name": "View on CodePen",
-                      "context": "Button ← https://codepen.io/{user}/pen/{penUrl} (new tab)",
                       "descendants": {
                         "JBkQr": {
-                          "icon": "external-link",
-                          "fill": "$a-bg"
+                          "fill": "$a-bg",
+                          "icon": "external-link"
                         },
                         "rlJpG": {
-                          "content": "View on CodePen",
                           "fill": "$a-bg",
+                          "content": "View on CodePen",
                           "fontSize": 13
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "LSt51",
+          "x": 15866,
+          "y": 5877,
+          "name": "Mobile — Pen",
+          "context": "how it loads: no top bar or tab bar, the pen has the whole screen. The menu floats 14px + safe area from the bottom",
+          "width": 390,
+          "height": 844,
+          "fill": [
+            "$a-code-bg",
+            {
+              "type": "image",
+              "enabled": true,
+              "url": "images/codepen/stage-gsap-mobile.jpg",
+              "mode": "cover"
+            }
+          ],
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "j7460A",
+              "x": 16,
+              "y": 774,
+              "name": "Pen Menu",
+              "context": "nav aria-label='Pen controls' · fixed in the corner of the stage. While the pointer or focus is in the pen it shrinks to the Code button, which stays where it is; hover, focus or tap brings it back",
+              "height": 56,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0C0C0A4D",
+                "offset": {
+                  "x": 0,
+                  "y": 10
+                },
+                "blur": 28
+              },
+              "fill": "$a-accent-text",
+              "cornerRadius": 18,
+              "gap": 4,
+              "padding": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "eHw15",
+                  "type": "ref",
+                  "ref": "HFjfa",
+                  "name": "Back to Experiments",
+                  "strokeWidth": 0,
+                  "fill": "#FFFFFF00",
+                  "width": 40,
+                  "height": 40,
+                  "descendants": {
+                    "PQHSe": {
+                      "icon": "arrow-left",
+                      "fill": "$a-bg"
+                    }
+                  }
+                },
+                {
+                  "id": "HyJVR",
+                  "type": "ref",
+                  "ref": "HFjfa",
+                  "name": "Previous Pen",
+                  "strokeWidth": 0,
+                  "fill": "#FFFFFF00",
+                  "width": 36,
+                  "height": 40,
+                  "descendants": {
+                    "PQHSe": {
+                      "icon": "chevron-left",
+                      "fill": "$a-bg"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "WOabD",
+                  "name": "Pen Position",
+                  "fill": "$a-bg",
+                  "fontFamily": "$af-ui",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "content": "2 of 29"
+                },
+                {
+                  "id": "AMkZ8",
+                  "type": "ref",
+                  "ref": "HFjfa",
+                  "name": "Next Pen",
+                  "strokeWidth": 0,
+                  "fill": "#FFFFFF00",
+                  "width": 36,
+                  "height": 40,
+                  "descendants": {
+                    "PQHSe": {
+                      "icon": "chevron-right",
+                      "fill": "$a-bg"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "MEEpe",
+                  "name": "Code Button",
+                  "context": "button aria-haspopup=dialog · opens dialog#source-drawer",
+                  "height": 40,
+                  "fill": "$a-bg",
+                  "cornerRadius": 11,
+                  "gap": 7,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "XgQDr",
+                      "name": "Grip Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "code",
+                      "fill": "$a-accent-text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "o5AwC",
+                      "name": "Code Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 13,
+                      "fontWeight": "600",
+                      "content": "Code"
+                    }
+                  ]
+                },
+                {
+                  "id": "N1Tr4v",
+                  "type": "ref",
+                  "ref": "HFjfa",
+                  "name": "Fork",
+                  "strokeWidth": 0,
+                  "fill": "#FFFFFF00",
+                  "width": 40,
+                  "height": 40,
+                  "descendants": {
+                    "PQHSe": {
+                      "icon": "git-fork",
+                      "fill": "$a-bg"
+                    }
+                  }
+                },
+                {
+                  "id": "Pe63L",
+                  "type": "ref",
+                  "ref": "HFjfa",
+                  "name": "View on CodePen",
+                  "strokeWidth": 0,
+                  "fill": "#FFFFFF00",
+                  "width": 40,
+                  "height": 40,
+                  "descendants": {
+                    "PQHSe": {
+                      "icon": "external-link",
+                      "fill": "$a-bg"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "I8IIQ",
+          "x": 16336,
+          "y": 5877,
+          "name": "Mobile — Pen · In use",
+          "context": "after a tap in the pen: only the handle is left. Tap it to bring the menu back",
+          "width": 390,
+          "height": 844,
+          "fill": [
+            "$a-code-bg",
+            {
+              "type": "image",
+              "enabled": true,
+              "url": "images/codepen/stage-gsap-mobile.jpg",
+              "mode": "cover"
+            }
+          ],
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Lmx9o",
+              "x": 146,
+              "y": 774,
+              "name": "Pen Menu",
+              "context": "nav aria-label='Pen controls' · fixed in the corner of the stage. While the pointer or focus is in the pen it shrinks to the Code button, which stays where it is; hover, focus or tap brings it back",
+              "height": 56,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0C0C0A4D",
+                "offset": {
+                  "x": 0,
+                  "y": 10
+                },
+                "blur": 28
+              },
+              "fill": "$a-accent-text",
+              "cornerRadius": 18,
+              "gap": 4,
+              "padding": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "duYL4",
+                  "name": "Code Button",
+                  "context": "button aria-haspopup=dialog · opens dialog#source-drawer",
+                  "height": 40,
+                  "fill": "$a-bg",
+                  "cornerRadius": 11,
+                  "gap": 7,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "AXldf",
+                      "name": "Grip Icon",
+                      "width": 18,
+                      "height": 18,
+                      "library": "lucide",
+                      "icon": "code",
+                      "fill": "$a-accent-text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SFUXP",
+                      "name": "Code Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 13,
+                      "fontWeight": "600",
+                      "content": "Code"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vxv6l",
+          "x": 16806,
+          "y": 5877,
+          "name": "Mobile — Pen · Source open",
+          "context": "tap Code: the source drawer covers the screen, like a course on /golf",
+          "width": 390,
+          "height": 844,
+          "fill": [
+            "$a-code-bg",
+            {
+              "type": "image",
+              "enabled": true,
+              "url": "images/codepen/stage-gsap-mobile.jpg",
+              "mode": "cover"
+            }
+          ],
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "z6Urw",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "context": "::backdrop · click closes the drawer",
+              "opacity": 0.55,
+              "layoutPosition": "absolute",
+              "width": 390,
+              "height": 844,
+              "fill": "$a-scrim"
+            },
+            {
+              "type": "frame",
+              "id": "a9zCZ",
+              "x": 0,
+              "y": 0,
+              "name": "Source Drawer",
+              "context": "dialog#source-drawer · Drawer, the same one as CourseDrawer: slides in from the right 240ms, Esc / scrim / close dismiss, focus returns to Code, ?source={tab} in the URL. min(480px, 100vw)",
+              "layoutPosition": "absolute",
+              "width": 390,
+              "height": 844,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000033",
+                "offset": {
+                  "x": -6,
+                  "y": 0
+                },
+                "blur": 30
+              },
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "left": 1
+              },
+              "fill": "$a-surface",
+              "layout": "vertical",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VgygC",
+                  "name": "bar",
+                  "context": "header · drawer bar",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    14,
+                    20
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BPB1d",
+                      "name": "k",
+                      "context": "span · eyebrow (mono)",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1,
+                      "content": "SOURCE"
+                    },
+                    {
+                      "id": "o3H1kB",
+                      "type": "ref",
+                      "ref": "HFjfa",
+                      "name": "Close",
+                      "context": "button[aria-label='Close source']",
+                      "width": 32,
+                      "height": 32,
+                      "descendants": {
+                        "PQHSe": {
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gNCq6",
+                  "name": "Drawer Body",
+                  "context": "heading and tabs stay, the code scrolls ← CodePen API v2 files at build time",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$a-surface",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    20,
+                    0,
+                    0,
+                    24
+                  ],
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DHqcE",
+                      "name": "Pen Heading",
+                      "context": "header · also drags the sheet",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        16,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "E4L5Et",
+                          "name": "Pen Title",
+                          "context": "h1 ← title",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 30,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.15,
+                          "content": "GSAP + Locomotive Scrolling Landing Page",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TYxEq",
+                          "name": "Pen Excerpt",
+                          "context": "← excerpt · _createdAt",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "POC of scroll interaction web page · Dec 20, 2025"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mSV9O",
+                      "name": "Source Tabs",
+                      "context": "role=tablist",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "strokeAlignment": "inner",
+                      "gap": 18,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "S9W5Y3",
+                          "name": "Pug Tab",
+                          "gap": 6,
+                          "padding": [
+                            10,
+                            0,
+                            11,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UYYlJ",
+                              "name": "HTML Label",
+                              "fill": "$a-muted",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "Pug"
+                            },
+                            {
+                              "type": "text",
+                              "id": "mUV0y",
+                              "name": "HTML Lines",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "208"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wU6NJ",
+                          "name": "CSS Tab",
+                          "stroke": "$a-accent-text",
+                          "strokeWidth": {
+                            "bottom": 2
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 6,
+                          "padding": [
+                            10,
+                            0,
+                            11,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Qa7n5",
+                              "name": "CSS Label",
+                              "fill": "$a-ink",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 13,
+                              "fontWeight": "600",
+                              "content": "CSS"
+                            },
+                            {
+                              "type": "text",
+                              "id": "HKbve",
+                              "name": "CSS Lines",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "598 lines"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AjE56",
+                          "name": "JS Tab",
+                          "gap": 6,
+                          "padding": [
+                            10,
+                            0,
+                            11,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "If7ft",
+                              "name": "JS Label",
+                              "fill": "$a-muted",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "JS"
+                            },
+                            {
+                              "type": "text",
+                              "id": "yHnmy",
+                              "name": "JS Lines",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 11,
+                              "fontWeight": "normal",
+                              "content": "373"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sk0OS",
+                          "name": "About Tab",
+                          "context": "tab · description[] via PortableBody, then related pens",
+                          "gap": 6,
+                          "padding": [
+                            10,
+                            0,
+                            11,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "eMcDp",
+                              "name": "About Label",
+                              "fill": "$a-muted",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "About"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rkUgS",
+                          "name": "Tab Spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FMRpy",
+                          "name": "Copy CSS",
+                          "context": "button · copies the open tab",
+                          "gap": 6,
+                          "padding": [
+                            8,
+                            16,
+                            8,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "uSxCs",
+                              "name": "Copy Icon",
+                              "width": 14,
+                              "height": 14,
+                              "library": "lucide",
+                              "icon": "copy",
+                              "fill": "$a-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "qVxuT",
+                              "x": 28,
+                              "y": 8,
+                              "name": "Copy Label",
+                              "enabled": false,
+                              "fill": "$a-ink",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "Copy"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WV9NT",
+                      "name": "CSS Source",
+                      "context": "pre > code · scrolls on its own, line numbers aria-hidden. Color values carry a swatch",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TyYSs",
+                          "name": "Line 1",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "l9ZW7t",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "XTV3N",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "1"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nqgQv",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iNDHR",
+                                  "name": "Code Text",
+                                  "fill": "$a-subtle",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "/* ============================================"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RjIyt",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "P2dC3",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "A5Ov2h",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "2"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wcZLQ",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                50.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bNPr9",
+                                  "name": "Code Text",
+                                  "fill": "$a-subtle",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "CSS VARIABLES & RESET"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PZbFG",
+                          "name": "Line 3",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "n30cu7",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "j2dAeS",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "3"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "To72X",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                28.8
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PL5uA",
+                                  "name": "Code Text",
+                                  "fill": "$a-subtle",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "============================================ */"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pLS65",
+                          "name": "Line 4",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Nt68T",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "MkxDL",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "4"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PdoAw",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iKRvd",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": ":root {"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WQtPN",
+                          "name": "Line 5",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "wPn3d",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Bd91V",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "5"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "SAXpk",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "H4xETt",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--color-bg:"
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "utxwi",
+                                  "name": "Swatch",
+                                  "width": 12,
+                                  "height": 12,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "outer",
+                                  "fill": "#0a0a0a",
+                                  "cornerRadius": 3
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "z1UjB",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "#0a0a0a;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rGkCR",
+                          "name": "Line 6",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "p9eZAy",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Rdnxf",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "6"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HVC44",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r9c75",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--color-bg-secondary:"
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "Y5VUB",
+                                  "name": "Swatch",
+                                  "width": 12,
+                                  "height": 12,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "outer",
+                                  "fill": "#111111",
+                                  "cornerRadius": 3
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "MWDeS",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "#111111;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PYnJk",
+                          "name": "Line 7",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "hp3cY",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ujuMv",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "7"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ejSJk",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NwKn1",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--color-text:"
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "Q10cRt",
+                                  "name": "Swatch",
+                                  "width": 12,
+                                  "height": 12,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "outer",
+                                  "fill": "#f5f5f5",
+                                  "cornerRadius": 3
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Z8KGdj",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "#f5f5f5;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xOvd1",
+                          "name": "Line 8",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "a9zkc2",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "P09OW3",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "8"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "x0MEv",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "fvJ14",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--color-text-muted:"
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "oHiOu",
+                                  "name": "Swatch",
+                                  "width": 12,
+                                  "height": 12,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "outer",
+                                  "fill": "#888888",
+                                  "cornerRadius": 3
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "FPk3l",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "#888888;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V0jbVP",
+                          "name": "Line 9",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "e2c4D",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "YOHEX",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "9"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MjK6j",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "QGi91",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--color-accent:"
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "F6kOn",
+                                  "name": "Swatch",
+                                  "width": 12,
+                                  "height": 12,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "outer",
+                                  "fill": "#c9ff00",
+                                  "cornerRadius": 3
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zHB8t",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "#c9ff00;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gGZdw",
+                          "name": "Line 10",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Yhncu",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "UkVOj",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "10"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "K36w1",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "rgCqu",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--color-accent-dim:"
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "j5uqr",
+                                  "name": "Swatch",
+                                  "width": 12,
+                                  "height": 12,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "outer",
+                                  "fill": "#c9ff001a",
+                                  "cornerRadius": 3
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ing56",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "rgba(201, 255, 0, 0.1);"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dbZyT",
+                          "name": "Line 11",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ag8Ru",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GHq6p",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "11"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lxNVD",
+                          "name": "Line 12",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "pCA9i",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "J23QPK",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "12"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IDtCv",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "q9YGE",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--font-display:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "aILbT",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "\"Instrument Serif\", Georgia, serif;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "x9AZU",
+                          "name": "Line 13",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "DLVhq",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "G8eoC8",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "13"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Y0enj2",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "LsjyP",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--font-body:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "s0rNb",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "\"Manrope\", -apple-system, sans-serif;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AP8fQ",
+                          "name": "Line 14",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "VQL9U",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CCuAx",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "14"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cyao5",
+                          "name": "Line 15",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "A0w3pc",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vL8mP",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "15"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "sVIrT",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "n8j4G",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--space-xs:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "gxQ9q",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "0.5rem;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VuckM",
+                          "name": "Line 16",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "kOCeb",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "yW5wE",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "16"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "tEkXe",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "O3gDPq",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--space-sm:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KsJai",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "1rem;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "G1k8P",
+                          "name": "Line 17",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "S2uO1K",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZQoiQ",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "17"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Z9ghT",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r7mLu",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--space-md:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BG7rV",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "2rem;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZS82q",
+                          "name": "Line 18",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "cl4yZ",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZOSbo",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "18"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "KgIqw",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZlQku",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--space-lg:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "PIXKE",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "4rem;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "B94nQ",
+                          "name": "Line 19",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "T0djp",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nnnwU",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "19"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k1TXf5",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Cnmdx",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--space-xl:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "YRlLI",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "8rem;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SobEF",
+                          "name": "Line 20",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "L8THNP",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FlFj3",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "20"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qa8dX",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "RLuHS",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--space-2xl:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "MKgyR",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "12rem;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QLWzy",
+                          "name": "Line 21",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "rXdY4",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "VPa9X",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "21"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AbRC6",
+                          "name": "Line 22",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "FguEQ",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "V9Fbb3",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "22"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "CVuOs",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "P0Lzls",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "--ease-out-expo:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "KyASk",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "cubic-bezier(0.16, 1, 0.3, 1);"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "h38W90",
+                          "name": "Line 23",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "b5uGwk",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mBVcn",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "23"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Q4EayH",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NKU9q",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "}"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "t9W4d",
+                          "name": "Line 24",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GBi72",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hPnet",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "24"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FThrk",
+                          "name": "Line 25",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "f5Ipa",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FWHy2",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "25"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "U7fgI",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "xiPIT",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "*,"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "k6uvSl",
+                          "name": "Line 26",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "T77sI7",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "heMGT",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "26"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zLnLM",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ziNjs",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "*::before,"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fQV7Q",
+                          "name": "Line 27",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "hLzMR",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "dcO86",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "27"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ANchp",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "fADw6",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "*::after {"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fNHGM",
+                          "name": "Line 28",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "MNlqu",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "e1kAI9",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "28"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "K8caMM",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Fo0c1",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "margin:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "luWa1",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "0;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wsgi6",
+                          "name": "Line 29",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Hg5Cj",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "wucbp",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "29"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MNAZJ",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Vepuh",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "padding:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "a1R2RP",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "0;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pzZYV",
+                          "name": "Line 30",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "J85ugR",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jB30s",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "30"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "uYUMW",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JP7Ix",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "box-sizing:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "x9Qhf",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "border-box;"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Zmd5t",
+                          "name": "Line 31",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Ufnvt",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "s07iCc",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "31"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qUcWt",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "yLlWm",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "}"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xz0pE",
+                          "name": "Line 32",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "CF56N",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "wPSch",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "32"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kOaWW",
+                          "name": "Line 33",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Ry2kh",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "HFW9Q",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "33"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nTDvO",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "T7z6RF",
+                                  "name": "Code Text",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "600",
+                                  "content": "html {"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NgaBJ",
+                          "name": "Line 34",
+                          "width": "fill_container",
+                          "height": 20,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Eu3Ev",
+                              "name": "Gutter",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "xnhNW",
+                                  "name": "Line Number",
+                                  "fill": "$a-faint",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "34"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IyNae",
+                              "name": "Code",
+                              "gap": 7.2,
+                              "padding": [
+                                0,
+                                0,
+                                0,
+                                14.4
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "C0OT3",
+                                  "name": "Property",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "font-size:"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "lu1T5",
+                                  "name": "Value",
+                                  "fill": "$a-accent-text",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal",
+                                  "content": "16px;"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "L2oNBl",
+                  "name": "actions",
+                  "context": "footer · drawer actions (pinned)",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "fill": "$a-surface",
+                  "gap": 10,
+                  "padding": [
+                    14,
+                    24
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "MmZLs",
+                      "type": "ref",
+                      "ref": "CTvHL",
+                      "name": "View on CodePen",
+                      "context": "Button primary ← codepen.io pen page (new tab)",
+                      "width": "fill_container",
+                      "fill": "$a-accent-text",
+                      "descendants": {
+                        "JBkQr": {
+                          "icon": "external-link"
+                        },
+                        "rlJpG": {
+                          "content": "View on CodePen"
+                        }
+                      }
+                    },
+                    {
+                      "id": "F0Dg2",
+                      "type": "ref",
+                      "ref": "CTvHL",
+                      "name": "Fork",
+                      "context": "Button secondary ← https://codepen.io/pen?template={penUrl} (new tab) · omitted for CodePen 2.0 pens",
+                      "fill": "$a-bg",
+                      "stroke": "$a-line-2",
+                      "strokeWidth": 1,
+                      "descendants": {
+                        "JBkQr": {
+                          "fill": "$a-ink",
+                          "icon": "git-fork"
+                        },
+                        "rlJpG": {
+                          "fill": "$a-ink",
+                          "content": "Fork"
                         }
                       }
                     }

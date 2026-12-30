@@ -25,7 +25,7 @@ delegate("click", '[data-chip-group="rounds"]', (chip) => {
   if (live) live.textContent = mode === "counted" ? `Showing ${shown} counted ${shown === 1 ? "round" : "rounds"}` : `Showing all ${shown} rounds`;
 });
 
-// --- Course drawer ----------------------------------------------------------
+// --- Course drawer (closing it is lib/drawer.ts) ----------------------------
 
 /**
  * The card or table button that opened the drawer, and its course, so focus can
@@ -65,17 +65,6 @@ delegate("click", "[data-course]", (button) => {
   openCourse(slug);
 });
 
-delegate("click", "[data-course-close]", () => dialog()?.close());
-
-// A click on the backdrop lands on the dialog element itself; one on its own
-// padding must not close it (same rule as the mobile drawer in shell.ts).
-delegate<MouseEvent>("click", "[data-course-drawer]", (el, event) => {
-  if (event.target !== el) return;
-  const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = el;
-  const inside = event.clientX >= left && event.clientX <= left + width && event.clientY >= top && event.clientY <= top + height;
-  if (!inside) (el as HTMLDialogElement).close();
-});
-
 // `close` does not bubble, so catch it in the capture phase on the document.
 document.addEventListener(
   "close",
@@ -102,8 +91,6 @@ document.addEventListener(
   },
   true,
 );
-
-document.addEventListener("astro:before-swap", () => dialog()?.close());
 
 island("[data-course-drawer]", () => {
   // Deep link: /golf?course=prescott opens it on load.

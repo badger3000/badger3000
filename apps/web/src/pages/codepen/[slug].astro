@@ -1,16 +1,18 @@
 ---
 /**
- * Experiments — Cutaway (`codepen`). Pen `aO5t8`.
- * context: page /codepen/[slug] · main.cutaway · experimentBySlugQuery ← codepen
+ * Experiments — Cutaway (`codepen`). Pens `pPu7Z` (closed), `aO5t8` (source
+ * open) and the phone's `LSt51`, `I8IIQ`, `vxv6l`.
+ * context: page /codepen/[slug] · main.stage · experimentBySlugQuery ← codepen
  *
- *   Pen      the live CodePen embed, chromeless (PRO theme), left of the seam
- *   Source   title display 36 · excerpt · date · tabs (the pen's own files, from
- *            CodePen's API at build time, then About) · Copy
- *   Menu     coral, rides the seam: back, full screen, pager | grip | Fork, View.
- *            Shrinks to the grip while the pen is in use
+ *   Pen      the live CodePen embed, chromeless (PRO theme), the full stage
+ *   Menu     coral, floating: back, full screen, pager | Code | Fork, View.
+ *            Shrinks to Code while the pen is in use
+ *   Drawer   the golf page's (Drawer.astro): title display 30 · excerpt · date ·
+ *            tabs (the pen's own files, from CodePen's API at build time, then
+ *            About) · Copy; View and Fork pinned below
  *
- * The pen owns the whole content section, so there is no TopBar or Footer. The
- * behaviour is in lib/cutaway.ts; the URLs and the source in lib/codepen.ts.
+ * The pen owns the whole content section, so there is no TopBar, Footer or phone
+ * bars. Behaviour: lib/pen-page.ts. URLs and source: lib/codepen.ts.
  * `penUrl` is the pen's id; when the author pasted CodePen's embed snippet
  * (`embedCode`), its user and id win, but its `<script>` is never injected.
  */
@@ -18,9 +20,10 @@ import type { GetStaticPaths } from "astro";
 import { SANITY_ALLOW_EMPTY } from "astro:env/server";
 import Base from "../../layouts/Base.astro";
 import AppShell from "../../layouts/AppShell.astro";
+import Drawer from "../../components/Drawer.astro";
 import PenSource from "../../components/PenSource.astro";
 import PortableBody from "../../components/portable/PortableBody.astro";
-import { ExternalLink, Icon } from "@badger3000/ui";
+import { Button, ExternalLink, Icon } from "@badger3000/ui";
 import { gradientFor } from "@badger3000/tokens/covers";
 import { experimentBySlugQuery, experimentSlugsQuery } from "@badger3000/sanity/queries";
 import { penSource, penUrls } from "../../lib/codepen.ts";
@@ -69,6 +72,9 @@ const about = pen.description && pen.description.length > 0 ? pen.description : 
 /** The stylesheet first: it is where a pen's look is. About opens when there is no source. */
 const opening = Math.max(files.findIndex((file) => /css|s[ac]ss|less|stylus/.test(file.lang)), 0);
 
+/** A tab's name in `?source=`. */
+const tabKey = (label: string) => label.toLowerCase();
+
 const title = pen.title;
 const date = new Date(pen.createdAt).toLocaleDateString("en-US", {
   month: "short",
@@ -91,12 +97,10 @@ const seo: SeoProps = {
     active="experiments"
     counts={counts}
     settings={settings}
-    mobileBar="page"
-    mobileTitle="Experiments"
-    mobileBottom="tabs"
     immersive
   >
-    <main class="cutaway" id="main" data-cutaway data-view="pen">
+    <main class="stage" id="main" data-pen-page>
+      <h1 class="sr">{title}</h1>
       <div class="pen" style={`background:${gradientFor(pen.id)}`}>
         {
           urls ? (
@@ -112,99 +116,11 @@ const seo: SeoProps = {
         }
       </div>
 
-      <article class="panel">
-        <header class="head">
-          <h1>{title}</h1>
-          <p>
-            {pen.excerpt && `${pen.excerpt} · `}
-            <time datetime={pen.createdAt}>{date}</time>
-          </p>
-        </header>
-
-        <div class="panel-body" data-cutaway-body>
-          <div class="bar">
-            <div class="tabs" role="tablist" aria-label="Pen source">
-              {
-                files.map((file, i) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    id={`tab-${i}`}
-                    aria-controls={`panel-${i}`}
-                    aria-selected={i === opening ? "true" : "false"}
-                    tabindex={i === opening ? 0 : -1}
-                  >
-                    {file.label}
-                    <span class="lines">
-                      {file.lines}
-                      <span class="unit"> lines</span>
-                    </span>
-                  </button>
-                ))
-              }
-              <button
-                type="button"
-                role="tab"
-                id="tab-about"
-                aria-controls="panel-about"
-                aria-selected={files.length === 0 ? "true" : "false"}
-                tabindex={files.length === 0 ? 0 : -1}
-              >
-                About
-              </button>
-            </div>
-            {
-              files.length > 0 && (
-                <button type="button" class="copy" data-cutaway-copy>
-                  <Icon name="copy" size={14} />
-                  <span data-label aria-live="polite">Copy</span>
-                </button>
-              )
-            }
-          </div>
-
-          {
-            files.map((file, i) => (
-              <div class="view" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== opening}>
-                <PenSource file={file} />
-              </div>
-            ))
-          }
-          <div class="view" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden={files.length > 0}>
-            <div class="about">
-              {about && <PortableBody value={about} size={15} gap={16} />}
-              {
-                pen.related.length > 0 && (
-                  <section class="more" aria-labelledby="more-head">
-                    <h2 id="more-head">More experiments</h2>
-                    <ul>
-                      {pen.related.map((item) => (
-                        <li>
-                          <a href={`/codepen/${item.slug}`}>
-                            <span class="cover" style={`background:${gradientFor(item.id)}`} aria-hidden="true" />
-                            <span class="item">
-                              <span class="item-title">{item.title}</span>
-                              {item.excerpt && <span class="item-excerpt">{item.excerpt}</span>}
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )
-              }
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <div class="seam" data-cutaway-edge aria-hidden="true"></div>
-
-      <nav class="menu" aria-label="Pen controls" data-cutaway-menu>
-        <a class="act square back" href="/codepen" aria-label="Back to Experiments" title="Back to Experiments">
+      <nav class="menu" aria-label="Pen controls" data-pen-menu>
+        <a class="act square" href="/codepen" aria-label="Back to Experiments" title="Back to Experiments">
           <Icon name="arrow-left" size={17} />
         </a>
-        <button type="button" class="act square" data-cutaway-full aria-pressed="false" aria-label="Full screen" title="Full screen" hidden>
+        <button type="button" class="act square" data-pen-full aria-pressed="false" aria-label="Full screen" title="Full screen" hidden>
           <Icon name="maximize-2" size={16} />
         </button>
         <span class="pager">
@@ -216,21 +132,8 @@ const seo: SeoProps = {
             <Icon name="chevron-right" size={17} />
           </a>
         </span>
-        <span
-          class="grip"
-          role="slider"
-          tabindex="0"
-          aria-label="Reveal the source"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="47"
-          title="Drag to reveal the source, click to open or close"
-          data-cutaway-grip
-        >
-          <Icon name="move-horizontal" size={20} />
-        </span>
-        <button type="button" class="act swap" aria-pressed="false" data-cutaway-swap>
-          <Icon name="code" size={16} />
+        <button type="button" class="act code" aria-haspopup="dialog" data-pen-code>
+          <Icon name="code" size={17} />
           Code
         </button>
         {
@@ -251,33 +154,136 @@ const seo: SeoProps = {
         }
       </nav>
     </main>
+
+    <Drawer id="source-drawer" labelledby="source-title" eyebrow="Source" closeLabel="Close source" data-pen-source>
+      <header class="head">
+        <h2 id="source-title">{title}</h2>
+        <p>
+          {pen.excerpt && `${pen.excerpt} · `}
+          <time datetime={pen.createdAt}>{date}</time>
+        </p>
+      </header>
+
+      <div class="tabbar-row">
+        <div class="tabs" role="tablist" aria-label="Pen source">
+          {
+            files.map((file, i) => (
+              <button
+                type="button"
+                role="tab"
+                data-tab={tabKey(file.label)}
+                id={`tab-${i}`}
+                aria-controls={`panel-${i}`}
+                aria-selected={i === opening ? "true" : "false"}
+                tabindex={i === opening ? 0 : -1}
+              >
+                {file.label}
+                <span class="lines">
+                  {file.lines}
+                  <span class="unit"> lines</span>
+                </span>
+              </button>
+            ))
+          }
+          <button
+            type="button"
+            role="tab"
+            data-tab="about"
+            id="tab-about"
+            aria-controls="panel-about"
+            aria-selected={files.length === 0 ? "true" : "false"}
+            tabindex={files.length === 0 ? 0 : -1}
+          >
+            About
+          </button>
+        </div>
+        {
+          files.length > 0 && (
+            <button type="button" class="copy" data-pen-copy>
+              <Icon name="copy" size={14} />
+              <span class="copy-label" data-label aria-live="polite">Copy</span>
+            </button>
+          )
+        }
+      </div>
+
+      {
+        files.map((file, i) => (
+          <div class="view" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== opening}>
+            <PenSource file={file} />
+          </div>
+        ))
+      }
+      <div class="view" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden={files.length > 0}>
+        <div class="about">
+          {about && <PortableBody value={about} size={15} gap={16} />}
+          {
+            pen.related.length > 0 && (
+              <section class="more" aria-labelledby="more-head">
+                <h3 id="more-head">More experiments</h3>
+                <ul>
+                  {pen.related.map((item) => (
+                    <li>
+                      <a href={`/codepen/${item.slug}`}>
+                        <span class="cover" style={`background:${gradientFor(item.id)}`} aria-hidden="true" />
+                        <span class="item">
+                          <span class="item-title">{item.title}</span>
+                          {item.excerpt && <span class="item-excerpt">{item.excerpt}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        urls && (
+          <footer class="actions">
+            <Button variant="primary" href={urls.view} target="_blank" label="View on CodePen" class="view-pen">
+              <Icon slot="icon" name="external-link" size={16} />
+            </Button>
+            {urls.fork && (
+              <Button variant="secondary" href={urls.fork} target="_blank" label="Fork">
+                <Icon slot="icon" name="git-fork" size={16} />
+              </Button>
+            )}
+          </footer>
+        )
+      }
+    </Drawer>
   </AppShell>
 </Base>
 
 <script>
-  import "../../lib/cutaway.ts";
+  import "../../lib/pen-page.ts";
 </script>
 
 <style>
-  .cutaway {
-    --seam: 53%;
+  .stage {
     position: relative;
     container-type: inline-size;
     overflow: hidden;
     background: var(--a-surface);
   }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 
   /* ---- the running pen ---- */
   .pen {
     position: absolute;
-    inset: 0 auto 0 0;
-    z-index: 1;
+    inset: 0;
     display: grid;
     place-items: center;
-    width: var(--seam);
-    box-shadow:
-      2px 0 6px color-mix(in srgb, var(--a-scrim) 25%, transparent),
-      10px 0 36px color-mix(in srgb, var(--a-scrim) 35%, transparent);
   }
   .pen iframe {
     display: block;
@@ -285,60 +291,131 @@ const seo: SeoProps = {
     height: 100%;
     border: 0;
   }
-  .cutaway[data-dragging] {
-    cursor: ew-resize;
-    user-select: none;
-  }
-  .cutaway[data-dragging] iframe {
-    pointer-events: none;
-  }
   .no-preview {
     margin: 0;
     font-size: 14px;
     color: var(--a-on-cover);
   }
 
-  /* ---- the source ---- */
-  .panel {
+  /* ---- the menu ---- */
+  .menu {
     position: absolute;
-    inset: 0 0 0 var(--seam);
+    right: 16px;
+    bottom: 20px;
+    z-index: 1;
     display: flex;
-    flex-direction: column;
-    min-width: 320px;
-    background: var(--a-surface);
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+    padding: 8px;
+    border-radius: 18px;
+    background: var(--a-accent-text);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--a-scrim) 30%, transparent);
+    color: var(--a-bg);
+    /* Past its edges, so the shadow shows. */
+    clip-path: inset(-48px round 18px);
+    transition: clip-path var(--duration-fast) var(--ease-smooth-out);
   }
+  .stage[data-busy] .menu {
+    clip-path: inset(0 var(--clip-r) 0 var(--clip-l) round 18px);
+  }
+  .menu :global(.act) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 11px;
+    background: none;
+    font: 600 13px var(--af-ui);
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration-quick);
+  }
+  .menu :global(.act:hover) {
+    background: color-mix(in srgb, var(--a-bg) 18%, transparent);
+  }
+  .menu :global(:focus-visible) {
+    outline: 2px solid var(--a-bg);
+    outline-offset: -3px;
+  }
+  .menu .square {
+    width: 34px;
+    padding: 0;
+  }
+  .menu [hidden] {
+    display: none;
+  }
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .count {
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .menu .code,
+  .menu .code:hover {
+    padding: 0 12px;
+    background: var(--a-bg);
+    color: var(--a-accent-text);
+  }
+  .menu .code:focus-visible {
+    outline-color: var(--a-accent-text);
+    outline-offset: -5px;
+  }
+
+  /* 680 and under: icons only, in the middle. */
+  @container (max-width: 680px) {
+    .menu :global(.word),
+    .menu [data-pen-full] {
+      display: none;
+    }
+    .menu {
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      left: 0;
+      gap: 4px;
+      margin-inline: auto;
+    }
+    .menu .square {
+      width: 38px;
+    }
+  }
+
+  /* ---- the source, in the drawer ---- */
   .head {
-    padding: 32px 28px 0 32px;
+    flex: none;
+    padding: 20px 24px 0;
   }
-  .head h1 {
+  .head h2 {
     margin: 0;
-    font-family: var(--af-display);
-    font-size: 36px;
+    font-family: var(--af-display), ui-serif, Georgia, serif;
+    font-size: 30px;
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.15;
     color: var(--a-ink);
     overflow-wrap: break-word;
   }
   .head p {
-    margin: 8px 0 0;
+    margin: 6px 0 0;
     font-size: 13px;
     line-height: 1.5;
     color: var(--a-muted);
   }
-  .panel-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-    margin-top: 16px;
-  }
-  .bar {
+  .tabbar-row {
     display: flex;
     flex: none;
     align-items: center;
     gap: 16px;
-    margin-left: 32px;
-    padding-right: 16px;
+    margin: 12px 0 0 24px;
+    padding-right: 20px;
     border-bottom: 1px solid var(--a-line);
   }
   .tabs {
@@ -395,20 +472,20 @@ const seo: SeoProps = {
     color: var(--a-accent-text);
   }
   .view {
+    --gutter: 24px;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-
   .about {
     display: flex;
     flex-direction: column;
     gap: 32px;
     max-width: 640px;
-    padding: 24px 28px 112px 32px;
+    padding: 20px 24px 24px;
   }
-  .more h2 {
+  .more h3 {
     margin: 0 0 12px;
     font-family: var(--af-display);
     font-size: 24px;
@@ -453,146 +530,27 @@ const seo: SeoProps = {
     color: var(--a-muted);
   }
 
-  /* ---- the seam and its menu ---- */
-  .seam {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--seam) - 6px);
-    z-index: 2;
-    width: 12px;
-    background: linear-gradient(var(--a-accent-text), var(--a-accent-text)) center / 2px 100% no-repeat;
-    cursor: ew-resize;
-    touch-action: none;
-  }
-  .menu {
-    position: absolute;
-    bottom: 20px;
-    left: clamp(
-      16px,
-      calc(var(--seam) - var(--grip-x, 222px)),
-      calc(100% - var(--menu-w, 490px) - 16px)
-    );
-    z-index: 3;
+  .actions {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    width: max-content;
-    padding: 8px;
-    border-radius: 18px;
-    background: var(--a-accent-text);
-    box-shadow: 0 10px 28px color-mix(in srgb, var(--a-scrim) 30%, transparent);
-    color: var(--a-bg);
-    /* Past its edges, so the shadow shows. */
-    clip-path: inset(-48px round 18px);
-    transition: clip-path var(--duration-fast) var(--ease-smooth-out);
+    flex: none;
+    gap: 10px;
+    padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--a-line);
   }
-  .cutaway[data-busy] .menu {
-    clip-path: inset(0 var(--clip-r) 0 var(--clip-l) round 18px);
-  }
-  .menu :global(.act) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    height: 40px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: 11px;
-    background: none;
-    font: 600 13px var(--af-ui);
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color var(--duration-quick);
-  }
-  .menu :global(.act:hover) {
-    background: color-mix(in srgb, var(--a-bg) 18%, transparent);
-  }
-  .menu :global(:focus-visible) {
-    outline: 2px solid var(--a-bg);
-    outline-offset: -3px;
-  }
-  .menu .square {
-    width: 34px;
-    padding: 0;
-  }
-  .menu [hidden],
-  .menu .swap {
-    display: none;
-  }
-  .pager {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .count {
-    font-size: 13px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-  .grip {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 40px;
-    border-radius: 11px;
-    background: var(--a-bg);
-    color: var(--a-accent-text);
-    cursor: ew-resize;
-    touch-action: none;
-  }
-  .menu .grip:focus-visible {
-    outline-color: var(--a-accent-text);
-    outline-offset: -5px;
+  .actions :global(.view-pen) {
+    flex: 1;
   }
 
-  /* No room for both: the button swaps them. 680 is COMPACT in lib/cutaway.ts. */
-  @container (max-width: 680px) {
-    .pen {
-      width: 100%;
-      box-shadow: none;
+  @media (max-width: 480px) {
+    .tabs {
+      gap: 18px;
     }
-    .panel {
-      --gutter: 16px;
-      inset: 0;
-      visibility: hidden;
-    }
-    .cutaway[data-view="code"] .panel {
-      z-index: 2;
-      visibility: visible;
-    }
-    .head {
-      padding: 24px 16px 0;
-    }
-    .head h1 {
-      font-size: 30px;
-    }
-    .bar {
-      margin-left: 16px;
-    }
-    .about {
-      padding: 20px 16px 104px;
-    }
-    .seam,
-    .grip,
-    .menu :global(.word) {
-      display: none;
-    }
-    .menu {
-      right: 0;
-      bottom: 14px;
-      left: 0;
-      gap: 2px;
-      margin-inline: auto;
-    }
-    .menu .swap {
-      display: flex;
-    }
-    .menu .swap[aria-pressed="true"] {
-      background: var(--a-bg);
-      color: var(--a-accent-text);
+    .copy-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 </style>
