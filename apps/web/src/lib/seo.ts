@@ -11,10 +11,31 @@ export interface SeoProps {
   description?: string;
   /** Absolute URL, or a path under the site. */
   image?: string;
+  /** Optional alt text for `og:image:alt`. */
+  imageAlt?: string;
+  /** Route key for resolving Sanity `settings.pageShareImages` + built-in `/og/<key>.webp` fallback. */
+  pageKey?: SharePageKey;
   type?: "website" | "article";
   /** ISO date, articles only. */
   publishedTime?: string;
   noindex?: boolean;
+}
+
+export type SharePageKey =
+  | "articles"
+  | "experiments"
+  | "experience"
+  | "skills"
+  | "testimonials"
+  | "bookmarks"
+  | "golf"
+  | "contact";
+
+export interface ShareImageAsset {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
 }
 
 export const SITE_NAME = "Badger3000";
@@ -26,7 +47,49 @@ export const DEFAULT_DESCRIPTION = "Badger3000 — Kyle Ross's AI. Ask about his
  * The default share image: 1200×630 card exported from `design/badger3000v2.pen`
  * (`OG Share Image — Main Site (Split Panel)`).
  */
-export const DEFAULT_IMAGE = { path: "/og/default.webp", width: 1200, height: 630, alt: "Kyle Ross — Badger3000" };
+export const DEFAULT_IMAGE: ShareImageAsset = {
+  path: "/og/default.webp",
+  width: 1200,
+  height: 630,
+  alt: "Kyle Ross — Badger3000",
+};
+
+/** Built-in 1200×630 share cards per route, overridden by `settings.pageShareImages` in Sanity. */
+export const PAGE_SHARE_IMAGES: Record<SharePageKey, ShareImageAsset> = {
+  articles: { path: "/og/articles.webp", width: 1200, height: 630, alt: "Articles — Badger3000" },
+  experiments: { path: "/og/experiments.webp", width: 1200, height: 630, alt: "Experiments — Badger3000" },
+  experience: { path: "/og/experience.webp", width: 1200, height: 630, alt: "Experience — Badger3000" },
+  skills: { path: "/og/skills.webp", width: 1200, height: 630, alt: "Skills — Badger3000" },
+  testimonials: { path: "/og/testimonials.webp", width: 1200, height: 630, alt: "Testimonials — Badger3000" },
+  bookmarks: { path: "/og/bookmarks.webp", width: 1200, height: 630, alt: "Bookmarks — Badger3000" },
+  golf: { path: "/og/golf.webp", width: 1200, height: 630, alt: "Golf scores — Badger3000" },
+  contact: { path: "/og/contact.webp", width: 1200, height: 630, alt: "Contact — Badger3000" },
+};
+
+/** Map a pathname to its `SharePageKey` when a page doesn't pass `seo.pageKey` explicitly. */
+export function sharePageKeyForPath(pathname: string): SharePageKey | undefined {
+  const clean = pathname.replace(/(\/index)?\.html$/, "").replace(/\/+$/, "");
+  switch (clean) {
+    case "/articles":
+      return "articles";
+    case "/codepen":
+      return "experiments";
+    case "/experience":
+      return "experience";
+    case "/skills":
+      return "skills";
+    case "/testimonials":
+      return "testimonials";
+    case "/bookmarks":
+      return "bookmarks";
+    case "/golf":
+      return "golf";
+    case "/contact":
+      return "contact";
+    default:
+      return undefined;
+  }
+}
 
 /** Titles get the site name once: "Projects — Badger3000", never twice. */
 export function pageTitle(title: string | undefined): string {

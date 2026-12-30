@@ -22658,7 +22658,7 @@
           "type": "frame",
           "id": "Jy3WM",
           "x": 0,
-          "y": 727,
+          "y": 206,
           "name": "Design Tokens",
           "width": 1040,
           "stroke": "$a-line",
@@ -35106,22 +35106,7 @@
                           "context": "span · Avatar — Badger3000 agent mark",
                           "width": 36,
                           "height": 36,
-                          "stroke": "$a-line-2",
-                          "strokeWidth": 1,
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "generated-6.png",
-                            "mode": "cover",
-                            "transform": [
-                              1.42,
-                              0,
-                              0,
-                              1.42,
-                              -0.21,
-                              -0.22
-                            ]
-                          },
+                          "fill": "$a-ink",
                           "cornerRadius": 11,
                           "reusable": true,
                           "justifyContent": "center",
@@ -35131,10 +35116,7 @@
                             {
                               "type": "text",
                               "id": "MkzGR",
-                              "x": 6.5,
-                              "y": 7,
                               "name": "Glyph",
-                              "enabled": false,
                               "fill": "$a-surface",
                               "fontFamily": "Inter",
                               "fontSize": 18,
@@ -46094,8 +46076,8 @@
         {
           "type": "frame",
           "id": "Nsfee",
-          "x": 720,
-          "y": 13417,
+          "x": 1455,
+          "y": 13947,
           "name": "Contact — Wide (1920)",
           "context": "section · page / app shell",
           "width": 1920,
@@ -120918,8 +120900,8 @@
         {
           "type": "frame",
           "id": "P3zZS",
-          "x": 2890,
-          "y": 13417,
+          "x": 3625,
+          "y": 13947,
           "name": "Badger3000 — New Main Site Logo",
           "context": "section · new main site logo exploration based on kYOIv risograph badger + locked 4-ink recipe",
           "width": 1200,
@@ -122192,8 +122174,8 @@
         {
           "type": "frame",
           "id": "jAMEB",
-          "x": 4190,
-          "y": 13417,
+          "x": 4925,
+          "y": 13947,
           "name": "Badger3000 — Monogram Head Logo (Refined)",
           "context": "section · refined main site logo based on Candidate B geometric badger head with cleaner facets and subtle architectural elements",
           "width": 1200,
@@ -123033,8 +123015,8 @@
         {
           "type": "frame",
           "id": "EmkMF",
-          "x": 5490,
-          "y": 13417,
+          "x": 6225,
+          "y": 13947,
           "name": "Badger3000 — Precision Seal Logo",
           "context": "section · modular seal logo — ultra-clean geometric badger head cutout + live token-driven vector orbital bezel across light/dark/forest",
           "width": 1200,
@@ -124043,8 +124025,8 @@
         {
           "type": "frame",
           "id": "rtP2T",
-          "x": 6790,
-          "y": 13417,
+          "x": 7525,
+          "y": 13947,
           "name": "Badger3000 — Living State Logo",
           "context": "section · state-reactive main site logo — faceted badger head + live AI telemetry geometry (Idle / Listening / Thinking / Answered)",
           "width": 1200,
@@ -125237,8 +125219,8 @@
         {
           "type": "frame",
           "id": "ygnWl",
-          "x": 8090,
-          "y": 13417,
+          "x": 8825,
+          "y": 13947,
           "name": "Badger3000 — Overprint Press Mark",
           "context": "section · vectorized 3-plate risograph registration logo — live SVG ink separation (Charcoal / Coral / Forest) with optical misregistration",
           "width": 1200,
@@ -127563,311 +127545,639 @@
         },
         {
           "type": "frame",
-          "id": "Lczzq",
-          "x": 4190,
-          "y": 14116,
-          "name": "Badger3000 — Brand & Social Icons (Export Pack)",
-          "context": "section · production export frames for Web, GitHub, and CodePen profile avatars based on cPbP9",
+          "id": "Qfa4O",
+          "x": 2460,
+          "y": 15107,
+          "name": "Editorial Art — Page Subjects (Extended)",
+          "context": "section · extended 4-ink risograph artwork for Experiments, Experience, Skills, Testimonials, Bookmarks, and Contact OG cards",
           "width": 1200,
-          "stroke": "$a-line-2",
+          "stroke": "$a-line",
           "strokeWidth": 1,
           "fill": "$a-bg",
           "cornerRadius": 16,
           "layout": "vertical",
-          "gap": 24,
-          "padding": 36,
+          "gap": 20,
+          "padding": 28,
           "children": [
             {
               "type": "frame",
-              "id": "z7YSn9",
-              "name": "Export Pack Header",
+              "id": "Stynz",
+              "name": "Extended Art Header",
               "width": "fill_container",
               "justifyContent": "space_between",
-              "alignItems": "end",
+              "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "vktnj",
-                  "name": "Export Title Group",
+                  "id": "NCROY",
+                  "name": "Ext Title",
                   "layout": "vertical",
-                  "gap": 4,
+                  "gap": 3,
                   "children": [
                     {
                       "type": "text",
-                      "id": "h1Mlp",
-                      "name": "Export Kicker",
+                      "id": "lKGCz",
+                      "name": "Ext Kicker",
                       "fill": "$a-accent-text",
                       "fontFamily": "$af-mono",
                       "fontSize": 11,
                       "fontWeight": "600",
-                      "letterSpacing": 1.3,
-                      "content": "PRODUCTION EXPORTS · WEB · GITHUB · CODEPEN"
+                      "letterSpacing": 1.2,
+                      "content": "EDITORIAL ART · PAGE SHARE ARTWORK"
                     },
                     {
                       "type": "text",
-                      "id": "c0ZT9",
-                      "name": "Export Title",
+                      "id": "HWNgQ",
+                      "name": "Ext Heading",
                       "fill": "$a-ink",
-                      "fontFamily": "$af-display",
-                      "fontSize": 38,
-                      "fontWeight": "normal",
-                      "lineHeight": 0.98,
-                      "content": "Badger3000 — Site & Profile Icon Masters"
+                      "fontFamily": "$af-ui",
+                      "fontSize": 18,
+                      "fontWeight": "600",
+                      "content": "6 additional page subjects — locked 4-ink risograph system"
                     }
                   ]
                 },
                 {
                   "type": "text",
-                  "id": "L1fTI",
-                  "name": "Export Meta",
+                  "id": "FHbkt",
+                  "name": "Ext Meta",
                   "fill": "$a-subtle",
                   "fontFamily": "$af-mono",
                   "fontSize": 11.5,
                   "fontWeight": "normal",
-                  "content": "Source: generated-6.png · 512×512 masters · circle-safe framing"
+                  "content": "1:1 square · #F4F3EF / #1A1A18 / #E4572E / #1C7C59"
                 }
               ]
             },
             {
               "type": "frame",
-              "id": "Difoe",
-              "name": "Export Masters Row",
+              "id": "chbNV",
+              "name": "Ext Row 1",
               "width": "fill_container",
-              "gap": 24,
+              "gap": 18,
               "children": [
                 {
                   "type": "frame",
-                  "id": "K4FJhG",
-                  "name": "Card — Site App Icon / Favicon",
+                  "id": "p6JX9",
+                  "name": "Tile Experiments · CodePen",
                   "width": "fill_container",
                   "stroke": "$a-line-2",
                   "strokeWidth": 1,
                   "fill": "$a-surface",
-                  "cornerRadius": 16,
+                  "cornerRadius": 14,
                   "layout": "vertical",
                   "clip": true,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "g2y7G",
-                      "name": "Site App Icon / Favicon Preview Stage",
+                      "id": "XrCtb",
+                      "name": "experiments Artwork",
                       "width": "fill_container",
-                      "height": 320,
-                      "fill": "$a-sidebar",
-                      "justifyContent": "center",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-9.png",
+                        "mode": "cover"
+                      },
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ig3D5",
+                      "name": "experiments Caption",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KwKcR",
+                          "name": "experiments Label",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "600",
+                          "content": "Experiments · CodePen"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NHzsv",
+                          "name": "experiments Sub",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Geometric prism, code brackets & orbital paths"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WcxFQ",
+                  "name": "Tile Experience · Timeline",
+                  "width": "fill_container",
+                  "stroke": "$a-line-2",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "kcpWP",
+                      "name": "experience Artwork",
+                      "width": "fill_container",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-11.png",
+                        "mode": "cover"
+                      },
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r0Og7",
+                      "name": "experience Caption",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OWmFZ",
+                          "name": "experience Label",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "600",
+                          "content": "Experience · Timeline"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TBw3E",
+                          "name": "experience Sub",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Architectural bridge, stepped milestones & compass"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TDRbV",
+                  "name": "Tile Skills · Toolbox",
+                  "width": "fill_container",
+                  "stroke": "$a-line-2",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LOklZ",
+                      "name": "skills Artwork",
+                      "width": "fill_container",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-12.png",
+                        "mode": "cover"
+                      },
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QF4L8",
+                      "name": "skills Caption",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uzL9e",
+                          "name": "skills Label",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "600",
+                          "content": "Skills · Toolbox"
+                        },
+                        {
+                          "type": "text",
+                          "id": "wituo",
+                          "name": "skills Sub",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Interlocking geometric gears, set-square & blocks"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rvV2u",
+              "name": "Ext Row 2",
+              "width": "fill_container",
+              "gap": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JovNk",
+                  "name": "Tile Testimonials · Quotes",
+                  "width": "fill_container",
+                  "stroke": "$a-line-2",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "R1hjGO",
+                      "name": "testimonials Artwork",
+                      "width": "fill_container",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-13.png",
+                        "mode": "cover"
+                      },
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JX3QE",
+                      "name": "testimonials Caption",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "w3DG41",
+                          "name": "testimonials Label",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "600",
+                          "content": "Testimonials · Quotes"
+                        },
+                        {
+                          "type": "text",
+                          "id": "hVy5a",
+                          "name": "testimonials Sub",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Sculptural quotation marks & acoustic ripples"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "l5eA5o",
+                  "name": "Tile Bookmarks · Archive",
+                  "width": "fill_container",
+                  "stroke": "$a-line-2",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Xgkuf",
+                      "name": "bookmarks Artwork",
+                      "width": "fill_container",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-8.png",
+                        "mode": "cover"
+                      },
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yXfUy",
+                      "name": "bookmarks Caption",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "fa6H9",
+                          "name": "bookmarks Label",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "600",
+                          "content": "Bookmarks · Archive"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FQag9",
+                          "name": "bookmarks Sub",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Geometric ribbon bookmark, index cards & stack"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RKvnU",
+                  "name": "Tile Contact · Direct Line",
+                  "width": "fill_container",
+                  "stroke": "$a-line-2",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GWxaC",
+                      "name": "contact Artwork",
+                      "width": "fill_container",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-10.png",
+                        "mode": "cover"
+                      },
+                      "clip": true
+                    },
+                    {
+                      "type": "frame",
+                      "id": "he2HD",
+                      "name": "contact Caption",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": [
+                        11,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mGUyo",
+                          "name": "contact Label",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "600",
+                          "content": "Contact · Direct Line"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FeMGw",
+                          "name": "contact Sub",
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "Geometric paper plane, envelope & signal beacon"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "aln1N",
+          "x": 2460,
+          "y": 15930,
+          "name": "OG Share Image — Articles",
+          "context": "meta[og:image] · 1200×630 · articles page share card (/og/articles.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "rBqyg",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fvHTP",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BEXAX",
+                      "name": "Brand Lockup",
+                      "gap": 14,
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "frame",
-                          "id": "iozpz",
-                          "name": "Avatar — Site Icon (512)",
-                          "width": 256,
-                          "height": 256,
+                          "id": "yvUgr",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
                           "stroke": "$a-line-2",
-                          "strokeWidth": 2,
+                          "strokeWidth": 1,
                           "fill": {
                             "type": "image",
                             "enabled": true,
                             "url": "generated-6.png",
                             "mode": "cover",
                             "transform": [
-                              1.36,
+                              1.42,
                               0,
                               0,
-                              1.36,
-                              -0.18,
-                              -0.19
+                              1.42,
+                              -0.21,
+                              -0.22
                             ]
                           },
-                          "cornerRadius": 56,
+                          "cornerRadius": 14,
                           "clip": true
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "y8Rwz",
-                      "name": "Site App Icon / Favicon Meta",
-                      "width": "fill_container",
-                      "stroke": "$a-line",
-                      "strokeWidth": {
-                        "top": 1
-                      },
-                      "layout": "vertical",
-                      "gap": 3,
-                      "padding": [
-                        14,
-                        18
-                      ],
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "U2MJyo",
-                          "name": "Site App Icon / Favicon Name",
-                          "fill": "$a-ink",
-                          "fontFamily": "$af-ui",
-                          "fontSize": 14,
-                          "fontWeight": "600",
-                          "content": "Site App Icon / Favicon"
                         },
                         {
-                          "type": "text",
-                          "id": "XIM1S",
-                          "name": "Site App Icon / Favicon Spec",
-                          "fill": "$a-subtle",
-                          "fontFamily": "$af-mono",
-                          "fontSize": 11,
-                          "fontWeight": "normal",
-                          "content": "512×512 · squircle-ready · /icons/*"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "y3PIAW",
-                  "name": "Card — GitHub Profile Avatar",
-                  "width": "fill_container",
-                  "stroke": "$a-line-2",
-                  "strokeWidth": 1,
-                  "fill": "$a-surface",
-                  "cornerRadius": 16,
-                  "layout": "vertical",
-                  "clip": true,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "FVswU",
-                      "name": "GitHub Profile Avatar Preview Stage",
-                      "width": "fill_container",
-                      "height": 320,
-                      "fill": "$a-sidebar",
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
                           "type": "frame",
-                          "id": "vEEEj",
-                          "name": "Avatar — GitHub (512)",
-                          "width": 256,
-                          "height": 256,
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "generated-6.png",
-                            "mode": "cover",
-                            "transform": [
-                              1.26,
-                              0,
-                              0,
-                              1.26,
-                              -0.13,
-                              -0.14
-                            ]
-                          },
-                          "clip": true
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "X5tK4",
-                      "name": "GitHub Profile Avatar Meta",
-                      "width": "fill_container",
-                      "stroke": "$a-line",
-                      "strokeWidth": {
-                        "top": 1
-                      },
-                      "layout": "vertical",
-                      "gap": 3,
-                      "padding": [
-                        14,
-                        18
-                      ],
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "Q3x5Y",
-                          "name": "GitHub Profile Avatar Name",
-                          "fill": "$a-ink",
-                          "fontFamily": "$af-ui",
-                          "fontSize": 14,
-                          "fontWeight": "600",
-                          "content": "GitHub Profile Avatar"
-                        },
-                        {
-                          "type": "text",
-                          "id": "BjCGP",
-                          "name": "GitHub Profile Avatar Spec",
-                          "fill": "$a-subtle",
-                          "fontFamily": "$af-mono",
-                          "fontSize": 11,
-                          "fontWeight": "normal",
-                          "content": "512×512 · circle-crop safe · cream plate"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Fp4rQ",
-                  "name": "Card — CodePen Profile Avatar",
-                  "width": "fill_container",
-                  "stroke": "$a-line-2",
-                  "strokeWidth": 1,
-                  "fill": "$a-surface",
-                  "cornerRadius": 16,
-                  "layout": "vertical",
-                  "clip": true,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "vx458",
-                      "name": "CodePen Profile Avatar Preview Stage",
-                      "width": "fill_container",
-                      "height": 320,
-                      "fill": "$p-950",
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "h4hQ7O",
-                          "name": "Avatar — CodePen (512)",
-                          "width": 256,
-                          "height": 256,
-                          "fill": "$p-900",
-                          "layout": "none",
-                          "clip": true,
+                          "id": "nT9ux",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "GzHwP",
-                              "x": 18,
-                              "y": 18,
-                              "name": "CodePen Cream Medallion",
-                              "width": 220,
-                              "height": 220,
-                              "stroke": "$p-coral",
-                              "strokeWidth": 3,
-                              "fill": {
-                                "type": "image",
-                                "enabled": true,
-                                "url": "generated-6.png",
-                                "mode": "cover",
-                                "transform": [
-                                  1.36,
-                                  0,
-                                  0,
-                                  1.36,
-                                  -0.18,
-                                  -0.19
-                                ]
-                              },
-                              "cornerRadius": 52,
-                              "clip": true
+                              "id": "I9KhJS",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "i0iGEb",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "k6b95",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "OUDoE",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "qtqoX",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "vqAK0",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
                             }
                           ]
                         }
@@ -127875,43 +128185,2073 @@
                     },
                     {
                       "type": "frame",
-                      "id": "hrAqT",
-                      "name": "CodePen Profile Avatar Meta",
+                      "id": "Qzs91",
+                      "name": "Copy Stack",
                       "width": "fill_container",
-                      "stroke": "$a-line",
-                      "strokeWidth": {
-                        "top": 1
-                      },
                       "layout": "vertical",
-                      "gap": 3,
-                      "padding": [
-                        14,
-                        18
-                      ],
+                      "gap": 20,
                       "children": [
                         {
                           "type": "text",
-                          "id": "yTNq3",
-                          "name": "CodePen Profile Avatar Name",
+                          "id": "VETYe",
+                          "name": "Main Headline",
+                          "width": "fill_container",
                           "fill": "$a-ink",
-                          "fontFamily": "$af-ui",
-                          "fontSize": 14,
-                          "fontWeight": "600",
-                          "content": "CodePen Profile Avatar"
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Articles.",
+                          "textGrowth": "fixed-width"
                         },
                         {
                           "type": "text",
-                          "id": "qLn92",
-                          "name": "CodePen Profile Avatar Spec",
-                          "fill": "$a-subtle",
-                          "fontFamily": "$af-mono",
-                          "fontSize": 11,
+                          "id": "jgETh",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
                           "fontWeight": "normal",
-                          "content": "512×512 · dark editor frame · square/circle"
+                          "lineHeight": 1.5,
+                          "content": "Essays on building for the web — and the occasional detour.",
+                          "textGrowth": "fixed-width"
                         }
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pLPXF",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DQFdn",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/articles"
+                    },
+                    {
+                      "type": "text",
+                      "id": "pwFis",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r2z5A",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "uMoMT",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-1.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "sMuKk",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cEVgH",
+          "x": 3740,
+          "y": 15930,
+          "name": "OG Share Image — Experiments",
+          "context": "meta[og:image] · 1200×630 · experiments page share card (/og/experiments.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "VEfwK",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "r21hZ0",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "psXi4",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "axMCX",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SSFPE",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "lbHtd",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "J4kOw",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "TpNxU",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "yWPfU",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "N5Y3m",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "A0nnV",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "a0gWaG",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wNuLS",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Experiments.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "e1iW3b",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "Live code sketches, interactive pens, and UI explorations.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "HPiLd",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SRjpS",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/codepen"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hzHhO",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PR7KB",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "B5KoqV",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-9.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "g8IzK6",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "m9zPc",
+          "x": 2460,
+          "y": 16640,
+          "name": "OG Share Image — Experience",
+          "context": "meta[og:image] · 1200×630 · experience page share card (/og/experience.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "WRaaz",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ov5VG",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TsApm",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lVMPy",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yePUl",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "WOxbw",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "F914qY",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "gladW",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "HnjNJ",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "u31Ct",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "ddGhU",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oc1Gr",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Crjyd",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Experience.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "X0fUF",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "Twelve years building for the web — roles, teams, and education.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vINSl",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LWtAr",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/experience"
+                    },
+                    {
+                      "type": "text",
+                      "id": "O9zley",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yxtc0",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vN6Ae",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-11.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ppKAU",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fYira",
+          "x": 3740,
+          "y": 16640,
+          "name": "OG Share Image — Skills",
+          "context": "meta[og:image] · 1200×630 · skills page share card (/og/skills.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "FyJnF",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "S5SQm6",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "awvER",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "N08u2G",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UXwBW",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ykiir",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gIYNM",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "O0Fjnu",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "XWQjD",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "rDaID",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "R5lJs",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dDhcT",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "p5E346",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Skills.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "KqkRp",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "The tools, languages, and platforms Kyle reaches for.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NZBne",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pjQSi",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/skills"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MbQzO",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TEck5",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sEVHa",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-12.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "sSRNe",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "YjI9j",
+          "x": 2460,
+          "y": 17350,
+          "name": "OG Share Image — Testimonials",
+          "context": "meta[og:image] · 1200×630 · testimonials page share card (/og/testimonials.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "fBhYi",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vNTbJ",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z4rwgX",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "SXM9M",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "XE4mA",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Q9ers",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "csseS",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "VK49H",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "Z86fl",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "p0oIEs",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "ARv2G",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yH96R",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yw5Pe",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Testimonials.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "U7JOq",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "What the people Kyle has worked with say.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FlMb7",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "p8vzgf",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/testimonials"
+                    },
+                    {
+                      "type": "text",
+                      "id": "FLmLe",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lX7vC",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "n15Q9",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-13.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "VvjdW",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "NKJm4",
+          "x": 3740,
+          "y": 17350,
+          "name": "OG Share Image — Bookmarks",
+          "context": "meta[og:image] · 1200×630 · bookmarks page share card (/og/bookmarks.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "U8qKhS",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J87Wa",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Gt2F6",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QIor9",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vSvfQ",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yYb3S",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "IDVsq",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Emsru",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "U630b",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "f60CdD",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "F1seI4",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JQdi1",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "I4K20",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Bookmarks.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "liMjo",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "Links, references, and tools saved and thought worth keeping.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IeqXt",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G7OlP",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/bookmarks"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lSmL4",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "OEU4G",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ej4M5",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-8.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "oiSLl",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "uh5NW",
+          "x": 2460,
+          "y": 18060,
+          "name": "OG Share Image — Golf",
+          "context": "meta[og:image] · 1200×630 · golf page share card (/og/golf.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "tqb6B",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "LYvfs",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xaPW4",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ZZXDe",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "I5V8N",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "tf2TS",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Agn70",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "eZnMk",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "XSxLG",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "fzFUc",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "V7L6l",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c7ecP8",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "np3wc",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Golf scores.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "aLV1c",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "The other obsession — live handicap index, courses, and rounds.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dFj85",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ifHIA",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/golf"
+                    },
+                    {
+                      "type": "text",
+                      "id": "O5MPuZ",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ye4ip",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RGOEw",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-2.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "U6gEHQ",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "BLAFT",
+          "x": 3740,
+          "y": 18060,
+          "name": "OG Share Image — Contact",
+          "context": "meta[og:image] · 1200×630 · contact page share card (/og/contact.webp)",
+          "width": 1200,
+          "height": 630,
+          "fill": "$a-bg",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "e4wS0",
+              "name": "Left Editorial Panel",
+              "width": 564,
+              "height": 630,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "right": 1
+              },
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "padding": [
+                56,
+                48,
+                48,
+                60
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nhVUi",
+                  "name": "Brand & Headline Stack",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KftaR",
+                      "name": "Brand Lockup",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WiWmH",
+                          "name": "Badger Mark Frame",
+                          "width": 54,
+                          "height": 54,
+                          "effect": {
+                            "type": "shadow",
+                            "shadowType": "outer",
+                            "color": "#1A1A1812",
+                            "offset": {
+                              "x": 0,
+                              "y": 4
+                            },
+                            "blur": 10
+                          },
+                          "stroke": "$a-line-2",
+                          "strokeWidth": 1,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "generated-6.png",
+                            "mode": "cover",
+                            "transform": [
+                              1.42,
+                              0,
+                              0,
+                              1.42,
+                              -0.21,
+                              -0.22
+                            ]
+                          },
+                          "cornerRadius": 14,
+                          "clip": true
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VtTLi",
+                          "name": "Brand Meta",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "v6w9pJ",
+                              "name": "Brand Title Row",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "dk6MA",
+                                  "name": "Brand Wordmark",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 20,
+                                  "fontWeight": "600",
+                                  "letterSpacing": -0.3,
+                                  "content": "Badger3000"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "UqL2b",
+                                  "name": "Online Pill",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 999,
+                                  "gap": 6,
+                                  "padding": [
+                                    3,
+                                    9
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "ellipse",
+                                      "id": "D9jlDJ",
+                                      "name": "Online Dot",
+                                      "width": 7,
+                                      "height": 7,
+                                      "fill": "$a-ok"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "UcEDY",
+                                      "name": "Online Label",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 11.5,
+                                      "fontWeight": "500",
+                                      "content": "online"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Eme44",
+                              "name": "Author Subline",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 12.5,
+                              "fontWeight": "500",
+                              "content": "Digital Technology Consultant"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yUPMP",
+                      "name": "Copy Stack",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KmBJF",
+                          "name": "Main Headline",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 92,
+                          "fontWeight": "normal",
+                          "letterSpacing": -1.4,
+                          "lineHeight": 0.96,
+                          "content": "Get in touch.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "VVW6Y",
+                          "name": "Subheadline",
+                          "width": 440,
+                          "fill": "$a-muted",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 19.5,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.5,
+                          "content": "Start a conversation, send a note, or connect directly.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NucXf",
+                  "name": "Footer Meta Row",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    18,
+                    0,
+                    0,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "URyDW",
+                      "name": "Domain Label",
+                      "fill": "$a-accent-text",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 14.5,
+                      "fontWeight": "600",
+                      "content": "badger3000.com/contact"
+                    },
+                    {
+                      "type": "text",
+                      "id": "wtEsm",
+                      "name": "Location Label",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 13.5,
+                      "fontWeight": "normal",
+                      "content": "Prescott, AZ"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "V3WCG",
+              "name": "Right Stage Panel",
+              "width": 636,
+              "height": 630,
+              "fill": "$a-sidebar",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aIy97",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Editorial Art Panel",
+                  "width": 630,
+                  "height": 630,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-10.png",
+                    "mode": "cover"
+                  },
+                  "clip": true
+                },
+                {
+                  "type": "rectangle",
+                  "id": "R2fgif",
+                  "x": 630,
+                  "y": 0,
+                  "name": "Right Coral Accent Edge",
+                  "width": 6,
+                  "height": 630,
+                  "fill": "$a-accent"
                 }
               ]
             }

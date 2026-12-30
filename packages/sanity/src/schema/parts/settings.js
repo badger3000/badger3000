@@ -91,16 +91,39 @@ export default {
       title: "Share Image",
       name: "share_image",
       type: "image",
+      description: "Default 1200×630 Open Graph share image for the main site (falls back to /og/default.webp).",
       options: {
         hotspot: false, // <-- Defaults to false
       },
       fields: [
+        {
+          name: "alt",
+          type: "string",
+          title: "Alt text",
+        },
         {
           // Editing this field will be hidden behind an "Edit"-button
           name: "attribution",
           type: "string",
           title: "Attribution",
         },
+      ],
+    },
+    {
+      title: "Page Share Images",
+      name: "page_share_images",
+      type: "object",
+      description: "Optional 1200×630 Open Graph share image overrides per route. Leave blank to use the built-in static card.",
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        {title: "Articles", name: "articles", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Experiments (CodePen)", name: "experiments", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Experience", name: "experience", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Skills", name: "skills", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Testimonials", name: "testimonials", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Bookmarks", name: "bookmarks", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Golf scores", name: "golf", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
+        {title: "Contact", name: "contact", type: "image", fields: [{name: "alt", type: "string", title: "Alt text"}]},
       ],
     },
   ],
