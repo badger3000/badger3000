@@ -3,12 +3,10 @@
  * Avatar — pen master `Xu2VY`, the Badger3000 mark.
  * context: span · Avatar — Badger3000 agent mark
  *
- * The traced badge logo (pen `Badger Mark`, `an3Jf`, 19 paths from
- * mad_badger_studios_logo.jpeg) in `assets/badger-mark.svg`, with the pen's
- * plate switched off. It is a brand mark with fixed colours (#010101 art, #fefefe
- * inner plate), not design tokens, so it does not follow the theme. The pen
- * draws it at several sizes; the mark itself is the shape, so a caller only
- * picks a size:
+ * The faceted risograph badger head mark exported from `design/badger3000v2.pen`
+ * (`Avatar — Site Icon (512)`, `iozpz`) as `assets/badger-mark.webp`. It is a
+ * brand mark with fixed four-ink colours (#F4F3EF, #1A1A18, #E4572E, #1C7C59),
+ * so it does not invert with the theme. The pen draws it at several sizes:
  *
  *   24 MobileTopBar title     30 Sidebar brand       64 404
  *   26 AgentMessage           32 Mobile — Menu brand 66 Mobile — Home hero
@@ -17,7 +15,7 @@
  * `mobileSize` swaps to another size at ≤720px (the home hero is 76 → 66).
  * Decorative: the name is always next to it, so the image has empty alt text.
  */
-import mark from "./assets/badger-mark.svg";
+import mark from "./assets/badger-mark.webp";
 
 export type AvatarSize = 24 | 26 | 30 | 32 | 36 | 64 | 66 | 76;
 
