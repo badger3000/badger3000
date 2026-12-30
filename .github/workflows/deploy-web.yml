@@ -54,6 +54,7 @@ jobs:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
           PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID }}
           SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
+          CODEPEN_API_KEY: ${{ secrets.CODEPEN_API_KEY }}
       - name: "Deploy (production - master, content webhook, manual)"
         if: github.ref == 'refs/heads/master'
         run: pnpm --filter @badger3000/web run deploy:worker

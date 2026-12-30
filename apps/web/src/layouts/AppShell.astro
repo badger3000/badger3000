@@ -47,6 +47,9 @@ interface Props {
   /** "tabs" replaces the footer on browse routes (pen `nPhhS`); "footer" is the
       agent home (pen `RQ1cQ`). */
   mobileBottom?: "tabs" | "footer";
+  /** `<main>` owns the whole content section and scrolls inside itself: no
+      TopBar, no Footer (a pen's page, `aO5t8`). */
+  immersive?: boolean;
 }
 
 const {
@@ -59,6 +62,7 @@ const {
   mobileCount,
   mobileTab = "explore",
   mobileBottom = "footer",
+  immersive = false,
 } = Astro.props;
 const profile = settings?.name ? { name: settings.name, location: settings.location ?? "" } : undefined;
 ---
@@ -66,20 +70,22 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
 <div class="shell">
   <Sidebar counts={counts} active={active} profile={profile} />
   <div class="main">
-    <TopBar resumeHref={resumeHref} />
+    {!immersive && <TopBar resumeHref={resumeHref} />}
     <MobileTopBar
       variant={mobileBar}
       title={mobileTitle ?? "Badger3000"}
       count={mobileCount}
       initials={profile?.name?.split(" ").map((p) => p.charAt(0)).slice(0, 2).join("")}
     />
-    <div class="body" transition:name="content" transition:animate={fade({ duration: "0.2s" })}>
+    <div class:list={["body", { immersive }]} transition:name="content" transition:animate={fade({ duration: "0.2s" })}>
       <slot />
-      <Footer
-        links={settings?.links}
-        compact={mobileBottom === "footer"}
-        hideOnMobile={mobileBottom === "tabs"}
-      />
+      {!immersive && (
+        <Footer
+          links={settings?.links}
+          compact={mobileBottom === "footer"}
+          hideOnMobile={mobileBottom === "tabs"}
+        />
+      )}
     </div>
     {mobileBottom === "tabs" && <MobileTabBar active={mobileTab} />}
   </div>
@@ -120,6 +126,13 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
      long ones, which is what makes .body scroll. */
   .body > :global(main) {
     flex: 1 0 auto;
+  }
+  .body.immersive {
+    overflow: hidden;
+  }
+  .body.immersive > :global(main) {
+    flex: 1 1 0;
+    min-height: 0;
   }
 
   @media (max-width: 720px) {

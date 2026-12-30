@@ -105904,7 +105904,7 @@
                   "fontWeight": "600"
                 },
                 "uhWef/L9Ep2Y": {
-                  "content": "28"
+                  "content": "29"
                 },
                 "KgH40/L9Ep2Y": {
                   "content": "13"
@@ -105930,7 +105930,7 @@
               "type": "frame",
               "id": "r7VQG",
               "name": "Cutaway Stage",
-              "context": "main.cutaway · --seam sets the split. Default 53%, fully closed (100%) at ≤720px",
+              "context": "main.cutaway · --seam sets the split. Default 53%, 320px minimum each side, closes at the right edge. Stage 680px or narrower: a Code button swaps pen and source instead",
               "width": "fill_container",
               "height": "fill_container",
               "fill": "$a-surface",
@@ -106042,7 +106042,7 @@
                               "fontFamily": "$af-mono",
                               "fontSize": 11,
                               "fontWeight": "normal",
-                              "content": "209"
+                              "content": "208"
                             }
                           ]
                         },
@@ -106082,7 +106082,7 @@
                               "fontFamily": "$af-mono",
                               "fontSize": 11,
                               "fontWeight": "normal",
-                              "content": "599 lines"
+                              "content": "598 lines"
                             }
                           ]
                         },
@@ -106117,7 +106117,33 @@
                               "fontFamily": "$af-mono",
                               "fontSize": 11,
                               "fontWeight": "normal",
-                              "content": "374"
+                              "content": "373"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AYv7u",
+                          "name": "About Tab",
+                          "context": "tab · description[] via PortableBody, then related pens",
+                          "gap": 6,
+                          "padding": [
+                            10,
+                            0,
+                            11,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "sSOMe",
+                              "name": "About Label",
+                              "fill": "$a-muted",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "About"
                             }
                           ]
                         },
@@ -108107,7 +108133,7 @@
                   "x": 0,
                   "y": 0,
                   "name": "Running Pen",
-                  "context": "clip-path at --seam over the live, chromeless iframe. The iframe stays full width, so the pen never reflows while dragging",
+                  "context": "div.pen · width = --seam. The iframe is laid out at that width, so the pen responds like a resized window and nothing in it is covered",
                   "width": 540,
                   "height": 880,
                   "effect": [
@@ -108170,7 +108196,7 @@
                   "x": 318,
                   "y": 804,
                   "name": "Seam Menu",
-                  "context": "nav aria-label='Pen controls' · rides the seam: pen controls left, source actions right. Clamped 16px inside the stage",
+                  "context": "nav aria-label='Pen controls' · rides the seam: pen controls left, source actions right. Clamped 16px inside the stage. While the pointer or focus is in the pen it shrinks to the grip, which stays where it is; hover, focus or tap brings it back",
                   "height": 56,
                   "effect": {
                     "type": "shadow",
@@ -108254,7 +108280,7 @@
                           "fontFamily": "$af-ui",
                           "fontSize": 13,
                           "fontWeight": "500",
-                          "content": "1 of 28"
+                          "content": "2 of 29"
                         },
                         {
                           "id": "b8ZYIy",

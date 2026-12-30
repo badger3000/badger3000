@@ -7,7 +7,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env", ".env.local", "!public/sitemap.xml", "!public/sitemap-0.xml", "!public/server-sitemap.xml"],
-      "env": ["PUBLIC_*", "NEXT_PUBLIC_*", "SANITY_STUDIO_*", "SANITY_API_TOKEN", "SANITY_PREVIEW", "SITE_URL", "CHAT_MODEL_TIER"],
+      "env": ["PUBLIC_*", "NEXT_PUBLIC_*", "SANITY_STUDIO_*", "SANITY_API_TOKEN", "CODEPEN_API_KEY", "SANITY_PREVIEW", "SITE_URL", "CHAT_MODEL_TIER"],
       "outputs": [
         "dist/**", "!dist/server/.dev.vars", ".astro/**",
         ".next/**", "!.next/cache/**",

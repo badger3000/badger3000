@@ -1,0 +1,100 @@
+---
+/**
+ * PenSource — one file of a pen, highlighted. Pen `EdaLL` in `aO5t8`.
+ * context: pre > code · line numbers aria-hidden · color values carry a swatch
+ *
+ * Highlighted at build time; line numbers and swatches are generated content,
+ * so copying the text copies only the code.
+ */
+import { Code } from "astro:components";
+import type { SourceFile } from "../lib/codepen.ts";
+
+interface Props {
+  file: SourceFile;
+}
+const { file } = Astro.props;
+
+/** Two voices on the page's own surface: names in ink, values in the accent. */
+const theme = {
+  name: "badger-source",
+  type: "light" as const,
+  colors: { "editor.background": "var(--a-surface)", "editor.foreground": "var(--a-ink)" },
+  settings: [
+    { settings: { foreground: "var(--a-ink)", background: "var(--a-surface)" } },
+    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "var(--a-subtle)" } },
+    {
+      scope: ["keyword.control", "storage", "entity.name.tag", "entity.other.attribute-name"],
+      settings: { foreground: "var(--a-ink)", fontStyle: "bold" },
+    },
+    {
+      scope: ["string", "constant", "support.constant", "keyword.other.unit", "support.function.misc.css"],
+      settings: { foreground: "var(--a-accent-text)" },
+    },
+  ],
+};
+
+const COLOR = /^\s*(#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4}))\b/i;
+const swatches = {
+  name: "swatches",
+  span(node: { properties: Record<string, unknown>; children: { type: string; value?: string }[] }) {
+    const color = COLOR.exec(node.children[0]?.value ?? "")?.[1];
+    if (!color) return;
+    node.properties.style = `${String(node.properties.style ?? "")};--swatch:${color}`;
+    node.properties["data-swatch"] = "";
+  },
+};
+const styles = ["css", "scss", "sass", "less", "stylus"].includes(file.lang);
+---
+
+<div class="source">
+  <Code code={file.code} lang={file.lang as never} theme={theme} transformers={styles ? [swatches as never] : []} />
+</div>
+
+<style>
+  .source :global(pre) {
+    margin: 0;
+    padding: 20px 0 104px;
+    overflow-x: auto;
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 20px;
+    tab-size: 2;
+  }
+  .source :global(pre:focus-visible) {
+    outline-offset: -2px;
+  }
+  .source :global(code) {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding-right: 16px;
+    font: inherit;
+    counter-reset: line;
+  }
+  /* The numbers stay put while a long line scrolls under them. */
+  .source :global(.line)::before {
+    content: counter(line);
+    counter-increment: line;
+    position: sticky;
+    left: 0;
+    display: inline-block;
+    width: calc(var(--gutter, 32px) + 30px);
+    padding-left: var(--gutter, 32px);
+    background: var(--a-surface);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--a-faint);
+    user-select: none;
+  }
+  .source :global([data-swatch])::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 6px;
+    border: 1px solid var(--a-line-2);
+    border-radius: 3px;
+    background: var(--swatch);
+    vertical-align: -1px;
+  }
+</style>
