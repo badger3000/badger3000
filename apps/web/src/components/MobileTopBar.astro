@@ -10,7 +10,8 @@
  *
  * Desktop keeps Sidebar + TopBar; this only exists below 720px, which is the
  * only way to reach the nav there. The menu, back and search buttons are
- * IconButton's `ghost` variant, delegated from `lib/shell.ts`.
+ * IconButton's `ghost` variant. Menu and back are delegated from
+ * `lib/shell.ts`; search opens SearchDialog on every variant (lib/search/dialog.ts).
  */
 import { Avatar, IconButton } from "@badger3000/ui";
 
@@ -34,9 +35,12 @@ const { variant = "menu", title = "Badger3000", count, initials = "KR" } = Astro
         <span class="title">
           <span class="page">{title}</span>
         </span>
-        <a class="user" href="/bookmarks" aria-label="Your saved items">
-          {initials}
-        </a>
+        <span class="actions">
+          <IconButton icon="search" label="Search" variant="ghost" aria-haspopup="dialog" data-search-open />
+          <a class="user" href="/bookmarks" aria-label="Your saved items">
+            {initials}
+          </a>
+        </span>
       </>
     ) : variant === "menu" ? (
       <>
@@ -45,9 +49,12 @@ const { variant = "menu", title = "Badger3000", count, initials = "KR" } = Astro
           <Avatar size={24} />
           <span class="name">{title}</span>
         </span>
-        <a class="user" href="/bookmarks" aria-label="Your saved items">
-          {initials}
-        </a>
+        <span class="actions">
+          <IconButton icon="search" label="Search" variant="ghost" aria-haspopup="dialog" data-search-open />
+          <a class="user" href="/bookmarks" aria-label="Your saved items">
+            {initials}
+          </a>
+        </span>
       </>
     ) : (
       <>
@@ -56,7 +63,7 @@ const { variant = "menu", title = "Badger3000", count, initials = "KR" } = Astro
           <span class="page">{title}</span>
           {count !== undefined && <span class="chip">{count}</span>}
         </span>
-        <IconButton icon="search" label="Search" variant="ghost" data-search-focus />
+        <IconButton icon="search" label="Search" variant="ghost" aria-haspopup="dialog" data-search-open />
       </>
     )
   }
@@ -80,6 +87,12 @@ const { variant = "menu", title = "Badger3000", count, initials = "KR" } = Astro
     }
   }
 
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
   .title {
     display: flex;
     align-items: center;

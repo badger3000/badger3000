@@ -9,7 +9,6 @@
 import { delegate } from "./island.ts";
 import { THEMES, applyTheme, isTheme, readTheme } from "./theme.ts";
 import { reset } from "./chat.ts";
-import { reveal } from "./scroll.ts";
 
 const drawer = () => document.querySelector<HTMLDialogElement>("[data-drawer]");
 const composer = () => document.querySelector<HTMLInputElement>("[data-composer-input]");
@@ -158,20 +157,6 @@ delegate("click", "[data-suggestion]", (chip) => {
   field.value = prompt;
   field.focus({ preventScroll: true });
   field.dispatchEvent(new Event("input", { bubbles: true }));
-});
-
-// --- Search ----------------------------------------------------------------
-
-// The pen's mobile bar has a search button but no field; the page owns the only
-// search input, so the button focuses that instead of being decorative. A field
-// in the page header is hidden on mobile (pen Fn67n) until this opens it.
-delegate("click", "[data-search-focus]", () => {
-  const field = document.querySelector<HTMLInputElement>('input[name="q"]:not([data-composer-input])');
-  if (!field) return;
-  const header = field.closest<HTMLElement>("[data-pagehead]");
-  if (header) header.dataset.searchOpen = "";
-  reveal(field, "center");
-  field.focus({ preventScroll: true });
 });
 
 // --- Soft keyboard ----------------------------------------------------------

@@ -31,6 +31,7 @@ import { skillsForChatQuery, skillsQuery } from "./skills.ts";
 import { testimonialsForChatQuery, testimonialsQuery } from "./testimonials.ts";
 import { topicsQuery } from "./topics.ts";
 import { feedQuery } from "./feed.ts";
+import { searchTextQuery } from "./search.ts";
 import { articleBySlugQuery, articleSlugsQuery, experimentBySlugQuery, experimentSlugsQuery } from "./detail.ts";
 
 export * from "./articles.ts";
@@ -45,6 +46,7 @@ export * from "./skills.ts";
 export * from "./testimonials.ts";
 export * from "./topics.ts";
 export * from "./detail.ts";
+export * from "./search.ts";
 
 /** Browse views: name → query, one per page's projection. */
 export const browseQueries = {
@@ -87,7 +89,7 @@ export const detailQueries = {
 } as const;
 
 /** Every query by name, for linting, parsing and diffing (`sanity:check`). */
-export const queries = { ...browseQueries, ...chatQueries, ...detailQueries, feed: feedQuery } as const;
+export const queries = { ...browseQueries, ...chatQueries, ...detailQueries, feed: feedQuery, searchText: searchTextQuery } as const;
 
 /** The real `groq` tag and `defineQuery`, for callers that write their own. */
 export { default as groq, defineQuery } from "groq";

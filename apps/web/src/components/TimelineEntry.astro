@@ -12,6 +12,7 @@
 import { tintFor } from "@badger3000/tokens/covers";
 import { ExternalLink } from "@badger3000/ui";
 import { thumb } from "../lib/sanity/thumb.ts";
+import { educationAnchor, roleAnchor } from "../lib/search/anchor.ts";
 import type { ExperienceEntry, EducationEntry } from "../lib/sanity/types.ts";
 
 interface Props {
@@ -33,9 +34,10 @@ const dates = [entry.startDate, entry.endDate ?? "Present"].filter(Boolean).join
 const logo = thumb(entry.logo?.asset?.url, 44);
 const monogram = heading.trim().charAt(0);
 const searchSeed = heading;
+const anchor = "title" in entry ? roleAnchor(entry) : educationAnchor(entry);
 ---
 
-<div class:list={["row", className]}>
+<div class:list={["row", className]} id={anchor}>
   {
     logo ? (
       <img class="logo" src={logo.src} srcset={logo.srcset} alt="" width={44} height={44} loading="lazy" />
@@ -77,6 +79,8 @@ const searchSeed = heading;
     padding: 4px 18px;
     border-radius: 14px;
     background: var(--a-surface);
+    /* Clear of the phone's floating top bar (lib/bars.ts). */
+    scroll-margin-top: calc(var(--bar-top, 0px) + 16px);
   }
   .logo {
     flex: none;

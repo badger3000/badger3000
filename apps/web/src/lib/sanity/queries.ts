@@ -11,7 +11,7 @@ import type {
   Testimonial,
   Topic,
 } from "./types.ts";
-import type { FeedQueryResult } from "@badger3000/sanity/types";
+import type { FeedQueryResult, SearchTextQueryResult } from "@badger3000/sanity/types";
 import {
   articlesQuery,
   bookmarksQuery,
@@ -23,6 +23,7 @@ import {
   feedQuery,
   golfPageQuery,
   projectsQuery,
+  searchTextQuery,
   settingsQuery,
   skillsQuery,
   testimonialsQuery,
@@ -47,6 +48,7 @@ export {
   golfPageQuery,
   groq,
   projectsQuery,
+  searchTextQuery,
   settingsQuery,
   skillsQuery,
   testimonialsQuery,
@@ -78,4 +80,6 @@ export const createQuerySet = (run: Run) => ({
   counts: () => run<Record<string, number>>(countsQuery, {}),
   /** The RSS feeds (src/lib/feed.ts). */
   feed: () => run<FeedQueryResult>(feedQuery, []),
+  /** Body text for the search index. */
+  searchText: () => run<SearchTextQueryResult>(searchTextQuery, []),
 });

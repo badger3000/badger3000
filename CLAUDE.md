@@ -38,6 +38,7 @@ pnpm --filter @badger3000/web run check                     # astro check (TS ov
 pnpm --filter @badger3000/web run build                     # static build into dist/, then verify-dist
 pnpm --filter @badger3000/web run sanity:check              # parse every GROQ projection, then fetch counts
 pnpm --filter @badger3000/web run sanity:check -- --parse   # syntax only, no network
+pnpm --filter @badger3000/web run search:check              # search index links and ranking, offline
 pnpm --filter @badger3000/web run preview                   # serve dist/
 pnpm --filter @badger3000/web run deploy:dry                # build + wrangler deploy --dry-run
 pnpm --filter @badger3000/web run deploy                    # build + wrangler deploy
@@ -59,7 +60,7 @@ curl -fsS "$URL/api/articles-feed" | xmllint --noout -  # RSS check (the README 
 
 Env comes from `apps/legacy-next/.env.local`, with the same `PUBLIC_*` names as `apps/web/.env`; a symlink (`ln -s ../web/.env apps/legacy-next/.env.local`) is fine. The Next build needs Sanity credentials, so CI only lints and typechecks it.
 
-There is no unit test suite; verification is `check`/`lint`/`typecheck`/`build`/`sanity:check` plus the sitemap scripts.
+There is no unit test suite; verification is `check`/`lint`/`typecheck`/`build`/`sanity:check`/`search:check` plus the sitemap scripts.
 
 ## `apps/web` architecture
 
@@ -67,6 +68,7 @@ There is no unit test suite; verification is `check`/`lint`/`typecheck`/`build`/
 - **Content layer:** `src/lib/sanity/` is the only code that knows about Sanity — `client.ts` (env via `astro:env`), `queries.ts` (one GROQ projection per browse view, aliased so the pen's `← field` bindings match, refs dereferenced in GROQ), `types.ts` (aliases of the generated `@badger3000/sanity/types`; fields are nullable, so call sites pass `field ?? undefined` or a fallback). Queries live in `packages/sanity/src/queries/`; after changing a query or the schema, run `pnpm turbo run typegen --filter=@badger3000/sanity` and commit `schema.json` and `sanity.types.ts`. **When the pen and the schema disagree, the schema wins.** The dataset is private, so reads use `SANITY_API_TOKEN`; `PUBLIC_SANITY_USE_CDN` defaults to **true** (the CDN works with the token). Drafts are opt-in: `SANITY_PREVIEW=drafts`; otherwise the published perspective.
 - **Agent chat (ADR 0008):** `POST /api/chat` = `lib/agent/intents.ts` (keyword/regex classify) → `lib/agent/retrieve.ts` (GROQ per intent → cards) → `lib/agent/compose.ts` (optional Workers AI via the `AI` binding) → `{ intent, text, cards, suggestions?, composed }`. Deterministic template phrasing is the real answer path; the model tier is off by default (`CHAT_MODEL_TIER`) and any model output must pass the grounding check. No vendor LLM keys.
 - **Chat client:** `src/lib/chat.ts` is a vanilla island. Bubble/message/card markup is defined once in Astro components and cloned from `<template data-chat-*>` elements — change markup in the `.astro` component, not in JS. The thread lives in `sessionStorage`, not the URL.
+- **Site search (ADR 0016):** `pages/search-index.json.ts` writes one record per item at build (`lib/search/records.ts`); `SearchDialog.astro` + `lib/search/dialog.ts` load it and MiniSearch on first use (⌘K / Ctrl K, `/`). A new content type needs a record there, and `lib/search/anchor.ts` if it has no page. Rows are cloned from `<template data-search-*>`. Check with `search:check`.
 - **Navigation:** `<ClientRouter />` in `layouts/Base.astro`. Only `AppShell`'s scroll area has `transition:name="content"`; the chrome is re-rendered (never `transition:persist`) so `aria-current` stays correct, and components must (re)initialise on `astro:page-load` (`lib/island.ts`; document-level delegates in `lib/shell.ts`). `.body` is the sole scroll container; scroll positions are saved per URL in `sessionStorage`.
 - **Env (ADR 0010):** browser-visible vars use `PUBLIC_` and are declared in `env.schema` in `astro.config.mjs` (all optional so credential-less builds work; the client throws naming the missing key on first use). Secrets are `context: "server"` and read via `astro:env/server`. Never give a secret a `PUBLIC_` prefix. The Next app reads `PUBLIC_X ?? NEXT_PUBLIC_X` until the cutover deletes the fallbacks.
 

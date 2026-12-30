@@ -10,10 +10,9 @@
  * (pen fix P-4 drops them from the master: props title, count, sub, actions).
  *
  * At ≤720px it follows Mobile — Browse (`Fn67n`), which has no page header at
- * all: the mobile bar carries title and count, Ask Badger (`.ask`) is gone and
- * search is the bar's icon. So the title block and `.ask` hide, and a search
- * `Input` in the actions stays hidden until that icon sets `data-search-open`
- * (`lib/shell.ts`). The header itself hides when nothing else is left in it.
+ * all: the mobile bar carries title, count and search, and Ask Badger (`.ask`)
+ * is gone. So the title block and `.ask` hide, and the header itself hides when
+ * nothing else is left in it.
  */
 import CountBadge from "./CountBadge.astro";
 
@@ -82,12 +81,11 @@ const { title, count, countLabel, sub } = Astro.props;
     /* The mobile bar carries the title and count (pen yM5Vm), so the title block
        would just repeat it. It is hidden visually only: the h1 is still the
        page's heading for assistive tech. */
-    .actions > :global(.ask),
-    .pagehead:not([data-search-open]) .actions > :global(.input) {
+    .actions > :global(.ask) {
       display: none;
     }
     .left,
-    .pagehead:not([data-search-open]):not(:has(> .actions > :global(:not(.ask, .input)))) {
+    .pagehead:not(:has(> .actions > :global(:not(.ask)))) {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -102,10 +100,6 @@ const { title, count, countLabel, sub } = Astro.props;
       flex: 1;
       flex-wrap: wrap;
       justify-content: flex-end;
-    }
-    .actions > :global(.input) {
-      flex: 1;
-      min-width: 0;
     }
   }
 </style>

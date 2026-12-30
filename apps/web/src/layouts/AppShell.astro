@@ -7,7 +7,7 @@
  * Every page renders inside this. Two things are deliberate:
  *
  * **The chrome is fixed; only the content scrolls.** `.shell` is exactly one
- * viewport tall with `overflow: hidden`, so the sidebar and topbar never move.
+ * viewport tall with `overflow: clip`, so the sidebar and topbar never move.
  * The sidebar scrolls inside its own column if the nav ever outgrows the
  * viewport; `.body` is the single scroll container.
  *
@@ -30,6 +30,7 @@ import Footer from "../components/Footer.astro";
 import MobileTopBar from "../components/MobileTopBar.astro";
 import MobileDrawer from "../components/MobileDrawer.astro";
 import MobileTabBar, { type Tab } from "../components/MobileTabBar.astro";
+import SearchDialog from "../components/SearchDialog.astro";
 import type { SiteSettings } from "../lib/sanity/types.ts";
 
 interface Props {
@@ -37,7 +38,6 @@ interface Props {
   active?: string;
   counts?: Record<string, number | undefined>;
   settings?: SiteSettings | null;
-  resumeHref?: string;
   /** Mobile bar shape: "menu" on the agent home, "page" on browse routes. */
   mobileBar?: "menu" | "page" | "titled";
   /** Page name for the browse variant. */
@@ -58,7 +58,6 @@ const {
   active,
   counts,
   settings,
-  resumeHref,
   mobileBar = "menu",
   mobileTitle,
   mobileCount,
@@ -72,7 +71,7 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
 <div class="shell">
   <Sidebar counts={counts} active={active} profile={profile} />
   <div class="main">
-    {!immersive && <TopBar resumeHref={resumeHref} />}
+    {!immersive && <TopBar />}
     {!immersive && (
       <MobileTopBar
         variant={mobileBar}
@@ -94,6 +93,7 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
     {mobileBottom === "tabs" && <MobileTabBar active={mobileTab} />}
   </div>
   <MobileDrawer counts={counts} active={active} profile={profile} />
+  <SearchDialog />
 </div>
 
 <style>
@@ -107,14 +107,17 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
     display: grid;
     grid-template-columns: 264px 1fr;
     height: 100dvh;
-    overflow: hidden;
+    /* `clip`, not `hidden`: a `hidden` box can still be scrolled by a jump to
+       an anchor or `scrollIntoView`, which slid the top bar and sidebar off
+       screen. */
+    overflow: clip;
   }
   .main {
     display: flex;
     flex-direction: column;
     min-width: 0;
     height: 100dvh;
-    overflow: hidden;
+    overflow: clip;
     background: var(--a-bg);
   }
   /* The one scroll container on the page. */

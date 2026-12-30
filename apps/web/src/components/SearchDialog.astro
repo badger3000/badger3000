@@ -1,0 +1,331 @@
+---
+/**
+ * SearchDialog — pen master `nDMqy` (rows: SearchResult `rIJm1`).
+ * context: dialog[aria-label=Search] · input[role=combobox] + div[role=listbox]
+ * grouped by type ← /search-index.json
+ *
+ * Rendered once by AppShell. A `<dialog>` opened with `showModal()`, so Esc, the
+ * focus trap and focus return come with it. Behaviour is in
+ * lib/search/dialog.ts, which clones the groups and rows from the templates
+ * here, so change their markup here and not in the script.
+ */
+import { Button, Icon } from "@badger3000/ui";
+import { searchIcons } from "../lib/search/records.ts";
+---
+
+<dialog class="search" id="site-search" aria-label="Search" data-search-dialog>
+  <div class="field">
+    <Icon name="search" size={16} class="lens" />
+    <input
+      type="text"
+      role="combobox"
+      aria-label="Search everything"
+      aria-expanded="true"
+      aria-controls="site-search-results"
+      aria-autocomplete="list"
+      placeholder="Search everything…"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      data-search-input
+    />
+    <button type="button" class="close" aria-label="Close search" data-search-close>
+      <kbd aria-hidden="true">esc</kbd>
+      <Icon name="x" size={18} />
+    </button>
+  </div>
+
+  <div class="scroll">
+    <div id="site-search-results" class="results" role="listbox" aria-label="Results" data-search-results></div>
+    <div class="message" data-search-empty hidden>
+      <Icon name="search-x" size={20} />
+      <p class="message-title" data-search-empty-title></p>
+      <p>Try a shorter word or a different topic.</p>
+    </div>
+    <div class="message" data-search-error hidden>
+      <Icon name="cloud-off" size={20} />
+      <p class="message-title">Search didn’t load</p>
+      <p>Check your connection and try again.</p>
+      <Button variant="secondary" size="sm" type="button" label="Try again" data-search-retry>
+        <Icon slot="icon" name="rotate-ccw" />
+      </Button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="keys" aria-hidden="true">
+      <span><kbd>↑↓</kbd> move</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>esc</kbd> close</span>
+    </span>
+    <span class="count" role="status" data-search-count></span>
+  </div>
+
+  <template data-search-group>
+    <div class="group" role="group">
+      <div class="label" role="presentation" data-search-label></div>
+    </div>
+  </template>
+  <template data-search-row>
+    <a class="row" role="option" tabindex="-1" aria-selected="false">
+      <span class="box" data-search-icon-slot></span>
+      <span class="title" data-search-title></span>
+      <span class="meta" data-search-meta></span>
+      <span class="go out"><Icon name="arrow-up-right" size={13} /></span>
+      <span class="go enter"><Icon name="corner-down-left" size={13} /></span>
+      <span class="sr" data-search-newtab hidden>(opens in a new tab)</span>
+    </a>
+  </template>
+  {
+    searchIcons.map((name) => (
+      <template data-search-icon={name}>
+        <Icon name={name} size={15} />
+      </template>
+    ))
+  }
+</dialog>
+
+<script>
+  import "../lib/search/dialog.ts";
+</script>
+
+<style>
+  .search {
+    width: min(560px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(600px, 76dvh);
+    margin: 12dvh auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--a-line);
+    border-radius: 14px;
+    background: var(--a-surface);
+    color: var(--a-ink);
+    font-family: var(--af-ui), ui-sans-serif, system-ui, sans-serif;
+    box-shadow: 0 18px 44px color-mix(in srgb, var(--a-scrim) 20%, transparent);
+  }
+  .search[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .search::backdrop {
+    background: color-mix(in srgb, var(--a-scrim) 45%, transparent);
+  }
+
+  .field {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--a-line);
+  }
+  .field :global(.lens) {
+    flex: none;
+    color: var(--a-faint);
+  }
+  /* The one field in the dialog, always focused: the caret is the indicator. */
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--a-ink);
+    font-family: inherit;
+    font-size: 15px;
+  }
+  input::placeholder {
+    color: var(--a-subtle);
+  }
+  .close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--a-ink);
+    cursor: pointer;
+  }
+  .close :global(svg) {
+    display: none;
+  }
+  kbd {
+    padding: 1px 5px;
+    border: 1px solid var(--a-line-2);
+    border-radius: 5px;
+    background: var(--a-surface);
+    color: var(--a-subtle);
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+  }
+
+  .scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .results {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+  }
+  .results:empty {
+    display: none;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .label {
+    padding: 10px 10px 4px;
+    color: var(--a-subtle);
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    color: var(--a-ink);
+    text-decoration: none;
+    scroll-margin: 8px;
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--a-bg);
+    color: var(--a-muted);
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .meta {
+    flex: none;
+    max-width: 40%;
+    overflow: hidden;
+    color: var(--a-subtle);
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .go {
+    display: none;
+    flex: none;
+    color: var(--a-faint);
+  }
+  .row[data-external] .out,
+  .row[aria-selected="true"]:not([data-external]) .enter {
+    display: flex;
+  }
+  .row[aria-selected="true"] {
+    background: var(--a-accent-soft);
+  }
+  .row[aria-selected="true"] .box {
+    background: var(--a-surface);
+  }
+  .row[aria-selected="true"] :is(.box, .meta, .go) {
+    color: var(--a-accent-text);
+  }
+
+  .message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 34px 24px;
+    color: var(--a-muted);
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .message[hidden] {
+    display: none;
+  }
+  .message p {
+    margin: 0;
+  }
+  .message .message-title {
+    color: var(--a-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .foot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 16px;
+    border-top: 1px solid var(--a-line);
+    background: var(--a-bg);
+    color: var(--a-subtle);
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+  }
+  .keys {
+    display: flex;
+    gap: 14px;
+  }
+  .count {
+    margin-left: auto;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Phones: the whole screen, following the visible area while the keyboard is
+     up (`--app-h`, lib/shell.ts). */
+  @media (max-width: 720px) {
+    .search {
+      width: 100%;
+      height: var(--app-h, 100dvh);
+      max-height: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+    /* Under 16px, iOS zooms the page to the field. */
+    input {
+      font-size: 16px;
+    }
+    .close {
+      width: 24px;
+      height: 24px;
+    }
+    .close kbd,
+    .keys {
+      display: none;
+    }
+    .close :global(svg) {
+      display: block;
+    }
+  }
+</style>
