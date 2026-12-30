@@ -61,9 +61,8 @@ const { counts = {}, active, profile } = Astro.props;
   <span class="grp">Explore</span>
   {/* Motion spec: the pen's Sidebar context. */}
   <nav class="nav" aria-label="Explore content" data-glide>
-    {/* Pills behind the items (lib/nav-glide.ts); the current page's is on top. */}
-    <span class="pill" aria-hidden="true" data-glide-hover></span>
-    <span class="pill current" aria-hidden="true" data-glide-active></span>
+    {/* The current page's fill, moved by lib/nav-glide.ts. Hover only recolors. */}
+    <span class="pill" aria-hidden="true" data-glide-pill></span>
     {
       nav.map((item) => (
         <NavItem
@@ -227,8 +226,8 @@ const { counts = {}, active, profile } = Astro.props;
     position: relative;
     z-index: 1;
   }
-  /* With the script running the pills draw the surface, so the items don't.
-     Without it they keep NavItem's own hover and active fills. */
+  /* With the script running the pill draws the active surface, so the item
+     doesn't. Without it the item keeps NavItem's own fill. */
   .nav[data-glide="on"] :global(.item) {
     border-color: transparent;
     background: transparent;
@@ -241,7 +240,7 @@ const { counts = {}, active, profile } = Astro.props;
     left: 0;
     box-sizing: border-box;
     height: 0;
-    border: 1px solid transparent;
+    border: 1px solid var(--a-line);
     border-radius: 9px;
     background: var(--a-surface);
     opacity: 0;
@@ -252,9 +251,6 @@ const { counts = {}, active, profile } = Astro.props;
       opacity var(--duration-fast) ease,
       background-color var(--duration-slow) ease,
       border-color var(--duration-slow) ease;
-  }
-  .pill.current {
-    border-color: var(--a-line);
   }
   .spacer {
     flex: 1;
