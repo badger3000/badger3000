@@ -23,10 +23,10 @@ export const DEFAULT_TITLE = "Badger3000 — Kyle Ross's AI";
 export const DEFAULT_DESCRIPTION = "Badger3000 — Kyle Ross's AI. Ask about his projects, writing, and experience.";
 
 /**
- * The default share image: the Next site's header art, at its real size (the
- * Next metadata claimed 1200×630). A designed 1200×630 card is a pen item.
+ * The default share image: 1200×630 card exported from `design/badger3000v2.pen`
+ * (`OG Share Image — Main Site (Split Panel)`).
  */
-export const DEFAULT_IMAGE = { path: "/og/default.webp", width: 490, height: 320, alt: "Kyle Ross — Badger3000" };
+export const DEFAULT_IMAGE = { path: "/og/default.webp", width: 1200, height: 630, alt: "Kyle Ross — Badger3000" };
 
 /** Titles get the site name once: "Projects — Badger3000", never twice. */
 export function pageTitle(title: string | undefined): string {
