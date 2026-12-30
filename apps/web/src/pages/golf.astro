@@ -41,46 +41,44 @@ const empty = view.shown.length === 0;
     <Icon slot="icon" name="sparkles" />
   </Button>
 
-  <div data-browse>
-    <section class="summary" aria-label="Handicap summary" data-item data-search="handicap index whs best round average courses played">
-      <HandicapCard
-        index={handicap.index}
-        trend={handicap.trend}
-        since={handicap.since}
-        note={handicap.note}
-        source={handicap.source}
-        needs={handicap.needs}
-      />
-      <dl class="stats">
-        <div>
-          <dt class="sr">Best round · last 20</dt>
-          <dd><StatTile icon="trophy" value={empty ? "—" : summary.best} label="Best round · last 20" /></dd>
-        </div>
-        <div>
-          <dt class="sr">Average · last 20</dt>
-          <dd><StatTile icon="activity" value={empty ? "—" : summary.avg} label="Average · last 20" /></dd>
-        </div>
-        <div>
-          <dt class="sr">Courses played</dt>
-          <dd><StatTile icon="map-pin" value={summary.courses || "—"} label="Courses played" /></dd>
-        </div>
-      </dl>
-    </section>
+  <section class="summary" aria-label="Handicap summary">
+    <HandicapCard
+      index={handicap.index}
+      trend={handicap.trend}
+      since={handicap.since}
+      note={handicap.note}
+      source={handicap.source}
+      needs={handicap.needs}
+    />
+    <dl class="stats">
+      <div>
+        <dt class="sr">Best round · last 20</dt>
+        <dd><StatTile icon="trophy" value={empty ? "—" : summary.best} label="Best round · last 20" /></dd>
+      </div>
+      <div>
+        <dt class="sr">Average · last 20</dt>
+        <dd><StatTile icon="activity" value={empty ? "—" : summary.avg} label="Average · last 20" /></dd>
+      </div>
+      <div>
+        <dt class="sr">Courses played</dt>
+        <dd><StatTile icon="map-pin" value={summary.courses || "—"} label="Courses played" /></dd>
+      </div>
+    </dl>
+  </section>
 
-    {
-      empty ? (
-        <p class="empty" data-item data-search="no rounds yet">
-          No rounds logged yet. Add one in Studio and it shows up here, with the handicap once there are three.
-        </p>
-      ) : (
-        <>
-          <GolfChart cols={view.chart.cols} basis={view.chart.basis} used={view.used} first={view.chart.first} last={view.chart.last} />
-          <CourseStrip courses={view.courses} />
-          <RoundsTable rounds={view.shown} countedCount={view.countedCount} range={view.range} />
-        </>
-      )
-    }
-  </div>
+  {
+    empty ? (
+      <p class="empty">
+        No rounds logged yet. Add one in Studio and it shows up here, with the handicap once there are three.
+      </p>
+    ) : (
+      <>
+        <GolfChart cols={view.chart.cols} basis={view.chart.basis} used={view.used} first={view.chart.first} last={view.chart.last} />
+        <CourseStrip courses={view.courses} />
+        <RoundsTable rounds={view.shown} countedCount={view.countedCount} range={view.range} />
+      </>
+    )
+  }
 
   <CourseDrawer courses={view.drawerCourses} windowSize={20} />
 </Browse>
@@ -136,6 +134,5 @@ const empty = view.shown.length === 0;
 </style>
 
 <script>
-  import "../lib/browse.ts";
   import "../lib/golf-page.ts";
 </script>

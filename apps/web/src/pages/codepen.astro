@@ -42,13 +42,13 @@ const chips = topics
     <Icon slot="icon" name="sparkles" />
   </Button>
 
-  <FilterBar chips={chips} searchPlaceholder="Search…" searchLabel="Search experiments" />
+  {chips.length > 0 && <FilterBar chips={chips} />}
 
   <div data-browse>
     <ul class="grid" data-grid>
       {
         experiments.map((pen) => (
-          <li data-item data-search={[pen.title, pen.topic ?? "", pen.excerpt ?? ""].join(" ").toLowerCase()}>
+          <li data-item>
             <ContentCard
               level={2}
               seed={pen.id}
@@ -65,7 +65,6 @@ const chips = topics
         ))
       }
     </ul>
-    <p class="empty" data-empty hidden>Nothing matches that search.</p>
   </div>
 </Browse>
 
@@ -77,11 +76,6 @@ const chips = topics
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .empty {
-    margin: 0;
-    font-size: 13px;
-    color: var(--a-subtle);
   }
 
   @media (max-width: 1080px) {

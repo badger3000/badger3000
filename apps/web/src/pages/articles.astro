@@ -29,8 +29,6 @@ const [featured, ...rest] = articles;
 const usedTopics = new Set(articles.map((a) => a.topic));
 const chips = topics
   .flatMap((t) => (t.title && t.slug && usedTopics.has(t.slug) ? [{ label: t.title, value: t.slug }] : []));
-const index = (a: (typeof articles)[number]) =>
-  [a.title ?? "", a.topic ?? ""].join(" ").toLowerCase();
 ---
 
 <Browse
@@ -47,7 +45,7 @@ const index = (a: (typeof articles)[number]) =>
     <Icon slot="icon" name="sparkles" />
   </Button>
 
-  <FilterBar chips={chips} searchPlaceholder="Search writing…" searchLabel="Search articles" />
+  {chips.length > 0 && <FilterBar chips={chips} />}
 
   <div data-browse>
     {
@@ -83,7 +81,7 @@ const index = (a: (typeof articles)[number]) =>
     <ul class="grid" data-grid>
       {
         rest.slice(1).map((article) => (
-          <li data-item data-search={index(article)}>
+          <li data-item>
             <ContentCard
               level={2}
               seed={article.id}
@@ -97,7 +95,6 @@ const index = (a: (typeof articles)[number]) =>
         ))
       }
     </ul>
-    <p class="empty" data-empty hidden>Nothing matches that search.</p>
   </div>
 </Browse>
 
@@ -179,11 +176,6 @@ const index = (a: (typeof articles)[number]) =>
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .empty {
-    margin: 0;
-    font-size: 13px;
-    color: var(--a-subtle);
   }
 
   @media (max-width: 1080px) {

@@ -22,7 +22,7 @@ interface Props {
 const { cols, basis = "differential", used, first, last } = Astro.props;
 ---
 
-<figure class="chart" data-item data-search="last 20 rounds chart bars handicap counts">
+<figure class="chart">
   <figcaption class="head">
     <span class="cl">Last {cols.length === 1 ? "round" : `${cols.length} rounds`}</span>
     {

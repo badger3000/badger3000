@@ -5609,44 +5609,6 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "m6TuH",
-                                  "name": "search",
-                                  "width": 220,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "CorWg",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "NMqdH",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search projects…"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
                                   "id": "c9gwL",
                                   "name": "viewtoggle",
                                   "stroke": "$a-line-2",
@@ -6813,44 +6775,6 @@
                                       "fontSize": 13,
                                       "fontWeight": "600",
                                       "content": "Ask Badger"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "BNLHK",
-                                  "name": "search",
-                                  "width": 200,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "S7q1s",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "rjork",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search writing…"
                                     }
                                   ]
                                 }
@@ -8258,44 +8182,6 @@
                                       "fontSize": 13,
                                       "fontWeight": "600",
                                       "content": "Ask Badger"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "bMwPi",
-                                  "name": "search",
-                                  "width": 190,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "NKQBu",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "l9pm1I",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search…"
                                     }
                                   ]
                                 }
@@ -10138,44 +10024,6 @@
                                       "content": "Ask Badger"
                                     }
                                   ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "kdJW9",
-                                  "name": "search",
-                                  "width": 190,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "WlSCj",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "hhQLh",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search skills…"
-                                    }
-                                  ]
                                 }
                               ]
                             }
@@ -11575,23 +11423,6 @@
                                       "content": "Ask Badger"
                                     }
                                   ]
-                                },
-                                {
-                                  "id": "z3t1lm",
-                                  "type": "ref",
-                                  "ref": "WIcVr",
-                                  "name": "search",
-                                  "width": 190,
-                                  "descendants": {
-                                    "Q2Z3o": {
-                                      "width": 15,
-                                      "height": 15
-                                    },
-                                    "EGwhZ": {
-                                      "content": "Search links…",
-                                      "fontSize": 13
-                                    }
-                                  }
                                 }
                               ]
                             }
@@ -20433,44 +20264,6 @@
                                       "fontSize": 13,
                                       "fontWeight": "600",
                                       "content": "Ask Badger"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "pDTEC",
-                                  "name": "search",
-                                  "width": 220,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "eYrLG",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "pFNfo",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search projects…"
                                     }
                                   ]
                                 },
@@ -31843,44 +31636,6 @@
                                 },
                                 {
                                   "type": "frame",
-                                  "id": "Yv6YX",
-                                  "name": "search",
-                                  "width": 220,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "xYgf2",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "gUS3J",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search projects…"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
                                   "id": "F8zFY",
                                   "name": "viewtoggle",
                                   "stroke": "$a-line-2",
@@ -36846,7 +36601,7 @@
                           "type": "frame",
                           "id": "pL9CR",
                           "name": "Sidebar",
-                          "context": "aside · Sidebar — content-type nav",
+                          "context": "aside · Sidebar — content-type nav · motion: one pill glides behind the nav — on hover or keyboard focus it leaves the active item, follows, and returns; on navigation the active pill glides from the previous page's item to the new one · 300ms ease-smooth-out · none under reduced motion",
                           "width": 264,
                           "height": "fill_container",
                           "stroke": "$a-line",
@@ -37441,7 +37196,7 @@
                               "type": "frame",
                               "id": "c7nNxr",
                               "name": "Actions",
-                              "context": "div.actions · slot=actions (AskBadger, search Input)",
+                              "context": "div.actions · slot=actions (AskBadger) · no search field: site search lives in the TopBar (SearchTrigger)",
                               "gap": 10,
                               "alignItems": "center",
                               "slot": [
@@ -37470,18 +37225,6 @@
                                       "fontSize": 13
                                     }
                                   }
-                                },
-                                {
-                                  "id": "UfxIU",
-                                  "type": "ref",
-                                  "ref": "WIcVr",
-                                  "name": "Search",
-                                  "width": 200,
-                                  "descendants": {
-                                    "EGwhZ": {
-                                      "content": "Search projects…"
-                                    }
-                                  }
                                 }
                               ]
                             }
@@ -37497,7 +37240,7 @@
                       "fontFamily": "$af-mono",
                       "fontSize": 10,
                       "fontWeight": "normal",
-                      "content": "PageHeader · title + CountBadge + Button(Ask) + Input + FilterChip row"
+                      "content": "PageHeader · title + CountBadge + Button(Ask) + FilterChip row"
                     }
                   ]
                 }
@@ -131940,44 +131683,6 @@
                                       "fontSize": 13,
                                       "fontWeight": "600",
                                       "content": "Ask Badger"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "TZX5D",
-                                  "name": "search",
-                                  "width": 200,
-                                  "stroke": "$a-line-2",
-                                  "strokeWidth": 1,
-                                  "fill": "$a-surface",
-                                  "cornerRadius": 10,
-                                  "gap": 8,
-                                  "padding": [
-                                    9,
-                                    12
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "YgEgg",
-                                      "name": "i",
-                                      "width": 15,
-                                      "height": 15,
-                                      "library": "lucide",
-                                      "icon": "search",
-                                      "fill": "$a-faint"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "BspgE",
-                                      "name": "p",
-                                      "fill": "$a-faint",
-                                      "fontFamily": "$af-ui",
-                                      "fontSize": 13,
-                                      "fontWeight": "normal",
-                                      "content": "Search writing…"
                                     }
                                   ]
                                 }

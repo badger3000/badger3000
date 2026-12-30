@@ -25,7 +25,7 @@ const { rounds, countedCount, range } = Astro.props;
 const rows = [...rounds].reverse();
 ---
 
-<section class="rounds" data-item data-search={`last 20 rounds table all counted ${rounds.map((r) => `${r.course?.name ?? ""} ${r.teeName ?? ""} ${r.date}`).join(" ")}`}>
+<section class="rounds">
   <header class="head">
     <div class="hl">
       <h2>{rounds.length > 1 ? `Last ${rounds.length} rounds` : "Rounds"}</h2>
