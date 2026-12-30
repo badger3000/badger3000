@@ -24,8 +24,8 @@ const month = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
 const usedTopics = new Set(experiments.map((e) => e.topic));
-const chips = topics
-  .flatMap((t) => (t.title && t.slug && usedTopics.has(t.slug) ? [{ label: t.title, value: t.slug }] : []));
+// Cards carry the topic's title (`topic->title`), so chips match on it.
+const chips = topics.flatMap((t) => (t.title && usedTopics.has(t.title) ? [{ label: t.title, value: t.title }] : []));
 ---
 
 <Browse
@@ -48,7 +48,7 @@ const chips = topics
     <ul class="grid" data-grid>
       {
         experiments.map((pen) => (
-          <li data-item>
+          <li data-item data-topic={pen.topic ?? undefined}>
             <ContentCard
               level={2}
               seed={pen.id}

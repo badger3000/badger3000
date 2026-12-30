@@ -6609,7 +6609,7 @@
           "x": 1360,
           "y": 4714,
           "name": "Browse — Articles",
-          "context": "section · page / app shell",
+          "context": "section · page / app shell · topic filter: All shows the featured row (newest two) above the grid; a topic hides the featured row and shows every match in the grid, the newest two included · chips = topics the articles carry",
           "width": 1280,
           "height": 1160,
           "stroke": "$a-line",

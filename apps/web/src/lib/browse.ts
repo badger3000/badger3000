@@ -3,7 +3,7 @@
  *
  * The site is a static build, so there is no server to ask: each item carries
  * `data-item` and `data-topic`, and this hides the ones outside the pressed
- * chip. A root that also has `button[data-view]`s and a `[data-grid]` gets the
+ * chip. The root gets `data-filtered` while a topic is chosen. A root that also has `button[data-view]`s and a `[data-grid]` gets the
  * grid | list toggle (Projects).
  *
  * Mounted through `island()`, so it binds once per `[data-browse]` per page-load.
@@ -22,6 +22,7 @@ island("[data-browse]", (root) => {
       const topic = chip.dataset.filterChip ?? "all";
       for (const other of chips) other.setAttribute("aria-pressed", String(other === chip));
       for (const item of items) item.hidden = topic !== "all" && item.dataset.topic !== topic;
+      root.toggleAttribute("data-filtered", topic !== "all");
     });
   }
 

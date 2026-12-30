@@ -27,8 +27,8 @@ const month = (iso: string) =>
 
 const [featured, ...rest] = articles;
 const usedTopics = new Set(articles.map((a) => a.topic));
-const chips = topics
-  .flatMap((t) => (t.title && t.slug && usedTopics.has(t.slug) ? [{ label: t.title, value: t.slug }] : []));
+// Cards carry the topic's title (`topic->title`), so chips match on it.
+const chips = topics.flatMap((t) => (t.title && usedTopics.has(t.title) ? [{ label: t.title, value: t.title }] : []));
 ---
 
 <Browse
@@ -78,10 +78,11 @@ const chips = topics
       )
     }
 
+    {/* Every article: `lead` ones show here only when a topic is chosen. */}
     <ul class="grid" data-grid>
       {
-        rest.slice(1).map((article) => (
-          <li data-item>
+        articles.map((article, i) => (
+          <li class:list={{ lead: i < 2 }} data-item data-topic={article.topic ?? undefined}>
             <ContentCard
               level={2}
               seed={article.id}
@@ -176,6 +177,13 @@ const chips = topics
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Unfiltered, the newest two are the featured row, so the grid skips them.
+     A topic drops that row and shows every match in the grid. */
+  [data-browse]:not([data-filtered]) .lead,
+  [data-browse][data-filtered] .featured {
+    display: none;
   }
 
   @media (max-width: 1080px) {
