@@ -12,32 +12,91 @@
  * `https://www.badger3000.com/...` with no trailing slash. `/` also gets the
  * `Person` JSON-LD, built from the Sanity settings document.
  */
-import type { SeoProps } from "../lib/seo.ts";
+import type { SeoProps, ShareImageAsset } from "../lib/seo.ts";
 import {
   AUTHOR,
   DEFAULT_DESCRIPTION,
   DEFAULT_IMAGE,
+  PAGE_SHARE_IMAGES,
   SITE_NAME,
   absoluteUrl,
   canonicalUrl,
   pageTitle,
+  sharePageKeyForPath,
 } from "../lib/seo.ts";
-import { getSettings } from "../lib/sanity/index.ts";
+import { getSettings, imageUrl as sanityImageUrl } from "../lib/sanity/index.ts";
 
 type Props = SeoProps;
 
-const { title, description = DEFAULT_DESCRIPTION, image, type = "website", publishedTime, noindex = false } = Astro.props;
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image,
+  imageAlt,
+  pageKey,
+  type = "website",
+  publishedTime,
+  noindex = false,
+} = Astro.props;
 
 const site = Astro.site ?? new URL(Astro.url.origin);
 const fullTitle = pageTitle(title);
 const url = canonicalUrl(Astro.url.pathname, site);
-const imageUrl = absoluteUrl(image ?? DEFAULT_IMAGE.path, site);
-// Width and height are only known for the default image.
-const imageSize = image ? undefined : DEFAULT_IMAGE;
 const feed = new URL("/rss.xml", site).href;
 
 const isHome = url === new URL("/", site).href;
-const settings = isHome ? await getSettings() : null;
+const resolvedPageKey = pageKey ?? sharePageKeyForPath(Astro.url.pathname);
+const settings = await getSettings();
+
+/**
+ * Share image priority:
+ * 1. Explicit `seo.image` (e.g. an article or CodePen detail hero image)
+ * 2. Sanity `settings.pageShareImages[key]` for this route
+ * 3. Built-in static `/og/<key>.webp` for this route
+ * 4. Sanity `settings.shareImage` (site-wide default override)
+ * 5. Built-in static `/og/default.webp`
+ */
+const cmsPageImage = resolvedPageKey ? settings?.pageShareImages?.[resolvedPageKey] : undefined;
+const cmsDefaultImage = settings?.shareImage;
+
+let ogImageUrl: string;
+let imageSize: ShareImageAsset | undefined;
+
+if (image) {
+  ogImageUrl = absoluteUrl(image, site);
+  imageSize = undefined;
+} else if (cmsPageImage?.asset?.url) {
+  const dims = cmsPageImage.asset.metadata?.dimensions;
+  ogImageUrl = sanityImageUrl(cmsPageImage.asset.url, { width: 1200, format: "jpg" }) ?? cmsPageImage.asset.url;
+  imageSize = {
+    path: ogImageUrl,
+    width: dims?.width ? Math.min(1200, Math.round(dims.width)) : 1200,
+    height:
+      dims?.width && dims?.height
+        ? Math.round((Math.min(1200, dims.width) / dims.width) * dims.height)
+        : 630,
+    alt: imageAlt ?? cmsPageImage.alt ?? PAGE_SHARE_IMAGES[resolvedPageKey!].alt,
+  };
+} else if (resolvedPageKey) {
+  const builtIn = PAGE_SHARE_IMAGES[resolvedPageKey];
+  ogImageUrl = absoluteUrl(builtIn.path, site);
+  imageSize = { ...builtIn, alt: imageAlt ?? builtIn.alt };
+} else if (cmsDefaultImage?.asset?.url) {
+  const dims = cmsDefaultImage.asset.metadata?.dimensions;
+  ogImageUrl = sanityImageUrl(cmsDefaultImage.asset.url, { width: 1200, format: "jpg" }) ?? cmsDefaultImage.asset.url;
+  imageSize = {
+    path: ogImageUrl,
+    width: dims?.width ? Math.min(1200, Math.round(dims.width)) : 1200,
+    height:
+      dims?.width && dims?.height
+        ? Math.round((Math.min(1200, dims.width) / dims.width) * dims.height)
+        : 630,
+    alt: imageAlt ?? cmsDefaultImage.alt ?? DEFAULT_IMAGE.alt,
+  };
+} else {
+  ogImageUrl = absoluteUrl(DEFAULT_IMAGE.path, site);
+  imageSize = { ...DEFAULT_IMAGE, alt: imageAlt ?? DEFAULT_IMAGE.alt };
+}
 const person = isHome
   ? {
       "@context": "https://schema.org",
@@ -64,7 +123,7 @@ const jsonLd = person && JSON.stringify(person).replace(/</g, "\\u003c");
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 {!noindex && <meta property="og:url" content={url} />}
-<meta property="og:image" content={imageUrl} />
+<meta property="og:image" content={ogImageUrl} />
 {
   imageSize && (
     <>
@@ -80,7 +139,7 @@ const jsonLd = person && JSON.stringify(person).replace(/</g, "\\u003c");
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image" content={ogImageUrl} />
 
 <link rel="alternate" type="application/rss+xml" title={`${AUTHOR} - Articles`} href={feed} />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />

@@ -10,6 +10,17 @@ export const settingsQuery = defineQuery(`*[_type == "settings"][0] {
   description,
   availability{ status, label },
   "avatarImage": avatar_image ${IMAGE},
+  "shareImage": share_image ${IMAGE},
+  "pageShareImages": page_share_images {
+    "articles": articles ${IMAGE},
+    "experiments": experiments ${IMAGE},
+    "experience": experience ${IMAGE},
+    "skills": skills ${IMAGE},
+    "testimonials": testimonials ${IMAGE},
+    "bookmarks": bookmarks ${IMAGE},
+    "golf": golf ${IMAGE},
+    "contact": contact ${IMAGE}
+  },
   "links": links[]->{ siteName, webUrl }
 }`);
 
