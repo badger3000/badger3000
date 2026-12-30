@@ -4,14 +4,11 @@
  *
  *   PageHead (Bookmarks + count) · Grid: 2 across of folder cards
  *
- * The dataset holds 888 bookmarks, so the search is the only thing between a
- * visitor and a wall of links — it filters folders and rows together. Every
- * bookmark stays on the page, but only the first folder renders open; a search
- * opens the folders it matches. Folders carry no `data-search`: `browse.ts`
- * reads their text and links instead of the page shipping every title twice.
+ * The dataset holds 888 bookmarks. Every one stays on the page, but only the
+ * first folder renders open. Finding one by name is site search's job (the
+ * TopBar).
  */
 import Browse from "../layouts/Browse.astro";
-import { FilterBar } from "@badger3000/ui";
 import BookmarkFolder from "../components/BookmarkFolder.astro";
 import { getBookmarks, getCounts, getSettings } from "../lib/sanity/index.ts";
 
@@ -36,19 +33,8 @@ const sorted = [...folders.entries()].sort(([a], [b]) => a.localeCompare(b));
   countLabel="bookmarks"
   sub="Things Kyle saved and thought worth keeping."
 >
-  <div data-browse>
-    <FilterBar searchPlaceholder="Search bookmarks…" searchLabel="Search bookmarks" />
-
-    <div class="grid">
-      {
-        sorted.map(([name, items], index) => (
-          <div data-item>
-            <BookmarkFolder name={name} bookmarks={items} open={index === 0} />
-          </div>
-        ))
-      }
-    </div>
-    <p class="empty" data-empty hidden>No bookmark matches that search.</p>
+  <div class="grid">
+    {sorted.map(([name, items], index) => <BookmarkFolder name={name} bookmarks={items} open={index === 0} />)}
   </div>
 </Browse>
 
@@ -58,21 +44,10 @@ const sorted = [...folders.entries()].sort(([a], [b]) => a.localeCompare(b));
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 16px;
-    margin-top: 22px;
   }
-  .empty {
-    margin: 22px 0 0;
-    font-size: 13px;
-    color: var(--a-subtle);
-  }
-
   @media (max-width: 1080px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
-
-<script>
-  import "../lib/browse.ts";
-</script>

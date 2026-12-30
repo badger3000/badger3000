@@ -195,17 +195,8 @@ delegate("pointermove", '[data-search-results] [role="option"]', (row) => {
   if (row.getAttribute("aria-selected") !== "true") select(row);
 });
 
-delegate<MouseEvent>("click", '[data-search-results] [role="option"]', (row, event) => {
+delegate<MouseEvent>("click", '[data-search-results] [role="option"]', (_row, event) => {
   // Opening in another tab leaves the search as it was.
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = row as HTMLAnchorElement;
-  // A section on this page may be hidden by the page's own filter: clear it.
-  if (link.pathname === location.pathname && link.hash) {
-    const filter = document.querySelector<HTMLInputElement>('main input[name="q"]');
-    if (filter?.value) {
-      filter.value = "";
-      filter.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-  }
   dialog()?.close();
 });

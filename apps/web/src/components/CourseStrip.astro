@@ -21,7 +21,7 @@ const { courses } = Astro.props;
 
 {
   courses.length > 0 && (
-    <section class="courses" data-courses data-item data-search={`courses played ${courses.map((c) => c.name).join(" ")}`}>
+    <section class="courses" data-courses>
       <header class="head">
         <div class="hl">
           <h2>Courses played</h2>
