@@ -12,6 +12,7 @@
 import { ExternalLink, Icon } from "@badger3000/ui";
 import { tintFor } from "@badger3000/tokens/covers";
 import { thumb } from "../lib/sanity/thumb.ts";
+import { testimonialAnchor } from "../lib/search/anchor.ts";
 import type { Testimonial } from "../lib/sanity/types.ts";
 
 interface Props {
@@ -29,7 +30,7 @@ const role = [testimonial.role, testimonial.company].filter(Boolean).join(" · "
 const photo = thumb(testimonial.photo?.asset?.url, 32);
 ---
 
-<figure class:list={["card", className]}>
+<figure class:list={["card", className]} id={testimonialAnchor(testimonial)}>
   <Icon name="quote" size={18} class="mark" />
   <blockquote>{testimonial.content}</blockquote>
   <figcaption>
@@ -67,6 +68,7 @@ const photo = thumb(testimonial.photo?.asset?.url, 32);
     border: 1px solid var(--a-line);
     border-radius: 14px;
     background: var(--a-surface);
+    scroll-margin-top: calc(var(--bar-top, 0px) + 16px);
   }
   :global(.mark) {
     color: var(--a-accent);

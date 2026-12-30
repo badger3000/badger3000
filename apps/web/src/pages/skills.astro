@@ -12,6 +12,7 @@
 import Browse from "../layouts/Browse.astro";
 import { Button, Icon, ShieldsBadge } from "@badger3000/ui";
 import { getSkills, getCounts, getSettings } from "../lib/sanity/index.ts";
+import { skillsAnchor } from "../lib/search/anchor.ts";
 
 const [categories, counts, settings] = await Promise.all([getSkills(), getCounts(), getSettings()]);
 const total = categories.reduce((sum, category) => sum + (category.skills?.length ?? 0), 0);
@@ -34,7 +35,7 @@ const total = categories.reduce((sum, category) => sum + (category.skills?.lengt
   <ul class="grid">
     {
       categories.map((category) => (
-        <li class="group">
+        <li class="group" id={skillsAnchor(category.name)}>
           <h2 class="label">{category.name}</h2>
           <div class="badges">
             {(category.skills ?? []).map((skill) => (
@@ -68,6 +69,7 @@ const total = categories.reduce((sum, category) => sum + (category.skills?.lengt
     border: 1px solid var(--a-line);
     border-radius: 14px;
     background: var(--a-surface);
+    scroll-margin-top: calc(var(--bar-top, 0px) + 16px);
   }
   .label {
     margin: 0;

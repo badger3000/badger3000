@@ -4,18 +4,11 @@
  * context: header · TopBar
  *
  * The theme picker lives in the Sidebar profile block now, not here — the
- * TopBar only owns status and the Résumé link. Routes that need a switch
- * settle for the sidebar anyway, and stripping the duplicate toggle was the
- * point: one place to change the skin, paired with the user it changes for.
+ * TopBar only owns status and site search. Routes that need a switch settle for
+ * the sidebar anyway: one place to change the skin, paired with the user it
+ * changes for. The résumé is on /experience.
  */
-import { Button, Icon } from "@badger3000/ui";
-
-interface Props {
-  /** Where the Résumé link points until the printable résumé exists (phase 3). */
-  resumeHref?: string;
-}
-
-const { resumeHref = "/experience" } = Astro.props;
+import SearchTrigger from "./SearchTrigger.astro";
 ---
 
 <header class="topbar">
@@ -25,10 +18,7 @@ const { resumeHref = "/experience" } = Astro.props;
     <span class="status">online</span>
   </span>
   <span class="right">
-    {/* pen `vqw23`: a secondary Button at the small size */}
-    <Button variant="secondary" size="sm" href={resumeHref} label="Résumé">
-      <Icon slot="icon" name="file-text" />
-    </Button>
+    <SearchTrigger />
   </span>
 </header>
 

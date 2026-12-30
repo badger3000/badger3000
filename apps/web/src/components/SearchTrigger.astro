@@ -1,0 +1,58 @@
+---
+/**
+ * SearchTrigger — pen master `H1TrdP`.
+ * context: button[aria-haspopup=dialog][aria-keyshortcuts] · opens SearchDialog
+ *
+ * The secondary sm Button's metrics with the shortcut beside the label. The hint
+ * renders as ⌘K and lib/search/dialog.ts rewrites it off a Mac.
+ */
+import { Icon } from "@badger3000/ui";
+---
+
+<button
+  type="button"
+  class="trigger"
+  data-search-open
+  aria-haspopup="dialog"
+  aria-controls="site-search"
+  aria-keyshortcuts="Meta+K Control+K"
+>
+  <Icon name="search" size={14} />
+  <span>Search</span>
+  <kbd data-search-hint aria-hidden="true">⌘K</kbd>
+</button>
+
+<style>
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px 6px 12px;
+    border: 1px solid var(--a-line-2);
+    border-radius: 11px;
+    background: var(--a-surface);
+    color: var(--a-ink);
+    font-family: var(--af-ui);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .trigger :global(svg) {
+    color: var(--a-muted);
+  }
+  .trigger:hover {
+    border-color: var(--a-accent);
+    color: var(--a-accent-text);
+  }
+  kbd {
+    padding: 1px 5px;
+    border: 1px solid var(--a-line-2);
+    border-radius: 5px;
+    color: var(--a-subtle);
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+  }
+</style>

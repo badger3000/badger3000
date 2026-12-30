@@ -18,6 +18,7 @@ export {
   getTopics,
   getSettings,
   getCounts,
+  getSearchText,
 } from "./client.ts";
 export { imageUrl, API_VERSION } from "@badger3000/sanity";
 export { thumb } from "./thumb.ts";

@@ -77,4 +77,5 @@ export const {
   topics: getTopics,
   settings: getSettings,
   counts: getCounts,
+  searchText: getSearchText,
 } = querySet;
