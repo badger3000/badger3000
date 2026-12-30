@@ -3,8 +3,7 @@
  * CourseDrawer — pen `CourseDrawer` (`R4UF9`, open in `pe68N`).
  * context: dialog#course-drawer[aria-modal][aria-labelledby=course-drawer-title]
  *
- * One `<dialog>` for the page, opened with `showModal()` (Esc, focus trap and
- * the `::backdrop` scrim come with it; MobileDrawer.astro's pattern). Each
+ * One `Drawer.astro` for the page (its frame, sliding and closing). Each
  * course's body is rendered once into a `<template data-course-body="slug">`
  * and cloned in by `lib/golf-page.ts` — markup stays here, nothing is fetched.
  *
@@ -15,11 +14,9 @@
  *             tee highlighted, `aria-current`) · YOUR ROUNDS HERE (best / avg /
  *             best diff, then one spark row per round)
  *   actions   Ask Badger about {course} + the course website (pinned)
- *
- * Right-hand, `min(480px, 100vw)`, 100dvh; slides in over 240ms (none under
- * reduced motion, from base.css).
  */
-import { Button, CountsPill, ExternalLink, Icon, IconButton, TeeSwatch } from "@badger3000/ui";
+import { Button, CountsPill, ExternalLink, Icon, TeeSwatch } from "@badger3000/ui";
+import Drawer from "./Drawer.astro";
 import type { CourseView } from "../lib/golf-view.ts";
 
 interface Props {
@@ -31,13 +28,9 @@ const { courses, windowSize } = Astro.props;
 const yards = (n?: number) => (n ? n.toLocaleString("en-US") : "—");
 ---
 
-<dialog class="drawer" id="course-drawer" aria-labelledby="course-drawer-title" data-course-drawer>
-  <header class="bar">
-    <span class="eyebrow">Course</span>
-    <IconButton icon="x" label="Close course details" data-course-close />
-  </header>
+<Drawer id="course-drawer" labelledby="course-drawer-title" eyebrow="Course" closeLabel="Close course details" data-course-drawer>
   <div class="slot" data-course-slot></div>
-</dialog>
+</Drawer>
 
 {
   courses.map((c) => (
@@ -398,48 +391,6 @@ const yards = (n?: number) => (n ? n.toLocaleString("en-US") : "—");
 </style>
 
 <style>
-  .drawer {
-    width: min(480px, 100vw);
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0 0 0 auto;
-    padding: 0;
-    border: 0;
-    border-left: 1px solid var(--a-line);
-    background: var(--a-surface);
-    color: var(--a-ink);
-    font-family: var(--af-ui), ui-sans-serif, system-ui, sans-serif;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .drawer::backdrop {
-    background: color-mix(in srgb, var(--a-scrim) 45%, transparent);
-  }
-  .drawer[open] {
-    display: flex;
-    animation: course-in 0.24s ease;
-  }
-  @keyframes course-in {
-    from {
-      transform: translateX(100%);
-    }
-  }
-  .bar {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--a-line);
-  }
-  .eyebrow {
-    font-family: var(--af-mono), ui-monospace, monospace;
-    font-size: 10.5px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--a-subtle);
-  }
   .slot {
     display: contents;
   }

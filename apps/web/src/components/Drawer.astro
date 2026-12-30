@@ -1,0 +1,85 @@
+---
+/**
+ * Drawer — the right-hand panel a page opens over itself. Pen `R4UF9`'s frame:
+ * the golf page's course (`pe68N`) and a pen's source (`aO5t8`) both use it.
+ * context: dialog[aria-modal][aria-labelledby]
+ *
+ * A `<dialog>` opened with `showModal()`, so Esc, the focus trap and the
+ * `::backdrop` scrim come with it. The close button and a click on the scrim are
+ * in lib/drawer.ts; opening it is the page's business. The slot goes under the
+ * pinned bar, and a child with `flex: 1` and its own scrolling fills the rest.
+ *
+ * `min(480px, 100vw)`, 100dvh; slides in over 240ms (none under reduced motion,
+ * from base.css).
+ */
+import { IconButton } from "@badger3000/ui";
+
+interface Props {
+  id: string;
+  /** Id of the heading that names it. */
+  labelledby: string;
+  /** The small label in the bar. */
+  eyebrow: string;
+  closeLabel: string;
+  [key: `data-${string}`]: unknown;
+}
+
+const { id, labelledby, eyebrow, closeLabel, ...rest } = Astro.props;
+---
+
+<dialog class="drawer" id={id} aria-labelledby={labelledby} data-side-drawer {...rest}>
+  <header class="bar">
+    <span class="eyebrow">{eyebrow}</span>
+    <IconButton icon="x" label={closeLabel} data-side-drawer-close />
+  </header>
+  <slot />
+</dialog>
+
+<script>
+  import "../lib/drawer.ts";
+</script>
+
+<style>
+  .drawer {
+    width: min(480px, 100vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--a-line);
+    background: var(--a-surface);
+    color: var(--a-ink);
+    font-family: var(--af-ui), ui-sans-serif, system-ui, sans-serif;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer::backdrop {
+    background: color-mix(in srgb, var(--a-scrim) 45%, transparent);
+  }
+  .drawer[open] {
+    display: flex;
+    animation: drawer-in 0.24s ease;
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  .bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--a-line);
+  }
+  .eyebrow {
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--a-subtle);
+  }
+</style>
