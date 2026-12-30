@@ -121,7 +121,77 @@ const { title, description, seo } = Astro.props;
     mix-blend-mode: normal;
   }
   ::view-transition-group(content) {
-    animation-duration: 0.2s;
+    animation-duration: 0.3s;
+  }
+  /* The router's own fade is a plain cross-fade: let the old page go first and
+     the new one settle upwards into place. */
+  ::view-transition-old(content) {
+    animation: page-out 0.14s ease-in both !important;
+  }
+  ::view-transition-new(content) {
+    animation: page-in 0.3s 0.06s var(--ease-smooth-out) both !important;
+  }
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* A pen's stage (`.pen`, or the cover of the card it came from): the cover
+     grows into it. See lib/transitions.ts. */
+  ::view-transition-group(pen-stage) {
+    overflow: clip;
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease-smooth-out);
+  }
+  ::view-transition-old(pen-stage),
+  ::view-transition-new(pen-stage) {
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 0.3s;
+  }
+  /* The menu stays put while the pens go by under it. */
+  ::view-transition-group(pen-menu) {
+    z-index: 1;
+  }
+  [data-pager]::view-transition-old(content),
+  [data-pager]::view-transition-new(content) {
+    animation: none !important;
+  }
+  [data-pager]::view-transition-old(pen-stage),
+  [data-pager]::view-transition-new(pen-stage) {
+    animation: 0.45s var(--ease-smooth-out) both;
+    mix-blend-mode: normal;
+  }
+  [data-pager="next"]::view-transition-old(pen-stage),
+  [data-pager="previous"]::view-transition-new(pen-stage) {
+    --side: -100%;
+  }
+  [data-pager="next"]::view-transition-new(pen-stage),
+  [data-pager="previous"]::view-transition-old(pen-stage) {
+    --side: 100%;
+  }
+  [data-pager]::view-transition-old(pen-stage) {
+    animation-name: pen-leave;
+  }
+  [data-pager]::view-transition-new(pen-stage) {
+    animation-name: pen-arrive;
+  }
+  @keyframes pen-leave {
+    to {
+      transform: translateX(var(--side));
+    }
+  }
+  @keyframes pen-arrive {
+    from {
+      transform: translateX(var(--side));
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

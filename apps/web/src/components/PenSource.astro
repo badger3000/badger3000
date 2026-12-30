@@ -36,11 +36,21 @@ const theme = {
 const COLOR = /^\s*(#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4}))\b/i;
 const swatches = {
   name: "swatches",
-  span(node: { properties: Record<string, unknown>; children: { type: string; value?: string }[] }) {
-    const color = COLOR.exec(node.children[0]?.value ?? "")?.[1];
+  // The swatch goes right before the color; a token can start with spaces.
+  span(node: { children: unknown[] }) {
+    const value = (node.children[0] as { value?: string } | undefined)?.value ?? "";
+    const color = COLOR.exec(value)?.[1];
     if (!color) return;
-    node.properties.style = `${String(node.properties.style ?? "")};--swatch:${color}`;
-    node.properties["data-swatch"] = "";
+    const text = value.trimStart();
+    node.children = [
+      { type: "text", value: value.slice(0, value.length - text.length) },
+      {
+        type: "element",
+        tagName: "span",
+        properties: { style: `--swatch:${color}`, "data-swatch": "" },
+        children: [{ type: "text", value: text }],
+      },
+    ];
   },
 };
 const styles = ["css", "scss", "sass", "less", "stylus"].includes(file.lang);

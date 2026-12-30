@@ -8,6 +8,7 @@
  * never moves, and what is clipped takes no clicks.
  */
 import { island } from "./island.ts";
+import { menuAt, moveMenu, placeMenu, resetMenu } from "./pen-menu.ts";
 
 const PARAM = "source";
 const setParam = (value: string | null) => {
@@ -54,6 +55,64 @@ island("[data-pen-page]", (stage) => {
     if (pen && document.activeElement === pen) shrink(0);
   }), on);
   addEventListener("focus", grow, on);
+
+  // --- drag the menu ---
+  // From anywhere on it: a press only becomes a drag once it has moved, so the
+  // buttons and links still work.
+  const move = stage.querySelector<HTMLElement>("[data-pen-move]");
+  let drag: { id: number; x: number; y: number; at: { x: number; y: number }; moved: boolean } | undefined;
+  menu.addEventListener("pointerdown", (event) => {
+    const at = menuAt();
+    if (event.button !== 0 || !at) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, at, moved: false };
+  }, on);
+  addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      // Keeps the moves coming when the pointer crosses the pen's frame.
+      menu.setPointerCapture(event.pointerId);
+      stage.dataset.moving = "";
+    }
+    moveMenu({ x: drag.at.x + dx, y: drag.at.y + dy });
+  }, on);
+  const drop = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    // The click that ends a drag comes right after this, and must do nothing.
+    setTimeout(() => {
+      drag = undefined;
+      delete stage.dataset.moving;
+    });
+  };
+  addEventListener("pointerup", drop, on);
+  addEventListener("pointercancel", drop, on);
+  menu.addEventListener("click", (event) => {
+    if (!drag?.moved) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, { ...on, capture: true });
+  // A link would be dragged as a link.
+  menu.addEventListener("dragstart", (event) => event.preventDefault(), on);
+
+  move?.addEventListener("dblclick", resetMenu, on);
+  move?.addEventListener("keydown", (event) => {
+    const by = event.shiftKey ? 96 : 24;
+    const steps: Record<string, [number, number]> = {
+      ArrowLeft: [-by, 0],
+      ArrowRight: [by, 0],
+      ArrowUp: [0, -by],
+      ArrowDown: [0, by],
+    };
+    const step = steps[event.key];
+    const at = menuAt();
+    if (event.key !== "Home" && !step) return;
+    event.preventDefault();
+    if (step && at) moveMenu({ x: at.x + step[0], y: at.y + step[1] });
+    else resetMenu();
+  }, on);
 
   /** The press began on the shrunken menu: a tap there only brings it back. */
   let shrunk = false;
@@ -134,8 +193,12 @@ island("[data-pen-page]", (stage) => {
     menu.style.setProperty("--clip-l", `${code.offsetLeft - 8}px`);
     menu.style.setProperty("--clip-r", `${menu.offsetWidth - code.offsetLeft - code.offsetWidth - 8}px`);
   };
-  const observer = new ResizeObserver(measure);
+  const observer = new ResizeObserver(() => {
+    measure();
+    placeMenu();
+  });
   observer.observe(menu);
+  observer.observe(stage);
   measure();
 
   // Deep link: /codepen/pixel-forge?source=js opens it on load.

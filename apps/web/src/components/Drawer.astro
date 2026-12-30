@@ -9,7 +9,8 @@
  * in lib/drawer.ts; opening it is the page's business. The slot goes under the
  * pinned bar, and a child with `flex: 1` and its own scrolling fills the rest.
  *
- * `min(480px, 100vw)`, 100dvh; slides in over 240ms (none under reduced motion,
+ * `min(480px, 100vw)`, 100dvh, or with `resizable` the width the reader left it at
+ * (`--drawer-w`, lib/drawer.ts); slides in over 240ms (none under reduced motion,
  * from base.css).
  */
 import { IconButton } from "@badger3000/ui";
@@ -21,10 +22,12 @@ interface Props {
   /** The small label in the bar. */
   eyebrow: string;
   closeLabel: string;
+  /** Lets the reader drag its left edge, on screens wide enough to have one. */
+  resizable?: boolean;
   [key: `data-${string}`]: unknown;
 }
 
-const { id, labelledby, eyebrow, closeLabel, ...rest } = Astro.props;
+const { id, labelledby, eyebrow, closeLabel, resizable = false, ...rest } = Astro.props;
 ---
 
 <dialog class="drawer" id={id} aria-labelledby={labelledby} data-side-drawer {...rest}>
@@ -33,6 +36,22 @@ const { id, labelledby, eyebrow, closeLabel, ...rest } = Astro.props;
     <IconButton icon="x" label={closeLabel} data-side-drawer-close />
   </header>
   <slot />
+  {/* Last, so opening the drawer puts focus on the close button. */}
+  {
+    resizable && (
+      <div
+        class="resize"
+        role="separator"
+        tabindex="0"
+        aria-orientation="vertical"
+        aria-label="Drawer width"
+        aria-valuemin="380"
+        aria-valuenow="480"
+        title="Drag to resize, double-click to reset"
+        data-side-drawer-resize
+      />
+    )
+  }
 </dialog>
 
 <script>
@@ -54,6 +73,50 @@ const { id, labelledby, eyebrow, closeLabel, ...rest } = Astro.props;
     font-family: var(--af-ui), ui-sans-serif, system-ui, sans-serif;
     flex-direction: column;
     overflow: hidden;
+  }
+  .resize {
+    display: none;
+  }
+  /* Below this it covers the screen, or nearly. */
+  @media (min-width: 721px) {
+    .drawer:has(> .resize) {
+      width: clamp(380px, var(--drawer-w, 480px), 100vw - 80px);
+    }
+    .resize {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      display: grid;
+      align-items: center;
+      width: 14px;
+      padding-left: 4px;
+      cursor: ew-resize;
+      touch-action: none;
+    }
+    .resize::before {
+      content: "";
+      width: 4px;
+      height: 44px;
+      border-radius: 2px;
+      background: var(--a-line-2);
+      transition:
+        height var(--duration-quick),
+        background-color var(--duration-quick);
+    }
+    .resize:hover::before,
+    .resize:focus-visible::before,
+    .drawer[data-resizing] .resize::before {
+      height: 72px;
+      background: var(--a-accent-text);
+    }
+    .resize:focus-visible {
+      outline: none;
+    }
+    .drawer[data-resizing] {
+      user-select: none;
+    }
   }
   .drawer::backdrop {
     background: color-mix(in srgb, var(--a-scrim) 45%, transparent);
