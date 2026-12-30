@@ -75,6 +75,9 @@ export default defineConfig({
       // `secret` means it is read at runtime (`wrangler secret put` on the
       // Worker) and never inlined into a bundle.
       SANITY_API_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+      // CodePen API v2: the /codepen pages read each pen's source while they are
+      // prerendered. Optional; without it those pages have no source tabs.
+      CODEPEN_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       // Draft preview is an explicit opt-in, not implied by having a token.
       // `secret` only so it is read at runtime rather than baked into the build.
       SANITY_PREVIEW: envField.enum({ context: "server", access: "secret", values: ["drafts", "published"], optional: true }),
