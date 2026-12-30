@@ -17966,24 +17966,58 @@
                 },
                 {
                   "type": "frame",
-                  "id": "k2LS8K",
-                  "name": "user",
-                  "width": 30,
-                  "height": 30,
-                  "fill": "$a-accent-soft",
-                  "cornerRadius": 15,
-                  "justifyContent": "center",
+                  "id": "LwYyG",
+                  "name": "actions",
+                  "gap": 8,
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "text",
-                      "id": "iT4TU",
-                      "name": "i",
-                      "fill": "$a-accent",
-                      "fontFamily": "$af-ui",
-                      "fontSize": 10.5,
-                      "fontWeight": "600",
-                      "content": "KR"
+                      "type": "frame",
+                      "id": "ZJiXc",
+                      "name": "search",
+                      "context": "button[aria-haspopup=dialog][aria-label=Search] · opens SearchDialog",
+                      "width": 34,
+                      "height": 34,
+                      "stroke": "$a-line-2",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "DWApt",
+                          "name": "i",
+                          "width": 17,
+                          "height": 17,
+                          "library": "lucide",
+                          "icon": "search",
+                          "fill": "$a-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k2LS8K",
+                      "name": "user",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$a-accent-soft",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iT4TU",
+                          "name": "i",
+                          "fill": "$a-accent",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 10.5,
+                          "fontWeight": "600",
+                          "content": "KR"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -18294,6 +18328,7 @@
                   "type": "frame",
                   "id": "aE6rX",
                   "name": "search",
+                  "context": "button[aria-haspopup=dialog][aria-label=Search] · opens SearchDialog",
                   "width": 34,
                   "height": 34,
                   "stroke": "$a-line-2",
@@ -21594,24 +21629,58 @@
                 },
                 {
                   "type": "frame",
-                  "id": "CZLWQ",
-                  "name": "user",
-                  "width": 30,
-                  "height": 30,
-                  "fill": "$a-accent-soft",
-                  "cornerRadius": 15,
-                  "justifyContent": "center",
+                  "id": "i37gx",
+                  "name": "actions",
+                  "gap": 8,
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "text",
-                      "id": "HA1uM",
-                      "name": "i",
-                      "fill": "$a-accent",
-                      "fontFamily": "$af-ui",
-                      "fontSize": 10.5,
-                      "fontWeight": "600",
-                      "content": "KR"
+                      "type": "frame",
+                      "id": "ouTLS",
+                      "name": "search",
+                      "context": "button[aria-haspopup=dialog][aria-label=Search] · opens SearchDialog",
+                      "width": 34,
+                      "height": 34,
+                      "stroke": "$a-line-2",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Q0YNp",
+                          "name": "i",
+                          "width": 17,
+                          "height": 17,
+                          "library": "lucide",
+                          "icon": "search",
+                          "fill": "$a-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CZLWQ",
+                      "name": "user",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$a-accent-soft",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HA1uM",
+                          "name": "i",
+                          "fill": "$a-accent",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 10.5,
+                          "fontWeight": "600",
+                          "content": "KR"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -37645,29 +37714,8 @@
                         {
                           "id": "vqw23",
                           "type": "ref",
-                          "ref": "CTvHL",
-                          "name": "Resume",
-                          "fill": "$a-surface",
-                          "stroke": "$a-line-2",
-                          "strokeWidth": 1,
-                          "padding": [
-                            7,
-                            12
-                          ],
-                          "descendants": {
-                            "JBkQr": {
-                              "icon": "file-text",
-                              "fill": "$a-muted",
-                              "width": 14,
-                              "height": 14
-                            },
-                            "rlJpG": {
-                              "content": "Résumé",
-                              "fill": "$a-ink",
-                              "fontSize": 12.5,
-                              "fontWeight": "500"
-                            }
-                          }
+                          "ref": "H1TrdP",
+                          "name": "SearchTrigger"
                         }
                       ]
                     },
@@ -37680,6 +37728,1434 @@
                       "fontSize": 10,
                       "fontWeight": "normal",
                       "content": "TopBar · status + Button(secondary)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bmM6v",
+              "name": "Search-sec",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "I1pYho",
+                  "name": "l",
+                  "fill": "$a-accent",
+                  "fontFamily": "$af-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2,
+                  "content": "Search"
+                },
+                {
+                  "type": "frame",
+                  "id": "tJipn",
+                  "name": "stage",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": 1,
+                  "fill": "$a-bg",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "gap": 28,
+                  "padding": [
+                    22,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g6t1P9",
+                      "name": "row atoms",
+                      "width": "fill_container",
+                      "gap": 22,
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Pe54z",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "H1TrdP",
+                              "name": "SearchTrigger",
+                              "context": "button[aria-haspopup=dialog][aria-keyshortcuts] · SearchTrigger (app component) — opens SearchDialog · kbd reads ⌘K on Mac, Ctrl K elsewhere · hover: accent edge and text, as the secondary sm Button",
+                              "stroke": "$a-line-2",
+                              "strokeWidth": 1,
+                              "fill": "$a-surface",
+                              "cornerRadius": 11,
+                              "reusable": true,
+                              "gap": 7,
+                              "padding": [
+                                6,
+                                8,
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "QJU23",
+                                  "name": "Icon",
+                                  "width": 14,
+                                  "height": 14,
+                                  "library": "lucide",
+                                  "icon": "search",
+                                  "fill": "$a-muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ry195",
+                                  "name": "Label",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "500",
+                                  "content": "Search"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "LSueV",
+                                  "name": "hint",
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 5,
+                                  "padding": [
+                                    1,
+                                    5
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "RwCKY",
+                                      "name": "key",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "normal",
+                                      "content": "⌘K"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "fpPLW",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "SearchTrigger"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "saYVe",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "rIJm1",
+                              "name": "SearchResult",
+                              "context": "a[role=option] · SearchResult (app component) — props: icon (by type), title, meta, external, active · external rows open a new tab (ExternalLink behaviour)",
+                              "width": 420,
+                              "cornerRadius": 10,
+                              "reusable": true,
+                              "gap": 10,
+                              "padding": [
+                                7,
+                                10
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "c5ZUe",
+                                  "name": "iconbox",
+                                  "width": 28,
+                                  "height": 28,
+                                  "fill": "$a-bg",
+                                  "cornerRadius": 8,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "w2KstM",
+                                      "name": "glyph",
+                                      "width": 15,
+                                      "height": 15,
+                                      "library": "lucide",
+                                      "icon": "newspaper",
+                                      "fill": "$a-muted"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "g56ATZ",
+                                  "name": "title",
+                                  "width": "fill_container",
+                                  "fill": "$a-ink",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "content": "Result title",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "LhCuM",
+                                  "name": "meta",
+                                  "fill": "$a-subtle",
+                                  "fontFamily": "$af-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "content": "topic"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "QITqv",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "go",
+                                  "enabled": false,
+                                  "width": 13,
+                                  "height": 13,
+                                  "library": "lucide",
+                                  "icon": "arrow-up-right",
+                                  "fill": "$a-faint"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "f90zlo",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "SearchResult"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UbXwo",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "P2ssN",
+                              "type": "ref",
+                              "ref": "rIJm1",
+                              "name": "SearchResult active",
+                              "fill": "$a-accent-soft",
+                              "descendants": {
+                                "c5ZUe": {
+                                  "fill": "$a-surface"
+                                },
+                                "w2KstM": {
+                                  "fill": "$a-accent-text"
+                                },
+                                "LhCuM": {
+                                  "fill": "$a-accent-text"
+                                },
+                                "QITqv": {
+                                  "enabled": true,
+                                  "icon": "corner-down-left",
+                                  "fill": "$a-accent-text"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "bp44s",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "active (keyboard or hover)"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d9Fxa",
+                      "name": "row states 1",
+                      "width": "fill_container",
+                      "gap": 22,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FXbKt",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "nDMqy",
+                              "name": "SearchDialog",
+                              "context": "dialog[aria-label=Search] · SearchDialog (app component) — input[role=combobox] + div[role=listbox] grouped by type, 5 per group ← /search-index.json · opens from SearchTrigger, ⌘K / Ctrl K or / · ↑↓ move, ↵ open, Esc and scrim close, focus returns · 560 wide, 12vh from the top, results scroll · ≤720px: full screen",
+                              "width": 540,
+                              "effect": {
+                                "type": "shadow",
+                                "shadowType": "outer",
+                                "color": "#00000033",
+                                "offset": {
+                                  "x": 0,
+                                  "y": 18
+                                },
+                                "blur": 44
+                              },
+                              "stroke": "$a-line",
+                              "strokeWidth": 1,
+                              "fill": "$a-surface",
+                              "cornerRadius": 14,
+                              "reusable": true,
+                              "layout": "vertical",
+                              "clip": true,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "g3lXG0",
+                                  "name": "field",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": {
+                                    "bottom": 1
+                                  },
+                                  "gap": 10,
+                                  "padding": [
+                                    14,
+                                    16
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "xBJtW",
+                                      "name": "field icon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "library": "lucide",
+                                      "icon": "search",
+                                      "fill": "$a-faint"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "AJPrd",
+                                      "name": "query",
+                                      "width": "fill_container",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 15,
+                                      "fontWeight": "normal",
+                                      "content": "Search everything…",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "wx2DE",
+                                      "name": "close",
+                                      "stroke": "$a-line-2",
+                                      "strokeWidth": 1,
+                                      "fill": "$a-surface",
+                                      "cornerRadius": 5,
+                                      "padding": [
+                                        1,
+                                        5
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "MGgyA",
+                                          "name": "key",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "content": "esc"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "d1ETla",
+                                  "name": "results",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "padding": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Cwrnr",
+                                      "name": "group Pages",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "eq9E9",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "PAGES"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "qZXi5",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Home",
+                                      "width": "fill_container",
+                                      "fill": "$a-accent-soft",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-surface"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "house",
+                                          "fill": "$a-accent-text"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Home"
+                                        },
+                                        "LhCuM": {
+                                          "content": "chat",
+                                          "fill": "$a-accent-text"
+                                        },
+                                        "QITqv": {
+                                          "enabled": true,
+                                          "icon": "corner-down-left",
+                                          "fill": "$a-accent-text"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "hWZ6P",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Articles",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "newspaper"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Articles"
+                                        },
+                                        "LhCuM": {
+                                          "content": "page"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Te4lN",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Experiments",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "code-xml"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Experiments"
+                                        },
+                                        "LhCuM": {
+                                          "content": "page"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "BOxRT",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Experience",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "briefcase"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Experience"
+                                        },
+                                        "LhCuM": {
+                                          "content": "page"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Qajqk",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Skills",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "sparkles"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Skills"
+                                        },
+                                        "LhCuM": {
+                                          "content": "page"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "cAbsl",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Testimonials",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "quote"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Testimonials"
+                                        },
+                                        "LhCuM": {
+                                          "content": "page"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bHac2",
+                                  "name": "footer",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": {
+                                    "top": 1
+                                  },
+                                  "fill": "$a-bg",
+                                  "padding": [
+                                    9,
+                                    16
+                                  ],
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "EyHBY",
+                                      "name": "keys",
+                                      "gap": 14,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "a5Md9u",
+                                          "name": "hint move",
+                                          "gap": 6,
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "frame",
+                                              "id": "wIYRl",
+                                              "name": "kbd",
+                                              "stroke": "$a-line-2",
+                                              "strokeWidth": 1,
+                                              "fill": "$a-surface",
+                                              "cornerRadius": 5,
+                                              "padding": [
+                                                1,
+                                                5
+                                              ],
+                                              "alignItems": "center",
+                                              "children": [
+                                                {
+                                                  "type": "text",
+                                                  "id": "l60Mmb",
+                                                  "name": "key",
+                                                  "fill": "$a-subtle",
+                                                  "fontFamily": "$af-mono",
+                                                  "fontSize": 10.5,
+                                                  "fontWeight": "normal",
+                                                  "content": "↑↓"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "UyyPh",
+                                              "name": "hint label",
+                                              "fill": "$a-subtle",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 10.5,
+                                              "fontWeight": "normal",
+                                              "content": "move"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "eJ3Dy",
+                                          "name": "hint open",
+                                          "gap": 6,
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "frame",
+                                              "id": "Wf0O4",
+                                              "name": "kbd",
+                                              "stroke": "$a-line-2",
+                                              "strokeWidth": 1,
+                                              "fill": "$a-surface",
+                                              "cornerRadius": 5,
+                                              "padding": [
+                                                1,
+                                                5
+                                              ],
+                                              "alignItems": "center",
+                                              "children": [
+                                                {
+                                                  "type": "text",
+                                                  "id": "M6iqJ",
+                                                  "name": "key",
+                                                  "fill": "$a-subtle",
+                                                  "fontFamily": "$af-mono",
+                                                  "fontSize": 10.5,
+                                                  "fontWeight": "normal",
+                                                  "content": "↵"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "F1Ss4I",
+                                              "name": "hint label",
+                                              "fill": "$a-subtle",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 10.5,
+                                              "fontWeight": "normal",
+                                              "content": "open"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "O3AI4",
+                                          "name": "hint close",
+                                          "gap": 6,
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "frame",
+                                              "id": "ipEjm",
+                                              "name": "kbd",
+                                              "stroke": "$a-line-2",
+                                              "strokeWidth": 1,
+                                              "fill": "$a-surface",
+                                              "cornerRadius": 5,
+                                              "padding": [
+                                                1,
+                                                5
+                                              ],
+                                              "alignItems": "center",
+                                              "children": [
+                                                {
+                                                  "type": "text",
+                                                  "id": "QIMyv",
+                                                  "name": "key",
+                                                  "fill": "$a-subtle",
+                                                  "fontFamily": "$af-mono",
+                                                  "fontSize": 10.5,
+                                                  "fontWeight": "normal",
+                                                  "content": "esc"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "ymgNf",
+                                              "name": "hint label",
+                                              "fill": "$a-subtle",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 10.5,
+                                              "fontWeight": "normal",
+                                              "content": "close"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "BuPZe",
+                                      "name": "count",
+                                      "fill": "$a-subtle",
+                                      "fontFamily": "$af-mono",
+                                      "fontSize": 10.5,
+                                      "fontWeight": "normal",
+                                      "content": "6 pages"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "d0NP5q",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "empty query · quick links"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mW0fq",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "oQYh3",
+                              "type": "ref",
+                              "ref": "nDMqy",
+                              "name": "SearchDialog results",
+                              "descendants": {
+                                "AJPrd": {
+                                  "content": "design",
+                                  "fill": "$a-ink"
+                                },
+                                "d1ETla": {
+                                  "type": "frame",
+                                  "id": "WNwOS",
+                                  "name": "results",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "padding": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Vvj4J",
+                                      "name": "group Articles",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "X15le",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "ARTICLES"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "QzJNP",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Design tokens that survive a rewrite",
+                                      "width": "fill_container",
+                                      "fill": "$a-accent-soft",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-surface"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "newspaper",
+                                          "fill": "$a-accent-text"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Design tokens that survive a rewrite"
+                                        },
+                                        "LhCuM": {
+                                          "content": "Design",
+                                          "fill": "$a-accent-text"
+                                        },
+                                        "QITqv": {
+                                          "enabled": true,
+                                          "icon": "corner-down-left",
+                                          "fill": "$a-accent-text"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "epnNI",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Designing from the pen first",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "newspaper"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Designing from the pen first"
+                                        },
+                                        "LhCuM": {
+                                          "content": "Workflow"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "lGQMk",
+                                      "name": "group Experiments",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "tEJnL",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "EXPERIMENTS"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "Sg8DF",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Risograph design cards",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "code-xml"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Risograph design cards"
+                                        },
+                                        "LhCuM": {
+                                          "content": "CSS"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "t8MQ6R",
+                                      "name": "group Bookmarks",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "K5LOE",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "BOOKMARKS"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "Jfazi",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Laws of UX design",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "bookmark"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Laws of UX design"
+                                        },
+                                        "LhCuM": {
+                                          "content": "lawsofux.com"
+                                        },
+                                        "QITqv": {
+                                          "enabled": true
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "uvGRs",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Design Systems Repo",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "bookmark"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Design Systems Repo"
+                                        },
+                                        "LhCuM": {
+                                          "content": "designsystemsrepo.com"
+                                        },
+                                        "QITqv": {
+                                          "enabled": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "BuPZe": {
+                                  "content": "5 results"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "xXe5D",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "results · grouped by type"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J3ObTr",
+                      "name": "row states 2",
+                      "width": "fill_container",
+                      "gap": 22,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "SuOYF",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "VYoCk",
+                              "type": "ref",
+                              "ref": "nDMqy",
+                              "name": "SearchDialog no matches",
+                              "descendants": {
+                                "AJPrd": {
+                                  "content": "zebra",
+                                  "fill": "$a-ink"
+                                },
+                                "d1ETla": {
+                                  "type": "frame",
+                                  "id": "VY9qR",
+                                  "name": "results",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 6,
+                                  "padding": [
+                                    34,
+                                    24
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "XyLQY",
+                                      "name": "message icon",
+                                      "width": 20,
+                                      "height": 20,
+                                      "library": "lucide",
+                                      "icon": "search-x",
+                                      "fill": "$a-faint"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "uzfGF",
+                                      "name": "message title",
+                                      "fill": "$a-ink",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 13.5,
+                                      "fontWeight": "600",
+                                      "content": "No results for “zebra”"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "hcZcH",
+                                      "name": "message sub",
+                                      "fill": "$a-muted",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 12.5,
+                                      "fontWeight": "normal",
+                                      "content": "Try a shorter word or a different topic."
+                                    }
+                                  ]
+                                },
+                                "BuPZe": {
+                                  "content": "0 results"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "adSxc",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "no matches"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cunHQ",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "uGYsN",
+                              "type": "ref",
+                              "ref": "nDMqy",
+                              "name": "SearchDialog load error",
+                              "descendants": {
+                                "d1ETla": {
+                                  "type": "frame",
+                                  "id": "TVGU7",
+                                  "name": "results",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 6,
+                                  "padding": [
+                                    34,
+                                    24
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "o3KYgZ",
+                                      "name": "message icon",
+                                      "width": 20,
+                                      "height": 20,
+                                      "library": "lucide",
+                                      "icon": "cloud-off",
+                                      "fill": "$a-faint"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "U1wy6Y",
+                                      "name": "message title",
+                                      "fill": "$a-ink",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 13.5,
+                                      "fontWeight": "600",
+                                      "content": "Search didn’t load"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "XYAzH",
+                                      "name": "message sub",
+                                      "fill": "$a-muted",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 12.5,
+                                      "fontWeight": "normal",
+                                      "content": "Check your connection and try again."
+                                    },
+                                    {
+                                      "id": "H3z5w",
+                                      "type": "ref",
+                                      "ref": "CTvHL",
+                                      "name": "Retry",
+                                      "fill": "$a-surface",
+                                      "stroke": "$a-line-2",
+                                      "strokeWidth": 1,
+                                      "padding": [
+                                        7,
+                                        12
+                                      ],
+                                      "descendants": {
+                                        "JBkQr": {
+                                          "icon": "rotate-ccw",
+                                          "fill": "$a-muted",
+                                          "width": 14,
+                                          "height": 14
+                                        },
+                                        "rlJpG": {
+                                          "content": "Try again",
+                                          "fill": "$a-ink",
+                                          "fontSize": 12.5,
+                                          "fontWeight": "500"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "BuPZe": {
+                                  "content": ""
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "l8RL1",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "load error"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Sb8Xt",
+                      "name": "row mobile",
+                      "width": "fill_container",
+                      "gap": 22,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "L3VxY",
+                          "name": "cell",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "y08Vs2",
+                              "type": "ref",
+                              "ref": "nDMqy",
+                              "name": "SearchDialog mobile",
+                              "width": 390,
+                              "height": 760,
+                              "cornerRadius": 0,
+                              "effect": [],
+                              "descendants": {
+                                "AJPrd": {
+                                  "content": "design",
+                                  "fill": "$a-ink",
+                                  "fontSize": 16
+                                },
+                                "wx2DE": {
+                                  "type": "icon",
+                                  "id": "y19tC2",
+                                  "name": "close",
+                                  "width": 18,
+                                  "height": 18,
+                                  "library": "lucide",
+                                  "icon": "x",
+                                  "fill": "$a-ink"
+                                },
+                                "d1ETla": {
+                                  "type": "frame",
+                                  "id": "f5FqCx",
+                                  "name": "results",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "padding": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "L9TE0",
+                                      "name": "group Articles",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "YfrsM",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "ARTICLES"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "u0IOr",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Designing from the pen first",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "newspaper"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Designing from the pen first"
+                                        },
+                                        "LhCuM": {
+                                          "content": "Workflow"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "BTqzj",
+                                      "name": "group Experiments",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "paE5d",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "EXPERIMENTS"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "m8bGmh",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Risograph design cards",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "code-xml"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Risograph design cards"
+                                        },
+                                        "LhCuM": {
+                                          "content": "CSS"
+                                        },
+                                        "QITqv": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "G4l1jZ",
+                                      "name": "group Bookmarks",
+                                      "width": "fill_container",
+                                      "padding": [
+                                        10,
+                                        10,
+                                        4,
+                                        10
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Hx8CG",
+                                          "name": "group label",
+                                          "fill": "$a-subtle",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1,
+                                          "content": "BOOKMARKS"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "bKSiO",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Laws of UX design",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "bookmark"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Laws of UX design"
+                                        },
+                                        "LhCuM": {
+                                          "content": "lawsofux.com"
+                                        },
+                                        "QITqv": {
+                                          "enabled": true
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "jIE9t",
+                                      "type": "ref",
+                                      "ref": "rIJm1",
+                                      "name": "Design Systems Repo",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "c5ZUe": {
+                                          "fill": "$a-bg"
+                                        },
+                                        "w2KstM": {
+                                          "icon": "bookmark"
+                                        },
+                                        "g56ATZ": {
+                                          "content": "Design Systems Repo"
+                                        },
+                                        "LhCuM": {
+                                          "content": "designsystemsrepo.com"
+                                        },
+                                        "QITqv": {
+                                          "enabled": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "EyHBY": {
+                                  "enabled": false
+                                },
+                                "BuPZe": {
+                                  "content": "4 results"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "qOKWZ",
+                              "name": "cap",
+                              "fill": "$a-faint",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "content": "≤720px · full screen"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -45179,24 +46655,58 @@
                 },
                 {
                   "type": "frame",
-                  "id": "OTLgA",
-                  "name": "user",
-                  "width": 30,
-                  "height": 30,
-                  "fill": "$a-accent-soft",
-                  "cornerRadius": 15,
-                  "justifyContent": "center",
+                  "id": "jJ1U5",
+                  "name": "actions",
+                  "gap": 8,
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "text",
-                      "id": "PQLZ5",
-                      "name": "i",
-                      "fill": "$a-accent",
-                      "fontFamily": "$af-ui",
-                      "fontSize": 10.5,
-                      "fontWeight": "600",
-                      "content": "KR"
+                      "type": "frame",
+                      "id": "t30Xa",
+                      "name": "search",
+                      "context": "button[aria-haspopup=dialog][aria-label=Search] · opens SearchDialog",
+                      "width": 34,
+                      "height": 34,
+                      "stroke": "$a-line-2",
+                      "strokeWidth": 1,
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Sufcv",
+                          "name": "i",
+                          "width": 17,
+                          "height": 17,
+                          "library": "lucide",
+                          "icon": "search",
+                          "fill": "$a-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OTLgA",
+                      "name": "user",
+                      "width": 30,
+                      "height": 30,
+                      "fill": "$a-accent-soft",
+                      "cornerRadius": 15,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PQLZ5",
+                          "name": "i",
+                          "fill": "$a-accent",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 10.5,
+                          "fontWeight": "600",
+                          "content": "KR"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -70929,6 +72439,7 @@
                   "type": "frame",
                   "id": "oft7s",
                   "name": "search",
+                  "context": "button[aria-haspopup=dialog][aria-label=Search] · opens SearchDialog",
                   "width": 34,
                   "height": 34,
                   "stroke": "$a-line-2",
@@ -130252,6 +131763,1702 @@
                   "width": 6,
                   "height": 630,
                   "fill": "$a-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FtVqv",
+          "x": 18636,
+          "y": 5647,
+          "name": "Search — Open",
+          "context": "section · SearchDialog open over Browse — Articles · scrim $a-scrim at 45%",
+          "width": 1280,
+          "height": 1160,
+          "stroke": "$a-line",
+          "strokeWidth": 1,
+          "fill": "$a-bg",
+          "cornerRadius": 16,
+          "clip": true,
+          "children": [
+            {
+              "id": "Ox1LL",
+              "type": "ref",
+              "ref": "pL9CR",
+              "name": "Sidebar",
+              "width": 264
+            },
+            {
+              "type": "frame",
+              "id": "xYdcK",
+              "name": "Main",
+              "context": "main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "$a-bg",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "q39CO",
+                  "type": "ref",
+                  "ref": "r30jlq",
+                  "name": "Topbar",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "QHhyy",
+                  "name": "Browse",
+                  "context": "main · archive",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$a-bg",
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CTci4",
+                      "name": "inner",
+                      "context": "div.container",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 22,
+                      "padding": [
+                        28,
+                        40
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "aQw0D",
+                          "name": "PageHead",
+                          "context": "header · page header",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "elvgl",
+                              "name": "phl",
+                              "layout": "vertical",
+                              "gap": 5,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "bg2HF",
+                                  "name": "hr",
+                                  "gap": 10,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "R3TsWq",
+                                      "name": "t",
+                                      "fill": "$a-ink",
+                                      "fontFamily": "$af-display",
+                                      "fontSize": 34,
+                                      "fontWeight": "normal",
+                                      "content": "Articles"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "c51GF",
+                                      "name": "cn",
+                                      "fill": "$a-accent-soft",
+                                      "cornerRadius": 20,
+                                      "padding": [
+                                        3,
+                                        9
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "PdPfS",
+                                          "name": "c",
+                                          "fill": "$a-accent",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 12,
+                                          "fontWeight": "normal",
+                                          "content": "23"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "B8MwlA",
+                                  "name": "s",
+                                  "fill": "$a-muted",
+                                  "fontFamily": "$af-ui",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal",
+                                  "content": "Essays on building for the web — and the occasional golf tangent."
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "RRnxX",
+                              "name": "phr",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "muSeT",
+                                  "name": "ask",
+                                  "fill": "$a-accent-soft",
+                                  "cornerRadius": 10,
+                                  "gap": 7,
+                                  "padding": [
+                                    9,
+                                    13
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "BzOZv",
+                                      "name": "i",
+                                      "width": 15,
+                                      "height": 15,
+                                      "library": "lucide",
+                                      "icon": "sparkles",
+                                      "fill": "$a-accent"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "j1ivz",
+                                      "name": "l",
+                                      "fill": "$a-accent",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 13,
+                                      "fontWeight": "600",
+                                      "content": "Ask Badger"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "TZX5D",
+                                  "name": "search",
+                                  "width": 200,
+                                  "stroke": "$a-line-2",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 10,
+                                  "gap": 8,
+                                  "padding": [
+                                    9,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "YgEgg",
+                                      "name": "i",
+                                      "width": 15,
+                                      "height": 15,
+                                      "library": "lucide",
+                                      "icon": "search",
+                                      "fill": "$a-faint"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "BspgE",
+                                      "name": "p",
+                                      "fill": "$a-faint",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 13,
+                                      "fontWeight": "normal",
+                                      "content": "Search writing…"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VXKjy",
+                          "name": "Filters",
+                          "context": "nav · topic filters",
+                          "width": "fill_container",
+                          "gap": 7,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "bn16K",
+                              "type": "ref",
+                              "ref": "RA61q",
+                              "name": "All",
+                              "fill": "$a-ink",
+                              "descendants": {
+                                "ou8Ri": {
+                                  "fill": "$a-surface",
+                                  "content": "All",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "500"
+                                }
+                              }
+                            },
+                            {
+                              "id": "nfIKV",
+                              "type": "ref",
+                              "ref": "RA61q",
+                              "name": "Development",
+                              "descendants": {
+                                "ou8Ri": {
+                                  "content": "Development",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "500"
+                                }
+                              }
+                            },
+                            {
+                              "id": "zUcmh",
+                              "type": "ref",
+                              "ref": "RA61q",
+                              "name": "Design",
+                              "descendants": {
+                                "ou8Ri": {
+                                  "content": "Design",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "500"
+                                }
+                              }
+                            },
+                            {
+                              "id": "XisHn",
+                              "type": "ref",
+                              "ref": "RA61q",
+                              "name": "Golf",
+                              "descendants": {
+                                "ou8Ri": {
+                                  "content": "Golf",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "500"
+                                }
+                              }
+                            },
+                            {
+                              "id": "F31ys",
+                              "type": "ref",
+                              "ref": "RA61q",
+                              "name": "Career",
+                              "descendants": {
+                                "ou8Ri": {
+                                  "content": "Career",
+                                  "fontSize": 12.5,
+                                  "fontWeight": "500"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "azD9j",
+                          "name": "Featured",
+                          "width": "fill_container",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "u4Agj",
+                              "name": "FeatureCard",
+                              "width": "fill_container",
+                              "height": 300,
+                              "stroke": "$a-line",
+                              "strokeWidth": 1,
+                              "fill": {
+                                "type": "gradient",
+                                "gradientType": "linear",
+                                "enabled": true,
+                                "rotation": 220,
+                                "size": {
+                                  "height": 1
+                                },
+                                "colors": [
+                                  {
+                                    "color": "#F6C6AD",
+                                    "position": 0
+                                  },
+                                  {
+                                    "color": "#E4572E",
+                                    "position": 1
+                                  }
+                                ]
+                              },
+                              "cornerRadius": 16,
+                              "layout": "none",
+                              "clip": true,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "qajTj",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "ov",
+                                  "layoutPosition": "absolute",
+                                  "width": 600,
+                                  "height": 300,
+                                  "fill": {
+                                    "type": "gradient",
+                                    "gradientType": "linear",
+                                    "enabled": true,
+                                    "rotation": 0,
+                                    "size": {
+                                      "height": 1
+                                    },
+                                    "colors": [
+                                      {
+                                        "color": "#00000000",
+                                        "position": 0
+                                      },
+                                      {
+                                        "color": "#1a1a18cc",
+                                        "position": 1
+                                      }
+                                    ]
+                                  },
+                                  "layout": "vertical",
+                                  "justifyContent": "end",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Z0ZldT",
+                                      "name": "fb",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 10,
+                                      "padding": 24,
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "EJ8pF",
+                                          "name": "tp",
+                                          "fill": "#ffffffcc",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 10.5,
+                                          "fontWeight": "normal",
+                                          "letterSpacing": 1.5,
+                                          "content": "FEATURED"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "KfRD4",
+                                          "name": "ti",
+                                          "width": 560,
+                                          "fill": "#FFFFFF",
+                                          "fontFamily": "$af-display",
+                                          "fontSize": 34,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.05,
+                                          "content": "The design system that finally stuck",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "BhiEd",
+                                          "name": "ex",
+                                          "width": 520,
+                                          "fill": "#ffffffdd",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 14.5,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "Three rewrites later, here's what actually made our components reusable across 40+ screens.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "KUABS",
+                                          "name": "mt",
+                                          "fill": "#ffffffaa",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 11.5,
+                                          "fontWeight": "normal",
+                                          "content": "Mar 2025  ·  9 min read"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "EYQ0o",
+                              "name": "SecondaryCard",
+                              "width": 320,
+                              "stroke": "$a-line",
+                              "strokeWidth": 1,
+                              "fill": "$a-surface",
+                              "cornerRadius": 16,
+                              "layout": "vertical",
+                              "clip": true,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Xi2N0",
+                                  "name": "img",
+                                  "width": "fill_container",
+                                  "height": 132,
+                                  "fill": {
+                                    "type": "gradient",
+                                    "gradientType": "linear",
+                                    "enabled": true,
+                                    "rotation": 220,
+                                    "size": {
+                                      "height": 1
+                                    },
+                                    "colors": [
+                                      {
+                                        "color": "#CBD9F2",
+                                        "position": 0
+                                      },
+                                      {
+                                        "color": "#5B7CC2",
+                                        "position": 1
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "IjHZN",
+                                  "name": "bd",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 6,
+                                  "padding": 14,
+                                  "children": [
+                                    {
+                                      "id": "KIcMm",
+                                      "type": "ref",
+                                      "ref": "rw7Gc",
+                                      "name": "tg",
+                                      "padding": [
+                                        2,
+                                        7
+                                      ],
+                                      "descendants": {
+                                        "p83sD": {
+                                          "content": "Development",
+                                          "fontSize": 10,
+                                          "fontWeight": "normal"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "svCFD",
+                                      "name": "ti",
+                                      "width": "fill_container",
+                                      "fill": "$a-ink",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 17,
+                                      "fontWeight": "600",
+                                      "lineHeight": 1.2,
+                                      "content": "Edge-rendering with Next.js 16",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "pfq8k",
+                                      "name": "ex",
+                                      "width": "fill_container",
+                                      "fill": "$a-muted",
+                                      "fontFamily": "$af-ui",
+                                      "fontSize": 13,
+                                      "fontWeight": "normal",
+                                      "lineHeight": 1.4,
+                                      "content": "What changed, and how I cut TTFB in half.",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "WWG8K",
+                                      "name": "m",
+                                      "gap": 7,
+                                      "padding": [
+                                        2,
+                                        0,
+                                        0,
+                                        0
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "f5WN1E",
+                                          "name": "d",
+                                          "fill": "$a-faint",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 11,
+                                          "fontWeight": "normal",
+                                          "content": "Feb 2025"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "Y1y9IV",
+                                          "name": "dot",
+                                          "fill": "$a-faint",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 11,
+                                          "fontWeight": "normal",
+                                          "content": "·"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "D1CYbx",
+                                          "name": "r",
+                                          "fill": "$a-faint",
+                                          "fontFamily": "$af-mono",
+                                          "fontSize": 11,
+                                          "fontWeight": "normal",
+                                          "content": "8 min"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "N7qZe",
+                          "name": "Grid",
+                          "context": "ul · card grid",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "v3xKG",
+                              "name": "r0",
+                              "width": "fill_container",
+                              "gap": 16,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "HGpuY",
+                                  "name": "Color systems that respect dark mode",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 14,
+                                  "layout": "vertical",
+                                  "clip": true,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "NonzW",
+                                      "name": "img",
+                                      "width": "fill_container",
+                                      "height": 116,
+                                      "fill": {
+                                        "type": "gradient",
+                                        "gradientType": "linear",
+                                        "enabled": true,
+                                        "rotation": 220,
+                                        "size": {
+                                          "height": 1
+                                        },
+                                        "colors": [
+                                          {
+                                            "color": "#E7D4F5",
+                                            "position": 0
+                                          },
+                                          {
+                                            "color": "#7C3AED",
+                                            "position": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "Q9RI3",
+                                      "name": "bd",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 6,
+                                      "padding": 14,
+                                      "children": [
+                                        {
+                                          "id": "POfFA",
+                                          "type": "ref",
+                                          "ref": "rw7Gc",
+                                          "name": "tg",
+                                          "padding": [
+                                            2,
+                                            7
+                                          ],
+                                          "descendants": {
+                                            "p83sD": {
+                                              "content": "Design",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "Wp4bU",
+                                          "name": "ti",
+                                          "width": "fill_container",
+                                          "fill": "$a-ink",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 15.5,
+                                          "fontWeight": "600",
+                                          "lineHeight": 1.2,
+                                          "content": "Color systems that respect dark mode",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "StbsF",
+                                          "name": "ex",
+                                          "width": "fill_container",
+                                          "fill": "$a-muted",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 13,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "Tokens, contrast, and a workflow that scales.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "eRGI3",
+                                          "name": "m",
+                                          "gap": 7,
+                                          "padding": [
+                                            2,
+                                            0,
+                                            0,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "y9JzQ2",
+                                              "name": "d",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "Feb 2025"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "xOQaR",
+                                              "name": "dot",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-ui",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "·"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "AjXtY",
+                                              "name": "r",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "5 min"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "d4Fb6J",
+                                  "name": "What golf taught me about shipping",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 14,
+                                  "layout": "vertical",
+                                  "clip": true,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "fFIyx",
+                                      "name": "img",
+                                      "width": "fill_container",
+                                      "height": 116,
+                                      "fill": {
+                                        "type": "gradient",
+                                        "gradientType": "linear",
+                                        "enabled": true,
+                                        "rotation": 220,
+                                        "size": {
+                                          "height": 1
+                                        },
+                                        "colors": [
+                                          {
+                                            "color": "#BFE0D0",
+                                            "position": 0
+                                          },
+                                          {
+                                            "color": "#3BBE7A",
+                                            "position": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "QbEfX",
+                                      "name": "bd",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 6,
+                                      "padding": 14,
+                                      "children": [
+                                        {
+                                          "id": "FNaaX",
+                                          "type": "ref",
+                                          "ref": "rw7Gc",
+                                          "name": "tg",
+                                          "padding": [
+                                            2,
+                                            7
+                                          ],
+                                          "descendants": {
+                                            "p83sD": {
+                                              "content": "Golf",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "LFMVf",
+                                          "name": "ti",
+                                          "width": "fill_container",
+                                          "fill": "$a-ink",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 15.5,
+                                          "fontWeight": "600",
+                                          "lineHeight": 1.2,
+                                          "content": "What golf taught me about shipping",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "otu3D",
+                                          "name": "ex",
+                                          "width": "fill_container",
+                                          "fill": "$a-muted",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 13,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "Course management is just scope management.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "cMtk0",
+                                          "name": "m",
+                                          "gap": 7,
+                                          "padding": [
+                                            2,
+                                            0,
+                                            0,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "UuSUm",
+                                              "name": "d",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "Jan 2025"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "Oznh1",
+                                              "name": "dot",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-ui",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "·"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "He5ly",
+                                              "name": "r",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "4 min"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ZDmrd",
+                                  "name": "Type-safe forms without the boilerplate",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 14,
+                                  "layout": "vertical",
+                                  "clip": true,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "V13n2w",
+                                      "name": "img",
+                                      "width": "fill_container",
+                                      "height": 116,
+                                      "fill": {
+                                        "type": "gradient",
+                                        "gradientType": "linear",
+                                        "enabled": true,
+                                        "rotation": 220,
+                                        "size": {
+                                          "height": 1
+                                        },
+                                        "colors": [
+                                          {
+                                            "color": "#BCE9EA",
+                                            "position": 0
+                                          },
+                                          {
+                                            "color": "#36C3D6",
+                                            "position": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "f8YXn",
+                                      "name": "bd",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 6,
+                                      "padding": 14,
+                                      "children": [
+                                        {
+                                          "id": "P5tzos",
+                                          "type": "ref",
+                                          "ref": "rw7Gc",
+                                          "name": "tg",
+                                          "padding": [
+                                            2,
+                                            7
+                                          ],
+                                          "descendants": {
+                                            "p83sD": {
+                                              "content": "Development",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "MveRZ",
+                                          "name": "ti",
+                                          "width": "fill_container",
+                                          "fill": "$a-ink",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 15.5,
+                                          "fontWeight": "600",
+                                          "lineHeight": 1.2,
+                                          "content": "Type-safe forms without the boilerplate",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "MqveT",
+                                          "name": "ex",
+                                          "width": "fill_container",
+                                          "fill": "$a-muted",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 13,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "A pattern I keep reaching for.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "ST5rR",
+                                          "name": "m",
+                                          "gap": 7,
+                                          "padding": [
+                                            2,
+                                            0,
+                                            0,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "b0i0M",
+                                              "name": "d",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "Jan 2025"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "X32og",
+                                              "name": "dot",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-ui",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "·"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "cTJed",
+                                              "name": "r",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "7 min"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xTtIW",
+                              "name": "r3",
+                              "width": "fill_container",
+                              "gap": 16,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "uP6n3",
+                                  "name": "Going independent, one year in",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 14,
+                                  "layout": "vertical",
+                                  "clip": true,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "TmIhy",
+                                      "name": "img",
+                                      "width": "fill_container",
+                                      "height": 116,
+                                      "fill": {
+                                        "type": "gradient",
+                                        "gradientType": "linear",
+                                        "enabled": true,
+                                        "rotation": 220,
+                                        "size": {
+                                          "height": 1
+                                        },
+                                        "colors": [
+                                          {
+                                            "color": "#FBE3B3",
+                                            "position": 0
+                                          },
+                                          {
+                                            "color": "#F59E0B",
+                                            "position": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "aBodO",
+                                      "name": "bd",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 6,
+                                      "padding": 14,
+                                      "children": [
+                                        {
+                                          "id": "B9lS5",
+                                          "type": "ref",
+                                          "ref": "rw7Gc",
+                                          "name": "tg",
+                                          "padding": [
+                                            2,
+                                            7
+                                          ],
+                                          "descendants": {
+                                            "p83sD": {
+                                              "content": "Career",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "IE0hT",
+                                          "name": "ti",
+                                          "width": "fill_container",
+                                          "fill": "$a-ink",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 15.5,
+                                          "fontWeight": "600",
+                                          "lineHeight": 1.2,
+                                          "content": "Going independent, one year in",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "dVAEe",
+                                          "name": "ex",
+                                          "width": "fill_container",
+                                          "fill": "$a-muted",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 13,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "The good, the terrifying, and the spreadsheets.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "Fkck1",
+                                          "name": "m",
+                                          "gap": 7,
+                                          "padding": [
+                                            2,
+                                            0,
+                                            0,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "HUlUr",
+                                              "name": "d",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "Dec 2024"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "dCLJg",
+                                              "name": "dot",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-ui",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "·"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "O7TzPC",
+                                              "name": "r",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "6 min"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "MQXpn",
+                                  "name": "Streaming UI with React Server Components",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 14,
+                                  "layout": "vertical",
+                                  "clip": true,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Z3YAk",
+                                      "name": "img",
+                                      "width": "fill_container",
+                                      "height": 116,
+                                      "fill": {
+                                        "type": "gradient",
+                                        "gradientType": "linear",
+                                        "enabled": true,
+                                        "rotation": 220,
+                                        "size": {
+                                          "height": 1
+                                        },
+                                        "colors": [
+                                          {
+                                            "color": "#F8CBE0",
+                                            "position": 0
+                                          },
+                                          {
+                                            "color": "#EC4899",
+                                            "position": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "mMDil",
+                                      "name": "bd",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 6,
+                                      "padding": 14,
+                                      "children": [
+                                        {
+                                          "id": "FHKYo",
+                                          "type": "ref",
+                                          "ref": "rw7Gc",
+                                          "name": "tg",
+                                          "padding": [
+                                            2,
+                                            7
+                                          ],
+                                          "descendants": {
+                                            "p83sD": {
+                                              "content": "Development",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "SA7C4",
+                                          "name": "ti",
+                                          "width": "fill_container",
+                                          "fill": "$a-ink",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 15.5,
+                                          "fontWeight": "600",
+                                          "lineHeight": 1.2,
+                                          "content": "Streaming UI with React Server Components",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "rfV8k",
+                                          "name": "ex",
+                                          "width": "fill_container",
+                                          "fill": "$a-muted",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 13,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "Mental models that finally clicked.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "oVPHB",
+                                          "name": "m",
+                                          "gap": 7,
+                                          "padding": [
+                                            2,
+                                            0,
+                                            0,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "q17bR8",
+                                              "name": "d",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "Dec 2024"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "l0uS6N",
+                                              "name": "dot",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-ui",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "·"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "NTEc7",
+                                              "name": "r",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "10 min"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Xrkrm",
+                                  "name": "Micro-interactions worth the effort",
+                                  "width": "fill_container",
+                                  "stroke": "$a-line",
+                                  "strokeWidth": 1,
+                                  "fill": "$a-surface",
+                                  "cornerRadius": 14,
+                                  "layout": "vertical",
+                                  "clip": true,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "L0P39V",
+                                      "name": "img",
+                                      "width": "fill_container",
+                                      "height": 116,
+                                      "fill": {
+                                        "type": "gradient",
+                                        "gradientType": "linear",
+                                        "enabled": true,
+                                        "rotation": 220,
+                                        "size": {
+                                          "height": 1
+                                        },
+                                        "colors": [
+                                          {
+                                            "color": "#D4D7DC",
+                                            "position": 0
+                                          },
+                                          {
+                                            "color": "#64748B",
+                                            "position": 1
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "l0arE",
+                                      "name": "bd",
+                                      "width": "fill_container",
+                                      "layout": "vertical",
+                                      "gap": 6,
+                                      "padding": 14,
+                                      "children": [
+                                        {
+                                          "id": "y51Gn1",
+                                          "type": "ref",
+                                          "ref": "rw7Gc",
+                                          "name": "tg",
+                                          "padding": [
+                                            2,
+                                            7
+                                          ],
+                                          "descendants": {
+                                            "p83sD": {
+                                              "content": "Design",
+                                              "fontSize": 10,
+                                              "fontWeight": "normal"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "z1VeA",
+                                          "name": "ti",
+                                          "width": "fill_container",
+                                          "fill": "$a-ink",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 15.5,
+                                          "fontWeight": "600",
+                                          "lineHeight": 1.2,
+                                          "content": "Micro-interactions worth the effort",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "iw7fH",
+                                          "name": "ex",
+                                          "width": "fill_container",
+                                          "fill": "$a-muted",
+                                          "fontFamily": "$af-ui",
+                                          "fontSize": 13,
+                                          "fontWeight": "normal",
+                                          "lineHeight": 1.4,
+                                          "content": "Small motion, big perceived quality.",
+                                          "textGrowth": "fixed-width"
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "F5Dmh",
+                                          "name": "m",
+                                          "gap": 7,
+                                          "padding": [
+                                            2,
+                                            0,
+                                            0,
+                                            0
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "iPd3n",
+                                              "name": "d",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "Nov 2024"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "qrQl2",
+                                              "name": "dot",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-ui",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "·"
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "uUw64",
+                                              "name": "r",
+                                              "fill": "$a-faint",
+                                              "fontFamily": "$af-mono",
+                                              "fontSize": 11,
+                                              "fontWeight": "normal",
+                                              "content": "4 min"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "hbtUN",
+                  "type": "ref",
+                  "ref": "x1KGxY",
+                  "name": "Footer",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "B1TtG",
+              "x": 0,
+              "y": 0,
+              "name": "scrim",
+              "opacity": 0.45,
+              "layoutPosition": "absolute",
+              "width": 1280,
+              "height": 1160,
+              "fill": "$a-scrim"
+            },
+            {
+              "type": "frame",
+              "id": "x1TzTG",
+              "x": 360,
+              "y": 139,
+              "name": "dialog holder",
+              "layoutPosition": "absolute",
+              "width": 560,
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "wGEXK",
+                  "type": "ref",
+                  "ref": "nDMqy",
+                  "name": "SearchDialog",
+                  "width": 560,
+                  "descendants": {
+                    "AJPrd": {
+                      "fill": "$a-ink",
+                      "content": "design"
+                    },
+                    "d1ETla": {
+                      "type": "frame",
+                      "id": "kVgDj",
+                      "name": "results",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "padding": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Z96GDL",
+                          "name": "group Articles",
+                          "width": "fill_container",
+                          "padding": [
+                            10,
+                            10,
+                            4,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "U63Iw",
+                              "name": "group label",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "letterSpacing": 1,
+                              "content": "ARTICLES"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "I7VmFF",
+                          "type": "ref",
+                          "ref": "rIJm1",
+                          "name": "Design tokens that survive a rewrite",
+                          "width": "fill_container",
+                          "fill": "$a-accent-soft",
+                          "descendants": {
+                            "c5ZUe": {
+                              "fill": "$a-surface"
+                            },
+                            "w2KstM": {
+                              "fill": "$a-accent-text",
+                              "icon": "newspaper"
+                            },
+                            "g56ATZ": {
+                              "content": "Design tokens that survive a rewrite"
+                            },
+                            "LhCuM": {
+                              "fill": "$a-accent-text",
+                              "content": "Design"
+                            },
+                            "QITqv": {
+                              "enabled": true,
+                              "fill": "$a-accent-text",
+                              "icon": "corner-down-left"
+                            }
+                          }
+                        },
+                        {
+                          "id": "km7yv",
+                          "type": "ref",
+                          "ref": "rIJm1",
+                          "name": "Designing from the pen first",
+                          "width": "fill_container",
+                          "descendants": {
+                            "c5ZUe": {
+                              "fill": "$a-bg"
+                            },
+                            "w2KstM": {
+                              "icon": "newspaper"
+                            },
+                            "g56ATZ": {
+                              "content": "Designing from the pen first"
+                            },
+                            "LhCuM": {
+                              "content": "Workflow"
+                            },
+                            "QITqv": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mLPtt",
+                          "name": "group Experiments",
+                          "width": "fill_container",
+                          "padding": [
+                            10,
+                            10,
+                            4,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tpUNd",
+                              "name": "group label",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "letterSpacing": 1,
+                              "content": "EXPERIMENTS"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Q0oTM",
+                          "type": "ref",
+                          "ref": "rIJm1",
+                          "name": "Risograph design cards",
+                          "width": "fill_container",
+                          "descendants": {
+                            "c5ZUe": {
+                              "fill": "$a-bg"
+                            },
+                            "w2KstM": {
+                              "icon": "code-xml"
+                            },
+                            "g56ATZ": {
+                              "content": "Risograph design cards"
+                            },
+                            "LhCuM": {
+                              "content": "CSS"
+                            },
+                            "QITqv": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EII1g",
+                          "name": "group Bookmarks",
+                          "width": "fill_container",
+                          "padding": [
+                            10,
+                            10,
+                            4,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "C57Ilo",
+                              "name": "group label",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-mono",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal",
+                              "letterSpacing": 1,
+                              "content": "BOOKMARKS"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "G13UC",
+                          "type": "ref",
+                          "ref": "rIJm1",
+                          "name": "Laws of UX design",
+                          "width": "fill_container",
+                          "descendants": {
+                            "c5ZUe": {
+                              "fill": "$a-bg"
+                            },
+                            "w2KstM": {
+                              "icon": "bookmark"
+                            },
+                            "g56ATZ": {
+                              "content": "Laws of UX design"
+                            },
+                            "LhCuM": {
+                              "content": "lawsofux.com"
+                            },
+                            "QITqv": {
+                              "enabled": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "ZtjXu",
+                          "type": "ref",
+                          "ref": "rIJm1",
+                          "name": "Design Systems Repo",
+                          "width": "fill_container",
+                          "descendants": {
+                            "c5ZUe": {
+                              "fill": "$a-bg"
+                            },
+                            "w2KstM": {
+                              "icon": "bookmark"
+                            },
+                            "g56ATZ": {
+                              "content": "Design Systems Repo"
+                            },
+                            "LhCuM": {
+                              "content": "designsystemsrepo.com"
+                            },
+                            "QITqv": {
+                              "enabled": true
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "BuPZe": {
+                      "content": "5 results"
+                    }
+                  }
                 }
               ]
             }
