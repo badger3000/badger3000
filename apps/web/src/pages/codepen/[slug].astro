@@ -12,7 +12,7 @@
  *            About) · Copy; View and Fork pinned below
  *
  * The pen owns the whole content section, so there is no TopBar, Footer or phone
- * bars. Behaviour: lib/pen-page.ts. URLs and source: lib/codepen.ts.
+ * top bar. The phone keeps its tab bar, under the pen. Behaviour: lib/pen-page.ts. URLs and source: lib/codepen.ts.
  * `penUrl` is the pen's id; when the author pasted CodePen's embed snippet
  * (`embedCode`), its user and id win, but its `<script>` is never injected.
  */
@@ -97,6 +97,7 @@ const seo: SeoProps = {
     active="experiments"
     counts={counts}
     settings={settings}
+    mobileBottom="tabs"
     immersive
   >
     <main class="stage" id="main" data-pen-page>
@@ -379,13 +380,20 @@ const seo: SeoProps = {
     }
     .menu {
       right: 0;
-      bottom: calc(14px + env(safe-area-inset-bottom));
+      bottom: 14px;
       left: 0;
       gap: 4px;
       margin-inline: auto;
     }
     .menu .square {
       width: 38px;
+    }
+  }
+
+  /* No tab bar under it here, so it clears the home indicator itself. */
+  @media (min-width: 721px) {
+    .menu {
+      margin-bottom: env(safe-area-inset-bottom);
     }
   }
 

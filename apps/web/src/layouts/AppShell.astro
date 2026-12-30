@@ -48,8 +48,8 @@ interface Props {
       agent home (pen `RQ1cQ`). */
   mobileBottom?: "tabs" | "footer";
   /** `<main>` owns the whole content section and scrolls inside itself: no
-      TopBar, no Footer, and no bars on a phone (a pen's page, `pPu7Z`). It has
-      to carry its own way back. */
+      TopBar, no Footer, no phone top bar (a pen's page, `pPu7Z`). The phone tab
+      bar stays with `mobileBottom="tabs"`: it is the way to the rest of the site. */
   immersive?: boolean;
 }
 
@@ -90,7 +90,7 @@ const profile = settings?.name ? { name: settings.name, location: settings.locat
         />
       )}
     </div>
-    {!immersive && mobileBottom === "tabs" && <MobileTabBar active={mobileTab} />}
+    {mobileBottom === "tabs" && <MobileTabBar active={mobileTab} />}
   </div>
   <MobileDrawer counts={counts} active={active} profile={profile} />
 </div>
