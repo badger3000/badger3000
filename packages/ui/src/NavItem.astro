@@ -7,8 +7,8 @@
  *   lg (Mobile — Menu)    radius 10 · gap 12 · padding 11 · icon 17 · label 14/500
  *   both: `$a-muted`, count mono 11 `$a-subtle`; active = `$a-surface` fill,
  *   `$a-line` edge, `$a-accent` icon, `$a-ink` label at 600
- *   hover / focus = `$a-accent-text` label and icon, no fill: only the active
- *   item has one
+ *   hover / focus = the active colours (`$a-ink` label, `$a-accent` icon), no
+ *   fill: only the active item has one
  *
  * `active` sets `aria-current="page"`; the styles key off that attribute.
  */
@@ -44,10 +44,9 @@ const { href, icon, label, count, active = false, size = "md" } = Astro.props;
     text-decoration: none;
     transition: color 0.15s ease;
   }
-  /* Before the active rules, which win: hovering the current item changes nothing. */
   .item:hover,
   .item:focus-visible {
-    color: var(--a-accent-text);
+    color: var(--a-ink);
   }
   .item[aria-current="page"] {
     border-color: var(--a-line);
@@ -62,9 +61,7 @@ const { href, icon, label, count, active = false, size = "md" } = Astro.props;
     transition: color 0.15s ease;
   }
   .item:hover .ico,
-  .item:focus-visible .ico {
-    color: var(--a-accent-text);
-  }
+  .item:focus-visible .ico,
   .item[aria-current="page"] .ico {
     color: var(--a-accent);
   }

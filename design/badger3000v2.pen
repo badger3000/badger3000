@@ -35659,7 +35659,7 @@
                           "type": "frame",
                           "id": "LDNXV",
                           "name": "NavItem",
-                          "context": "a · NavItem — props: href, icon, label, count, active · hover / focus: label and icon $a-accent-text, no fill · active: $a-surface fill, $a-line edge, label $a-ink, icon $a-accent (hover leaves it unchanged)",
+                          "context": "a · NavItem — props: href, icon, label, count, active · hover / focus: the active colors (label $a-ink, icon $a-accent), no fill · active: $a-surface fill, $a-line edge, label $a-ink, icon $a-accent",
                           "width": 236,
                           "cornerRadius": 9,
                           "reusable": true,
