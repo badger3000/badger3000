@@ -59,7 +59,11 @@ const { counts = {}, active, profile } = Astro.props;
   </Button>
 
   <span class="grp">Explore</span>
-  <nav class="nav" aria-label="Explore content">
+  {/* Motion spec: the pen's Sidebar context. */}
+  <nav class="nav" aria-label="Explore content" data-glide>
+    {/* Pills behind the items (lib/nav-glide.ts); the current page's is on top. */}
+    <span class="pill" aria-hidden="true" data-glide-hover></span>
+    <span class="pill current" aria-hidden="true" data-glide-active></span>
     {
       nav.map((item) => (
         <NavItem
@@ -101,6 +105,10 @@ const { counts = {}, active, profile } = Astro.props;
     )
   }
 </aside>
+
+<script>
+  import "../lib/nav-glide.ts";
+</script>
 
 <style>
   .sidebar {
@@ -210,9 +218,43 @@ const { counts = {}, active, profile } = Astro.props;
     color: var(--a-subtle);
   }
   .nav {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 1px;
+  }
+  .nav :global(.item) {
+    position: relative;
+    z-index: 1;
+  }
+  /* With the script running the pills draw the surface, so the items don't.
+     Without it they keep NavItem's own hover and active fills. */
+  .nav[data-glide="on"] :global(.item) {
+    border-color: transparent;
+    background: transparent;
+    transition: color var(--duration-quick) ease;
+  }
+  .pill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    box-sizing: border-box;
+    height: 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--a-surface);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.3s var(--ease-smooth-out),
+      height 0.3s var(--ease-smooth-out),
+      opacity var(--duration-fast) ease,
+      background-color var(--duration-slow) ease,
+      border-color var(--duration-slow) ease;
+  }
+  .pill.current {
+    border-color: var(--a-line);
   }
   .spacer {
     flex: 1;
