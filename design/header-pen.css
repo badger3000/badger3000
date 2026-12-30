@@ -1,0 +1,12 @@
+/* CodePen CSS pane · badger3000 header drift */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #141412; /* --a-bg dark */
+  overflow: hidden;
+}
+#drift {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
