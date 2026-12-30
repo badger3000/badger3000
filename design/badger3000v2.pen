@@ -108793,7 +108793,7 @@
           "x": 15866,
           "y": 5877,
           "name": "Mobile — Pen",
-          "context": "how it loads: no top bar or tab bar, the pen has the whole screen. The menu floats 14px + safe area from the bottom",
+          "context": "how it loads: no top bar, so the pen has everything above the tab bar. The menu floats 14px above the tab bar",
           "width": 390,
           "height": 844,
           "fill": [
@@ -108812,7 +108812,7 @@
               "type": "frame",
               "id": "j7460A",
               "x": 16,
-              "y": 774,
+              "y": 711,
               "name": "Pen Menu",
               "context": "nav aria-label='Pen controls' · fixed in the corner of the stage. While the pointer or focus is in the pen it shrinks to the Code button, which stays where it is; hover, focus or tap brings it back",
               "height": 56,
@@ -108961,6 +108961,150 @@
                   }
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "dypbq",
+              "x": 0,
+              "y": 781,
+              "name": "TabBar",
+              "context": "nav · mobile tabs, Explore active · the way to the rest of the site; Profile opens the full menu",
+              "width": 390,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "fill": "$a-surface",
+              "padding": [
+                10,
+                34,
+                16,
+                34
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "qBXxU",
+                  "name": "Chat",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "OStDb",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "message-circle",
+                      "fill": "$a-faint"
+                    },
+                    {
+                      "type": "text",
+                      "id": "QP5bi",
+                      "name": "l",
+                      "fill": "$a-faint",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "500",
+                      "content": "Chat"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "T11FuK",
+                  "name": "Explore",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ifh56",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "compass",
+                      "fill": "$a-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "i0AaGX",
+                      "name": "l",
+                      "fill": "$a-accent",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "600",
+                      "content": "Explore"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kwpX0",
+                  "name": "Saved",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ptTXu",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "bookmark",
+                      "fill": "$a-faint"
+                    },
+                    {
+                      "type": "text",
+                      "id": "u6PXc",
+                      "name": "l",
+                      "fill": "$a-faint",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "500",
+                      "content": "Saved"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rFbKj",
+                  "name": "Profile",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "heZla",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "user",
+                      "fill": "$a-faint"
+                    },
+                    {
+                      "type": "text",
+                      "id": "n9angI",
+                      "name": "l",
+                      "fill": "$a-faint",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "500",
+                      "content": "Profile"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -108970,7 +109114,7 @@
           "x": 16336,
           "y": 5877,
           "name": "Mobile — Pen · In use",
-          "context": "after a tap in the pen: only the handle is left. Tap it to bring the menu back",
+          "context": "after a tap in the pen: the menu shrinks to Code, the tab bar stays. Tap Code to bring the menu back",
           "width": 390,
           "height": 844,
           "fill": [
@@ -108989,7 +109133,7 @@
               "type": "frame",
               "id": "Lmx9o",
               "x": 146,
-              "y": 774,
+              "y": 711,
               "name": "Pen Menu",
               "context": "nav aria-label='Pen controls' · fixed in the corner of the stage. While the pointer or focus is in the pen it shrinks to the Code button, which stays where it is; hover, focus or tap brings it back",
               "height": 56,
@@ -109044,6 +109188,150 @@
                       "fontSize": 13,
                       "fontWeight": "600",
                       "content": "Code"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nlmrW",
+              "x": 0,
+              "y": 781,
+              "name": "TabBar",
+              "context": "nav · mobile tabs, Explore active · the way to the rest of the site; Profile opens the full menu",
+              "width": 390,
+              "stroke": "$a-line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "fill": "$a-surface",
+              "padding": [
+                10,
+                34,
+                16,
+                34
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ZRcmm",
+                  "name": "Chat",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "jf99z",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "message-circle",
+                      "fill": "$a-faint"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CyRom",
+                      "name": "l",
+                      "fill": "$a-faint",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "500",
+                      "content": "Chat"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fKpmT",
+                  "name": "Explore",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "jW399",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "compass",
+                      "fill": "$a-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iry3e",
+                      "name": "l",
+                      "fill": "$a-accent",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "600",
+                      "content": "Explore"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Q9T7kn",
+                  "name": "Saved",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Sxk3M",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "bookmark",
+                      "fill": "$a-faint"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Fpbq0",
+                      "name": "l",
+                      "fill": "$a-faint",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "500",
+                      "content": "Saved"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spFC7",
+                  "name": "Profile",
+                  "layout": "vertical",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "AGVJY",
+                      "name": "i",
+                      "width": 21,
+                      "height": 21,
+                      "library": "lucide",
+                      "icon": "user",
+                      "fill": "$a-faint"
+                    },
+                    {
+                      "type": "text",
+                      "id": "a29Qxt",
+                      "name": "l",
+                      "fill": "$a-faint",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 10.5,
+                      "fontWeight": "500",
+                      "content": "Profile"
                     }
                   ]
                 }
