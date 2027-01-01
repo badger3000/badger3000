@@ -11,13 +11,14 @@
  *   24 MobileTopBar title     30 Sidebar brand       64 404
  *   26 AgentMessage           32 Mobile — Menu brand 66 Mobile — Home hero
  *   36 the master             76 Agent UI — Home hero
+ *   92 Mobile — Links identity
  *
  * `mobileSize` swaps to another size at ≤720px (the home hero is 76 → 66).
  * Decorative: the name is always next to it, so the image has empty alt text.
  */
 import mark from "./assets/badger-mark.webp";
 
-export type AvatarSize = 24 | 26 | 30 | 32 | 36 | 64 | 66 | 76;
+export type AvatarSize = 24 | 26 | 30 | 32 | 36 | 64 | 66 | 76 | 92;
 
 interface Props {
   size?: AvatarSize;

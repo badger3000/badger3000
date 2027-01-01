@@ -9,6 +9,7 @@ export {
   getProjects,
   getArticles,
   getExperiments,
+  getLatestExperiment,
   getSkills,
   getTestimonials,
   getBookmarks,

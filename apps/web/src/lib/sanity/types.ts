@@ -15,6 +15,7 @@ import type {
   ExperienceQueryResult,
   ExperimentsQueryResult,
   GolfPageQueryResult,
+  LatestExperimentQueryResult,
   ProjectsQueryResult,
   SettingsQueryResult,
   SkillsQueryResult,
@@ -30,6 +31,8 @@ export type Project = ProjectsQueryResult[number];
 /** `articles` — the browse view and the home card grid. */
 export type Article = ArticlesQueryResult[number];
 export type Experiment = ExperimentsQueryResult[number];
+/** The /links page's card: the newest pen, or null when there is none. */
+export type LatestExperiment = LatestExperimentQueryResult;
 export type SkillCategory = SkillsQueryResult[number];
 export type Skill = NonNullable<SkillCategory["skills"]>[number];
 export type Testimonial = TestimonialsQueryResult[number];
@@ -45,5 +48,8 @@ export type GolfTeeRow = GolfCourse["tees"][number];
 export type Topic = TopicsQueryResult[number];
 /** pen: `AvatarUser ← settings.name`. Null when there is no settings document. */
 export type SiteSettings = NonNullable<SettingsQueryResult>;
+/** `settings.linkPage` (pen r5REQ). */
+export type LinkPageSettings = NonNullable<SiteSettings["linkPage"]>;
+export type LinkPageLink = NonNullable<LinkPageSettings["links"]>[number];
 /** An image as the projections return it (`main_image`, `avatarImage`). */
 export type SanityImage = NonNullable<Article["mainImage"]>;

@@ -1,0 +1,144 @@
+---
+/**
+ * LinkRow — one row of the /links list (pen `OY82n` featured, `pY8Tu` default).
+ * context: li > a · LinkRow ← link{title, subtitle, href, icon, featured, count}
+ *
+ *   row     padding [12, 14], gap 12, radius 14 · surface + `$a-line` edge
+ *   icon    38 box, radius 11, `$a-accent-soft` · glyph 18 `$a-accent-text`
+ *   title   15/600 `$a-ink` · subtitle 12.5 `$a-subtle` · count mono 12
+ *   featured  `$a-ink` fill, no edge, `$a-accent` box, `$a-bg` text, arrow-right
+ *
+ * A site path stays in the tab; an https link opens a new one (ExternalLink);
+ * mailto is a plain link.
+ */
+import { ExternalLink, Icon } from "@badger3000/ui";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  href: string;
+  icon: string;
+  count?: number;
+  featured?: boolean;
+}
+
+const { title, subtitle, href, icon, count, featured = false } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+
+<li class="item">
+  {
+    external ? (
+      <ExternalLink href={href} class:list={["row", { featured }]} cue={false}>
+        <span class="box"><Icon name={icon} size={18} /></span>
+        <span class="text">
+          <span class="title">{title}</span>
+          {subtitle && <span class="sub">{subtitle}</span>}
+        </span>
+        {count !== undefined && <span class="count">{count}</span>}
+        <Icon name={featured ? "arrow-right" : "arrow-up-right"} size={18} class="arrow" />
+      </ExternalLink>
+    ) : (
+      <a href={href} class:list={["row", { featured }]}>
+        <span class="box"><Icon name={icon} size={18} /></span>
+        <span class="text">
+          <span class="title">{title}</span>
+          {subtitle && <span class="sub">{subtitle}</span>}
+        </span>
+        {count !== undefined && <span class="count">{count}</span>}
+        <Icon name={featured ? "arrow-right" : "chevron-right"} size={18} class="arrow" />
+      </a>
+    )
+  }
+</li>
+
+<style>
+  .item {
+    list-style: none;
+  }
+  .item :global(.row) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--a-line);
+    border-radius: 14px;
+    background: var(--a-surface);
+    color: var(--a-ink);
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s var(--ease-smooth-out);
+  }
+  .item :global(.row:hover) {
+    border-color: var(--a-accent);
+  }
+  .item :global(.row:active) {
+    transform: scale(0.99);
+  }
+  .item :global(.row:focus-visible) {
+    outline: 2px solid var(--a-accent);
+    outline-offset: 2px;
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--a-accent-soft);
+    color: var(--a-accent-text);
+  }
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .sub {
+    font-size: 12.5px;
+    color: var(--a-subtle);
+  }
+  .count {
+    font-family: var(--af-mono), ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--a-subtle);
+  }
+  .item :global(.arrow) {
+    flex: none;
+    color: var(--a-subtle);
+  }
+
+  .item :global(.row.featured) {
+    border-color: transparent;
+    background: var(--a-ink);
+    color: var(--a-bg);
+  }
+  .item :global(.row.featured:hover) {
+    border-color: transparent;
+    filter: brightness(1.15);
+  }
+  :global(.featured) .box {
+    background: var(--a-accent);
+    color: var(--a-on-accent);
+  }
+  :global(.featured) .sub {
+    color: var(--a-bg);
+    opacity: 0.72;
+  }
+  .item :global(.featured .arrow) {
+    color: var(--a-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .item :global(.row) {
+      transition: none;
+    }
+  }
+</style>

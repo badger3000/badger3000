@@ -1,0 +1,41 @@
+---
+/**
+ * BrandIcon — the social glyphs lucide no longer ships.
+ * pen: `github glyph`, `linkedin glyph`, `codepen glyph` in Mobile — Links (`gCvFl`).
+ *
+ * Paths are Tabler Icons' outline brand set (MIT, © Paweł Kuna,
+ * https://tabler.io/icons): the same 24 grid, 2px round stroke and open
+ * outlines as lucide, so they sit beside `Icon` without a style break. Only the
+ * brands the site links to are copied in; add one the same way. Decorative by
+ * default; pass `label` when the glyph is the only content of a control.
+ */
+import { BRAND_PATHS, type Brand } from "./brands.ts";
+
+interface Props {
+  name: Brand;
+  size?: number;
+  stroke?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 18, stroke = 1.75, class: className, label } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={label ? undefined : "true"}
+  role={label ? "img" : undefined}
+  aria-label={label}
+>
+  {BRAND_PATHS[name].map((d) => <path d={d} />)}
+</svg>

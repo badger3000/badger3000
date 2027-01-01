@@ -29,7 +29,8 @@ export type SharePageKey =
   | "testimonials"
   | "bookmarks"
   | "golf"
-  | "contact";
+  | "contact"
+  | "links";
 
 export interface ShareImageAsset {
   path: string;
@@ -64,6 +65,8 @@ export const PAGE_SHARE_IMAGES: Record<SharePageKey, ShareImageAsset> = {
   bookmarks: { path: "/og/bookmarks.webp", width: 1200, height: 630, alt: "Bookmarks — Badger3000" },
   golf: { path: "/og/golf.webp", width: 1200, height: 630, alt: "Golf scores — Badger3000" },
   contact: { path: "/og/contact.webp", width: 1200, height: 630, alt: "Contact — Badger3000" },
+  // No card of its own yet: the main one, until the pen has a /links export.
+  links: { ...DEFAULT_IMAGE, alt: "Kyle Ross — links" },
 };
 
 /** Map a pathname to its `SharePageKey` when a page doesn't pass `seo.pageKey` explicitly. */
@@ -86,6 +89,8 @@ export function sharePageKeyForPath(pathname: string): SharePageKey | undefined 
       return "golf";
     case "/contact":
       return "contact";
+    case "/links":
+      return "links";
     default:
       return undefined;
   }
