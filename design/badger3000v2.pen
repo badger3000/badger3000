@@ -123431,7 +123431,7 @@
           "x": 4925,
           "y": 13947,
           "name": "Badger3000 — Monogram Head Logo (Refined)",
-          "context": "section · refined main site logo based on Candidate B geometric badger head with cleaner facets and subtle architectural elements",
+          "context": "MAIN LOGO ICON · primary brand mark — use this everywhere an icon or logo appears · asset generated-6.png in squircle (transform [1.42,0,0,1.42,-0.21,-0.22]) · section · refined main site logo based on Candidate B geometric badger head with cleaner facets and subtle architectural elements",
           "width": 1200,
           "stroke": "$a-line",
           "strokeWidth": 1,
@@ -123519,6 +123519,7 @@
                       "x": 0,
                       "y": 0,
                       "name": "Master Badger Head Mark",
+                      "context": "MAIN LOGO ICON master · generated-6.png",
                       "width": 460,
                       "height": 460,
                       "fill": {
@@ -133164,6 +133165,3007 @@
                       "content": "5 results"
                     }
                   }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Sqpfd",
+          "x": 20036,
+          "y": -595,
+          "name": "LinkedIn Banner",
+          "context": "LinkedIn profile banner · 1584×396 · no text",
+          "width": 1584,
+          "height": 396,
+          "fill": "$a-bg",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "AhJs2",
+              "x": 0,
+              "y": 0,
+              "name": "Panorama Art",
+              "width": 1584,
+              "height": 396,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-14.png",
+                "mode": "cover"
+              },
+              "clip": true
+            },
+            {
+              "type": "rectangle",
+              "id": "R3hgd",
+              "x": 0,
+              "y": 390,
+              "name": "Coral Accent Edge",
+              "width": 1584,
+              "height": 6,
+              "fill": "$a-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Svg2Y",
+          "x": 20036,
+          "y": -49,
+          "name": "LinkedIn Banner — Geometric Badger",
+          "context": "LinkedIn profile banner · 1584×396 · no text · art style of MpkAt",
+          "width": 1584,
+          "height": 396,
+          "fill": "$a-sidebar",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "gZgel",
+              "x": 0,
+              "y": 0,
+              "name": "Panorama Art",
+              "width": 1584,
+              "height": 396,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-16.png",
+                "mode": "cover"
+              },
+              "clip": true
+            },
+            {
+              "type": "rectangle",
+              "id": "kEGk3",
+              "x": 0,
+              "y": 390,
+              "name": "Coral Accent Edge",
+              "width": 1584,
+              "height": 6,
+              "fill": "$a-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "QHcAI",
+          "x": 20036,
+          "y": 427,
+          "name": "LinkedIn Banner — Print Series",
+          "context": "LinkedIn profile banner · 1584×396 · no text · built from the Editorial Art prints (Illustration Style BHIc6)",
+          "width": 1584,
+          "height": 396,
+          "fill": "#F4F3EF",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ra6Xo",
+              "x": 0,
+              "y": 0,
+              "name": "Paper Ground",
+              "width": 1584,
+              "height": 396,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-17.png",
+                "mode": "cover"
+              },
+              "clip": true
+            },
+            {
+              "type": "frame",
+              "id": "w7qIx",
+              "x": 440,
+              "y": 38,
+              "name": "Experiments Print",
+              "width": 320,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-9.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "EqnmL",
+              "x": 655,
+              "y": 38,
+              "name": "Projects Print",
+              "width": 320,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-5.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "nG6yI",
+              "x": 870,
+              "y": 38,
+              "name": "Articles Print",
+              "width": 320,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-7.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "vNQge",
+              "x": 1085,
+              "y": 38,
+              "name": "Skills Print",
+              "width": 320,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-10.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "uU4LI",
+              "x": 1300,
+              "y": 38,
+              "name": "Contact Print",
+              "width": 320,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-8.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "rectangle",
+              "id": "x39Bcm",
+              "x": 0,
+              "y": 390,
+              "name": "Coral Accent Edge",
+              "width": 1584,
+              "height": 6,
+              "fill": "$a-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nUCZu",
+          "x": 20036,
+          "y": 903,
+          "name": "LinkedIn Banner — Strata",
+          "context": "LinkedIn profile banner · 1584×396 · no text · geological cross-section: the work as fossils in Prescott ground, older = deeper",
+          "width": 1584,
+          "height": 396,
+          "fill": "#F4F3EF",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "script",
+              "id": "hl74N",
+              "x": 0,
+              "y": 0,
+              "name": "Strata Section",
+              "width": 1584,
+              "height": 396,
+              "clip": true,
+              "scriptUri": "scripts/strata.js"
+            },
+            {
+              "type": "ellipse",
+              "id": "vSUv7",
+              "x": 1357.2,
+              "y": 125.93599999999999,
+              "name": "Contact Fossil Pocket",
+              "width": 145.60000000000002,
+              "height": 125.21600000000002,
+              "stroke": "#1A1A18",
+              "strokeWidth": 1.2,
+              "strokeDash": [
+                3,
+                4
+              ],
+              "fill": "#F4F3EF"
+            },
+            {
+              "type": "frame",
+              "id": "laCt4",
+              "x": 1332.5,
+              "y": 92.5,
+              "name": "Contact Fossil",
+              "rotation": 14,
+              "width": 195,
+              "height": 195,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-8.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "ellipse",
+              "id": "rbkrV",
+              "x": 616,
+              "y": 111.07999999999998,
+              "name": "Articles Fossil Pocket",
+              "width": 168.00000000000003,
+              "height": 144.48000000000002,
+              "stroke": "#1A1A18",
+              "strokeWidth": 1.2,
+              "strokeDash": [
+                3,
+                4
+              ],
+              "fill": "#F4F3EF"
+            },
+            {
+              "type": "frame",
+              "id": "fOL6X",
+              "x": 587.5,
+              "y": 72.5,
+              "name": "Articles Fossil",
+              "rotation": -18,
+              "width": 225,
+              "height": 225,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-7.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "ellipse",
+              "id": "DEtmA",
+              "x": 1111,
+              "y": 171.07999999999998,
+              "name": "Projects Fossil Pocket",
+              "width": 168.00000000000003,
+              "height": 144.48000000000002,
+              "stroke": "#1A1A18",
+              "strokeWidth": 1.2,
+              "strokeDash": [
+                3,
+                4
+              ],
+              "fill": "#F4F3EF"
+            },
+            {
+              "type": "frame",
+              "id": "e2sz6s",
+              "x": 1082.5,
+              "y": 132.5,
+              "name": "Projects Fossil",
+              "rotation": 8,
+              "width": 225,
+              "height": 225,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-5.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "ellipse",
+              "id": "p42Lt",
+              "x": 366,
+              "y": 171.07999999999998,
+              "name": "Skills Fossil Pocket",
+              "width": 168.00000000000003,
+              "height": 144.48000000000002,
+              "stroke": "#1A1A18",
+              "strokeWidth": 1.2,
+              "strokeDash": [
+                3,
+                4
+              ],
+              "fill": "#F4F3EF"
+            },
+            {
+              "type": "frame",
+              "id": "L0obW",
+              "x": 337.5,
+              "y": 132.5,
+              "name": "Skills Fossil",
+              "rotation": 16,
+              "width": 225,
+              "height": 225,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-10.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "ellipse",
+              "id": "V5Xvug",
+              "x": 866.6,
+              "y": 216.00799999999998,
+              "name": "Experiments Fossil Pocket",
+              "width": 156.8,
+              "height": 134.848,
+              "stroke": "#1A1A18",
+              "strokeWidth": 1.2,
+              "strokeDash": [
+                3,
+                4
+              ],
+              "fill": "#F4F3EF"
+            },
+            {
+              "type": "frame",
+              "id": "X8lPCL",
+              "x": 840,
+              "y": 180,
+              "name": "Experiments Fossil",
+              "rotation": -32,
+              "width": 210,
+              "height": 210,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-9.webp",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "rectangle",
+              "id": "KclRc",
+              "x": 0,
+              "y": 0,
+              "name": "Paper Grain",
+              "width": 1584,
+              "height": 390,
+              "fill": {
+                "type": "shader",
+                "enabled": true,
+                "url": "shaders/paper.glsl",
+                "uniforms": {
+                  "u_color": "#FBF9F4",
+                  "u_fibres": 0.8,
+                  "u_mottle": 0.9,
+                  "u_scale": 1
+                },
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "rectangle",
+              "id": "d10Es",
+              "x": 0,
+              "y": 390,
+              "name": "Coral Accent Edge",
+              "width": 1584,
+              "height": 6,
+              "fill": "$a-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "G5iDHu",
+          "x": 20036,
+          "y": 1379,
+          "name": "LinkedIn Banner — Jacquard Loom",
+          "context": "LinkedIn profile banner · 1584×396 · no text · punch-card code on the left weaves the risograph prints into cloth on the right (Jacquard loom: the ancestor of programming)",
+          "width": 1584,
+          "height": 396,
+          "fill": "#F4F3EF",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "RPAFY",
+              "x": 600,
+              "y": 0,
+              "name": "Woven Cloth",
+              "width": 984,
+              "height": 390,
+              "effect": {
+                "type": "shader",
+                "url": "shaders/weave.glsl",
+                "uniforms": {
+                  "u_content": "pencil:object",
+                  "u_cell": 5
+                }
+              },
+              "fill": "#F4F3EF",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Ie0Fl",
+                  "x": -20,
+                  "y": 60,
+                  "name": "Skills Motif",
+                  "width": 300,
+                  "height": 300,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-10.webp",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "WMek1",
+                  "x": 190,
+                  "y": 20,
+                  "name": "Articles Motif",
+                  "width": 320,
+                  "height": 320,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-7.webp",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "ci4qO",
+                  "x": 400,
+                  "y": 70,
+                  "name": "Experiments Motif",
+                  "width": 300,
+                  "height": 300,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-9.webp",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "Fr71h",
+                  "x": 590,
+                  "y": 30,
+                  "name": "Projects Motif",
+                  "width": 320,
+                  "height": 320,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-5.webp",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "yHBsL",
+                  "x": 780,
+                  "y": 60,
+                  "name": "Contact Motif",
+                  "width": 280,
+                  "height": 280,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated-8.webp",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "rectangle",
+                  "id": "VMpBr",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Coral Weft Band",
+                  "width": 984,
+                  "height": 18,
+                  "fill": "#E4572E"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rPZi0",
+                  "x": 0,
+                  "y": 18,
+                  "name": "Green Weft Band",
+                  "width": 984,
+                  "height": 12,
+                  "fill": "#1C7C59"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "LhJTS",
+                  "x": 0,
+                  "y": 354,
+                  "name": "Green Weft Band Low",
+                  "width": 984,
+                  "height": 12,
+                  "fill": "#1C7C59"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "U1Xr1F",
+                  "x": 0,
+                  "y": 366,
+                  "name": "Coral Weft Band Low",
+                  "width": 984,
+                  "height": 24,
+                  "fill": "#E4572E"
+                }
+              ]
+            },
+            {
+              "type": "script",
+              "id": "OGHvh",
+              "x": 390,
+              "y": 0,
+              "name": "Threads & Reed",
+              "width": 216,
+              "height": 396,
+              "scriptUri": "scripts/threads.js"
+            },
+            {
+              "type": "script",
+              "id": "bhAuU",
+              "x": 0,
+              "y": 0,
+              "name": "Punch Card Chain",
+              "width": 440,
+              "height": 396,
+              "scriptUri": "scripts/punchcards.js"
+            },
+            {
+              "type": "rectangle",
+              "id": "iPFjW",
+              "x": 0,
+              "y": 390,
+              "name": "Coral Accent Edge",
+              "width": 1584,
+              "height": 6,
+              "fill": "$a-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CUNhR",
+          "x": 20036,
+          "y": 1855,
+          "name": "LinkedIn Banner — Camera Obscura",
+          "context": "LinkedIn profile banner · 1584×396 · no text · the profile photo (bottom-left, ~300px circle centred ~200,390) is the aperture; the work is projected from it, inverted, onto a dark wall",
+          "width": 1584,
+          "height": 396,
+          "fill": {
+            "type": "shader",
+            "enabled": true,
+            "url": "shaders/paper.glsl",
+            "uniforms": {
+              "u_color": "#22211D",
+              "u_fibres": 0.9,
+              "u_mottle": 1,
+              "u_scale": 1
+            }
+          },
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "path",
+              "id": "w1vq4",
+              "x": 0,
+              "y": 0,
+              "name": "Projection Cone",
+              "width": 1584,
+              "height": 396,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": -90,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#F4F3EF05",
+                    "position": 0
+                  },
+                  {
+                    "color": "#F4F3EF40",
+                    "position": 0.6
+                  },
+                  {
+                    "color": "#F4F3EF99",
+                    "position": 1
+                  }
+                ]
+              },
+              "geometry": "M200 390l440-368 0 352z",
+              "viewBox": [
+                0,
+                0,
+                1584,
+                396
+              ]
+            },
+            {
+              "type": "path",
+              "id": "ABJRW",
+              "x": 640,
+              "y": 22,
+              "name": "Projected Wall",
+              "width": 944,
+              "height": 352,
+              "fill": "#F4F3EF",
+              "geometry": "M0 60q0-60 60-60l884 0 0 352-884 0q-60 0-60-60z",
+              "viewBox": [
+                0,
+                0,
+                944,
+                352
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "r2zHr8",
+              "x": 640,
+              "y": 22,
+              "name": "Projected Wall Grain",
+              "width": 944,
+              "height": 352,
+              "fill": {
+                "type": "shader",
+                "enabled": true,
+                "url": "shaders/paper.glsl",
+                "uniforms": {
+                  "u_color": "#FBF9F4",
+                  "u_fibres": 0.8,
+                  "u_mottle": 0.9,
+                  "u_scale": 1
+                },
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "fSo0R",
+              "x": 862,
+              "y": 292,
+              "name": "Contact Projection",
+              "rotation": 180,
+              "width": 200,
+              "height": 200,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-8.webp",
+                "mode": "contain",
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "PLBMk",
+              "x": 1065,
+              "y": 287,
+              "name": "Projects Projection",
+              "rotation": 180,
+              "width": 225,
+              "height": 225,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-5.webp",
+                "mode": "contain",
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "r5eSq",
+              "x": 1218,
+              "y": 292,
+              "name": "Experiments Projection",
+              "rotation": 180,
+              "width": 200,
+              "height": 200,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-9.webp",
+                "mode": "contain",
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "QQeib",
+              "x": 1421,
+              "y": 287,
+              "name": "Articles Projection",
+              "rotation": 180,
+              "width": 225,
+              "height": 225,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-7.webp",
+                "mode": "contain",
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "MGALU",
+              "x": 1574,
+              "y": 292,
+              "name": "Skills Projection",
+              "rotation": 180,
+              "width": 200,
+              "height": 200,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-10.webp",
+                "mode": "contain",
+                "blendMode": "multiply"
+              }
+            },
+            {
+              "type": "path",
+              "id": "L0Z7E3",
+              "x": 0,
+              "y": 0,
+              "name": "Ray Diagram",
+              "opacity": 0.55,
+              "width": 1584,
+              "height": 396,
+              "stroke": "#E4572E",
+              "strokeWidth": 1,
+              "strokeDash": [
+                4,
+                6
+              ],
+              "geometry": "M200 390l522-248m-522 248l602-148m-602 148l708-272m-708 272l798-159m-798 159l878-248m-878 248l958-148m-958 148l1064-272m-1064 272l1154-159m-1154 159l1234-248m-1234 248l1314-148",
+              "viewBox": [
+                0,
+                0,
+                1584,
+                396
+              ]
+            },
+            {
+              "type": "ellipse",
+              "id": "W5pjA",
+              "x": 34,
+              "y": 224,
+              "name": "Aperture Ring",
+              "width": 332,
+              "height": 332,
+              "stroke": "#E4572E",
+              "strokeWidth": 3,
+              "fill": "#00000000"
+            },
+            {
+              "type": "ellipse",
+              "id": "Un3AO",
+              "x": 16,
+              "y": 206,
+              "name": "Aperture Ring",
+              "width": 368,
+              "height": 368,
+              "stroke": "#F4F3EF66",
+              "strokeWidth": 1,
+              "fill": "#00000000"
+            },
+            {
+              "type": "ellipse",
+              "id": "SVzgl",
+              "x": -4,
+              "y": 186,
+              "name": "Aperture Ring",
+              "width": 408,
+              "height": 408,
+              "stroke": "#1C7C59",
+              "strokeWidth": 2,
+              "fill": "#00000000"
+            },
+            {
+              "type": "ellipse",
+              "id": "l7gIV",
+              "x": -26,
+              "y": 164,
+              "name": "Aperture Ring",
+              "width": 452,
+              "height": 452,
+              "stroke": "#F4F3EF33",
+              "strokeWidth": 1,
+              "fill": "#00000000"
+            },
+            {
+              "type": "ellipse",
+              "id": "yiG6R",
+              "x": 48,
+              "y": 238,
+              "name": "Aperture Iris",
+              "width": 304,
+              "height": 304,
+              "fill": "#1A1A18"
+            },
+            {
+              "type": "rectangle",
+              "id": "xiD3R",
+              "x": 0,
+              "y": 390,
+              "name": "Coral Accent Edge",
+              "width": 1584,
+              "height": 6,
+              "fill": "$a-accent"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "r5REQ",
+          "x": 21700,
+          "y": -595,
+          "name": "Mobile — Links (link in bio)",
+          "context": "page /links · pages/links.astro · Base layout only (no AppShell, sidebar, tab bar or footer) · link-in-bio for social profiles ← settings.linkPage + latest experiment + counts · mobile-first single column, max-width 440 centred on wider screens, $a-bg ground · theme restore as every page",
+          "width": 390,
+          "stroke": "$a-line-2",
+          "strokeWidth": 1,
+          "fill": "$a-bg",
+          "cornerRadius": 30,
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Y7jmb",
+              "name": "Top Bar",
+              "context": "header · LinksTopBar — handle chip left, share button right · padding [16,18,0,18]",
+              "width": "fill_container",
+              "padding": [
+                16,
+                18,
+                0,
+                18
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dbNTN",
+                  "name": "Handle Chip",
+                  "context": "a[href=/] · Handle chip ← settings.linkPage.handle (\"@badger3000\") · links to the home page · dot = $a-ok",
+                  "stroke": "$a-line",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 99,
+                  "gap": 6,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "owFuD",
+                      "name": "Live Dot",
+                      "width": 7,
+                      "height": 7,
+                      "fill": "$a-ok"
+                    },
+                    {
+                      "type": "text",
+                      "id": "OPBP3",
+                      "name": "Handle",
+                      "fill": "$a-ink",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "content": "@badger3000"
+                    }
+                  ]
+                },
+                {
+                  "id": "Auj49",
+                  "type": "ref",
+                  "ref": "HFjfa",
+                  "name": "Share",
+                  "context": "button[aria-label=Share] · IconButton icon=share-2 · vanilla island lib/links.ts: navigator.share({title, url}) when available, else copy the URL and show a \"Link copied\" toast",
+                  "descendants": {
+                    "PQHSe": {
+                      "icon": "share-2"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dFdcV",
+              "name": "Content",
+              "context": "main · content column · gap 22, padding [0,20,28,20]",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "padding": [
+                0,
+                20,
+                28,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IMvdh",
+                  "name": "Identity",
+                  "context": "section[aria-labelledby] · Identity",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": [
+                    28,
+                    0,
+                    0,
+                    0
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vuMAr",
+                      "name": "Logo Avatar",
+                      "context": "Avatar size 92 (add 92 to AvatarSize) · the faceted badger head mark (main logo icon, see jAMEB) · decorative, alt \"\"",
+                      "width": 92,
+                      "height": 92,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#1A1A1818",
+                        "offset": {
+                          "x": 0,
+                          "y": 6
+                        },
+                        "blur": 18
+                      },
+                      "stroke": "$a-line-2",
+                      "strokeWidth": 1,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "generated-6.png",
+                        "mode": "cover",
+                        "transform": [
+                          1.42,
+                          0,
+                          0,
+                          1.42,
+                          -0.21,
+                          -0.22
+                        ]
+                      },
+                      "cornerRadius": 24,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "clip": true
+                    },
+                    {
+                      "type": "text",
+                      "id": "bcuW6",
+                      "name": "Name",
+                      "context": "h1 ← settings.name",
+                      "fill": "$a-ink",
+                      "fontFamily": "$af-display",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "content": "Kyle Ross"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ehFYB",
+                      "name": "Bio",
+                      "context": "p ← settings.linkPage.bio (short bio, ≤ 160 chars) · fallback settings.description",
+                      "width": 300,
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-ui",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.45,
+                      "textAlign": "center",
+                      "content": "Frontend developer and digital experience consultant with 17+ years building scalable, responsive web apps for brands like Sony, Samsung and Headspace.",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DO4Hj",
+                  "name": "Latest Post",
+                  "context": "a[href=/codepen/{slug}] · LatestExperiment card ← latestExperimentQuery: codepen{title, slug, topic, penUrl, thumbnail, _createdAt} newest by _createdAt · hidden when there is none · links to the on-site pen page, not codepen.io",
+                  "width": "fill_container",
+                  "stroke": "$a-line",
+                  "strokeWidth": 1,
+                  "fill": "$a-surface",
+                  "cornerRadius": 14,
+                  "layout": "vertical",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "QW4fM",
+                      "name": "Experiment Preview",
+                      "context": "Experiment cover — thumbnail image when set, else the code-window cover (lib/cover-window.ts) as on Browse — Experiments",
+                      "width": "fill_container",
+                      "height": 130,
+                      "fill": "#17171C",
+                      "layout": "vertical",
+                      "gap": 7,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "dEDWI",
+                          "name": "dots",
+                          "gap": 5,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "Vn2y9",
+                              "name": "d",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "#FF5F56"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "tibLV",
+                              "name": "d",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "#FFBD2E"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "B4h3C",
+                              "name": "d",
+                              "width": 8,
+                              "height": 8,
+                              "fill": "#27C93F"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UaZF1",
+                          "name": "code",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 5,
+                          "padding": [
+                            6,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "LT3pb",
+                              "name": "ln",
+                              "opacity": 0.85,
+                              "width": 149,
+                              "height": 5,
+                              "fill": "#7C3AED",
+                              "cornerRadius": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "nUasC",
+                              "name": "ln",
+                              "opacity": 0.85,
+                              "width": 211,
+                              "height": 5,
+                              "fill": "#EC4899",
+                              "cornerRadius": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "zxNUD",
+                              "name": "ln",
+                              "opacity": 0.85,
+                              "width": 108,
+                              "height": 5,
+                              "fill": "#F59E0B",
+                              "cornerRadius": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "FffjD",
+                              "name": "ln",
+                              "opacity": 0.85,
+                              "width": 178,
+                              "height": 5,
+                              "fill": "#7C3AED",
+                              "cornerRadius": 3
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QI5Ai",
+                      "name": "Post Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": [
+                        14,
+                        16,
+                        16,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ku3Ff",
+                          "name": "Post Kicker",
+                          "context": "span · kicker \"Latest experiment · {topic}\" uppercase mono $a-accent-text",
+                          "fill": "$a-accent-text",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.6,
+                          "content": "LATEST EXPERIMENT · WEBGL"
+                        },
+                        {
+                          "type": "text",
+                          "id": "W63Vy",
+                          "name": "Post Title",
+                          "context": "h2 ← experiment.title",
+                          "width": "fill_container",
+                          "fill": "$a-ink",
+                          "fontFamily": "$af-display",
+                          "fontSize": 18,
+                          "fontWeight": "600",
+                          "lineHeight": 1.3,
+                          "content": "Fluid cursor trail",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "text",
+                          "id": "S2h35",
+                          "name": "Post Meta",
+                          "context": "span · static \"Live sketch · open it →\"",
+                          "fill": "$a-subtle",
+                          "fontFamily": "$af-ui",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "Live sketch · open on CodePen →"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lleyC",
+                  "name": "Links",
+                  "context": "nav[aria-label=Links] > ul · LinkList ← settings.linkPage.links[]{title, subtitle, href, icon, featured, count} in Sanity order",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OY82n",
+                      "name": "Link — Ask Badger3000",
+                      "context": "li > a · LinkRow variant=featured (first entry with featured=true) · $a-ink fill, $a-bg title, $a-accent icon box · href /",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "fill": "$a-ink",
+                      "cornerRadius": 14,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tk4se",
+                          "name": "Icon Box",
+                          "width": 38,
+                          "height": 38,
+                          "fill": "$a-accent",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "fxQfE",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "bot",
+                              "fill": "$a-on-accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F25Gd",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YbH9w",
+                              "name": "Title",
+                              "fill": "$a-bg",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Ask Badger3000"
+                            },
+                            {
+                              "type": "text",
+                              "id": "RM9eJ",
+                              "name": "Sub",
+                              "fill": "$a-line-2",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 12.5,
+                              "fontWeight": "normal",
+                              "content": "Chat with my portfolio agent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "eCTt8",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "arrow-right",
+                          "fill": "$a-accent"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pY8Tu",
+                      "name": "Link — Articles",
+                      "context": "li > a · LinkRow ← link{title, subtitle, href, icon} · count ← counts[link.count] when set (\"articles\") · internal href = same tab, external = ExternalLink",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 14,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "iaUED",
+                          "name": "Icon Box",
+                          "width": 38,
+                          "height": 38,
+                          "fill": "$a-accent-soft",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "R1znbz",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "file-text",
+                              "fill": "$a-accent-text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "aVv5T",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rhPS4",
+                              "name": "Title",
+                              "fill": "$a-ink",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Articles"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kLTwA",
+                              "name": "Sub",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 12.5,
+                              "fontWeight": "normal",
+                              "content": "Writing on web & design"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "XXCB2",
+                          "name": "Count",
+                          "fill": "$a-subtle",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "23"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "wOoVA",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$a-subtle"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n22EM",
+                      "name": "Link — Experiments",
+                      "context": "li > a · LinkRow · count ← counts.experiments · href /codepen",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 14,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HUUgW",
+                          "name": "Icon Box",
+                          "width": 38,
+                          "height": 38,
+                          "fill": "$a-accent-soft",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "cV94R",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "flask-conical",
+                              "fill": "$a-accent-text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "z8y4Lm",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ElWw7",
+                              "name": "Title",
+                              "fill": "$a-ink",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Experiments"
+                            },
+                            {
+                              "type": "text",
+                              "id": "b9WeqK",
+                              "name": "Sub",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 12.5,
+                              "fontWeight": "normal",
+                              "content": "CodePen & shader sketches"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "AARwn",
+                          "name": "Count",
+                          "fill": "$a-subtle",
+                          "fontFamily": "$af-mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "11"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "I6OUMq",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$a-subtle"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "PQKR2",
+                      "name": "Link — Experience & résumé",
+                      "context": "li > a · LinkRow · href /experience",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 14,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "g7iAjY",
+                          "name": "Icon Box",
+                          "width": 38,
+                          "height": 38,
+                          "fill": "$a-accent-soft",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "l1g28",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "briefcase",
+                              "fill": "$a-accent-text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Hl93o",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "F4txk",
+                              "name": "Title",
+                              "fill": "$a-ink",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Experience"
+                            },
+                            {
+                              "type": "text",
+                              "id": "i76Fl",
+                              "name": "Sub",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 12.5,
+                              "fontWeight": "normal",
+                              "content": "17+ years · Sony, Samsung, Headspace"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "BLsc1",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$a-subtle"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y2argG",
+                      "name": "Link — Work with me",
+                      "context": "li > a · LinkRow · href /contact",
+                      "width": "fill_container",
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 14,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VBLKI",
+                          "name": "Icon Box",
+                          "width": 38,
+                          "height": 38,
+                          "fill": "$a-accent-soft",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "B53UV",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "library": "lucide",
+                              "icon": "mail",
+                              "fill": "$a-accent-text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HkeWH",
+                          "name": "Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IGwYe",
+                              "name": "Title",
+                              "fill": "$a-ink",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 15,
+                              "fontWeight": "600",
+                              "content": "Work with me"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WjQIA",
+                              "name": "Sub",
+                              "fill": "$a-subtle",
+                              "fontFamily": "$af-ui",
+                              "fontSize": 12.5,
+                              "fontWeight": "normal",
+                              "content": "Open for Q1 2027 projects"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "SMUkf",
+                          "name": "Arrow",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$a-subtle"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gCvFl",
+                  "name": "Socials",
+                  "context": "nav[aria-label=Elsewhere] · Socials ← settings.links[]{siteName, webUrl} + mailto Email · each a 44px square link, aria-label = siteName, rel=me via ExternalLink · glyph = BrandIcon (packages/ui, Tabler outline brand icons) by hostname: github/linkedin/codepen, fallback lucide globe; Email = lucide mail",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "d0lX7w",
+                      "name": "GitHub",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "BpBzQ",
+                          "name": "github glyph",
+                          "context": "svg · BrandIcon name=github · Tabler Icons outline brand-github (MIT), 24 grid, stroke 2 round — matches lucide",
+                          "width": 18,
+                          "height": 18,
+                          "stroke": "$a-ink",
+                          "strokeWidth": 1.5,
+                          "strokeLinecap": "round",
+                          "strokeLinejoin": "round",
+                          "geometry": "M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 0.1-1.4-0.5-2 2.8-0.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-0.1-3.2s-1.1-0.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0c-2.4-1.6-3.5-1.3-3.5-1.3a4.2 4.2 0 0 0-0.1 3.2 4.6 4.6 0 0 0-1.3 3.2c0 4.6 2.7 5.7 5.5 6-0.6 0.6-0.6 1.2-0.5 2v3.5",
+                          "viewBox": [
+                            0,
+                            0,
+                            24,
+                            24
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o5u6A6",
+                      "name": "LinkedIn",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "p0l0o",
+                          "name": "linkedin glyph",
+                          "context": "svg · BrandIcon name=linkedin · Tabler Icons outline brand-linkedin (MIT), 24 grid, stroke 2 round — matches lucide",
+                          "width": 18,
+                          "height": 18,
+                          "stroke": "$a-ink",
+                          "strokeWidth": 1.5,
+                          "strokeLinecap": "round",
+                          "strokeLinejoin": "round",
+                          "geometry": "M8 11v5m0-8v0.01m4 7.99v-5m4 5v-3a2 2 0 1 0-4 0m-9-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4l0-10",
+                          "viewBox": [
+                            0,
+                            0,
+                            24,
+                            24
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VBwXm",
+                      "name": "CodePen",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "lYjwk",
+                          "name": "codepen glyph",
+                          "context": "svg · BrandIcon name=codepen · Tabler Icons outline brand-codepen (MIT), 24 grid, stroke 2 round — matches lucide",
+                          "width": 18,
+                          "height": 18,
+                          "stroke": "$a-ink",
+                          "strokeWidth": 1.5,
+                          "strokeLinecap": "round",
+                          "strokeLinejoin": "round",
+                          "geometry": "M3 15l9 6 9-6-9-6-9 6m0-6l9 6 9-6-9-6-9 6m0 0l0 6m18-6l0 6m-9-12l0 6m0 6l0 6",
+                          "viewBox": [
+                            0,
+                            0,
+                            24,
+                            24
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tSh4Z",
+                      "name": "Email",
+                      "width": 44,
+                      "height": 44,
+                      "stroke": "$a-line",
+                      "strokeWidth": 1,
+                      "fill": "$a-surface",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "F49Xo8",
+                          "name": "Email Icon",
+                          "context": "Icon name=mail (lucide)",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "mail",
+                          "fill": "$a-ink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IvvjX",
+                  "name": "Footer Mark",
+                  "context": "footer · \"badger3000.com · © {year} Kyle Ross\" · $a-subtle mono",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "l2Mx3",
+                      "name": "Footer Text",
+                      "fill": "$a-subtle",
+                      "fontFamily": "$af-mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal",
+                      "content": "badger3000.com · © 2027 Kyle Ross"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "weAdG",
+          "x": 22170,
+          "y": -595,
+          "name": "Mobile — Links · Tear-off Flyer",
+          "context": "variation · link-in-bio as a risograph bulletin flyer: two spot inks (coral #FF4F2E, green #00865A), links are tear-off strips, socials are the flyer's fringe",
+          "width": 390,
+          "stroke": "#1A1A1A",
+          "strokeWidth": 1,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "WJXxl",
+              "name": "Masthead",
+              "width": "fill_container",
+              "stroke": "#141414",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                14,
+                18
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "k3j6d",
+                  "name": "Issue",
+                  "fill": "#141414",
+                  "fontFamily": "Space Mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.4,
+                  "content": "NOTICE Nº 027 — JAN 2027"
+                },
+                {
+                  "type": "text",
+                  "id": "jTNfr",
+                  "name": "Handle",
+                  "fill": "#FF4F2E",
+                  "fontFamily": "Space Mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.4,
+                  "content": "@BADGER3000"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Iqi5u",
+              "name": "Halftone Plate",
+              "width": "fill_container",
+              "height": 300,
+              "fill": [
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "url": "generated-4.png",
+                  "mode": "cover"
+                },
+                {
+                  "type": "shader",
+                  "enabled": true,
+                  "url": "shaders/riso-halftone.glsl",
+                  "uniforms": {
+                    "u_image": "pencil:object",
+                    "u_cell": 6,
+                    "u_inkA": "#FF4F2E",
+                    "u_inkB": "#00865A",
+                    "u_paper": "#FFFFFF",
+                    "u_off": 3
+                  }
+                }
+              ],
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "h2AuYk",
+                  "x": 21,
+                  "y": 151,
+                  "name": "Headline Coral Plate",
+                  "fill": "#FF4F2E",
+                  "fontFamily": "Archivo Black",
+                  "fontSize": 76,
+                  "fontWeight": "normal",
+                  "letterSpacing": -2,
+                  "lineHeight": 0.86,
+                  "content": "KYLE\nROSS"
+                },
+                {
+                  "type": "text",
+                  "id": "ZtFS7",
+                  "x": 18,
+                  "y": 148,
+                  "name": "Headline Ink",
+                  "fill": "#141414",
+                  "fontFamily": "Archivo Black",
+                  "fontSize": 76,
+                  "fontWeight": "normal",
+                  "letterSpacing": -2,
+                  "lineHeight": 0.86,
+                  "content": "KYLE\nROSS"
+                },
+                {
+                  "type": "frame",
+                  "id": "QqEzd",
+                  "x": 266,
+                  "y": 166,
+                  "name": "Take One Stamp",
+                  "rotation": -12.000000000000002,
+                  "width": 104,
+                  "height": 104,
+                  "stroke": "#00865A",
+                  "strokeWidth": 2,
+                  "fill": "#FFFFFFD9",
+                  "cornerRadius": 52,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "mxQo6",
+                      "name": "Stamp Top",
+                      "fill": "#00865A",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.4,
+                      "content": "PLEASE"
+                    },
+                    {
+                      "type": "text",
+                      "id": "pcPPs",
+                      "name": "Stamp Main",
+                      "fill": "#00865A",
+                      "fontFamily": "Archivo Black",
+                      "fontSize": 20,
+                      "fontWeight": "normal",
+                      "lineHeight": 0.95,
+                      "textAlign": "center",
+                      "content": "TAKE\nONE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aRtWX",
+              "name": "Intro",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": [
+                20,
+                18,
+                18,
+                18
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KpifT",
+                  "name": "Pitch",
+                  "width": "fill_container",
+                  "fill": "#141414",
+                  "fontFamily": "Hanken Grotesk",
+                  "fontSize": 17,
+                  "fontWeight": "500",
+                  "lineHeight": 1.4,
+                  "content": "Front-end engineer. I build badger3000, an AI-native portfolio, and write about Astro, design systems and golf.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "QLAHU",
+                  "name": "Facts",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "QF0CN",
+                      "name": "Fact ● OPEN TO WORK",
+                      "stroke": "#00865A",
+                      "strokeWidth": 1,
+                      "fill": "#FFFFFF",
+                      "padding": [
+                        5,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "g1EPs",
+                          "name": "Fact Label",
+                          "fill": "#00865A",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 10.5,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.4,
+                          "content": "● OPEN TO WORK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jDyse",
+                      "name": "Fact Q1 2027",
+                      "stroke": "#141414",
+                      "strokeWidth": 1,
+                      "fill": "#FFFFFF",
+                      "padding": [
+                        5,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "C8oFA",
+                          "name": "Fact Label",
+                          "fill": "#141414",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 10.5,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.4,
+                          "content": "Q1 2027"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r5mSNE",
+                      "name": "Fact SEATTLE, WA",
+                      "stroke": "#141414",
+                      "strokeWidth": 1,
+                      "fill": "#FFFFFF",
+                      "padding": [
+                        5,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EtFEJ",
+                          "name": "Fact Label",
+                          "fill": "#141414",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 10.5,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.4,
+                          "content": "SEATTLE, WA"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DvXwh",
+              "name": "Tear Hint",
+              "width": "fill_container",
+              "gap": 6,
+              "padding": [
+                0,
+                18,
+                8,
+                18
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "XgIRz",
+                  "name": "Scissors",
+                  "width": 14,
+                  "height": 14,
+                  "library": "lucide",
+                  "icon": "scissors",
+                  "fill": "#FF4F2E"
+                },
+                {
+                  "type": "text",
+                  "id": "bCTRs",
+                  "name": "Hint Label",
+                  "fill": "#5E5E5E",
+                  "fontFamily": "Space Mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.4,
+                  "content": "TEAR ALONG THE DOTTED LINE"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "MwW1d",
+              "name": "Tear-off Strips",
+              "width": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "T7B6U",
+                  "name": "Strip Wrap 01",
+                  "width": "fill_container",
+                  "stroke": "#141414",
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#FFFFFF",
+                  "padding": [
+                    12,
+                    14,
+                    16,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AOboY",
+                      "name": "Strip — Ask Badger3000",
+                      "rotation": 1.2,
+                      "width": "fill_container",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#00000024",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 20
+                      },
+                      "fill": "#FF4F2E",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e6MIm",
+                          "name": "Strip No",
+                          "fill": "#FFFFFF",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "01"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g5vqoa",
+                          "name": "Strip Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "U3Ule",
+                              "name": "Strip Title",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "Archivo Black",
+                              "fontSize": 19,
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.3,
+                              "content": "ASK BADGER3000"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WwvT3",
+                              "name": "Strip Sub",
+                              "width": "fill_container",
+                              "fill": "#FFFFFF",
+                              "fontFamily": "Hanken Grotesk",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Chat with my portfolio agent",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "DHvDS",
+                              "name": "Strip URL",
+                              "fill": "#FFE3DC",
+                              "fontFamily": "Space Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 0.4,
+                              "content": "badger3000.com/ask"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "g2Nea",
+                          "name": "Strip Arrow",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "arrow-up-right",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jOmiB",
+                  "name": "Strip Wrap 02",
+                  "width": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#00000000",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L7JQB9",
+                      "name": "Strip — New article",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ylCUL",
+                          "name": "Strip No",
+                          "fill": "#FF4F2E",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "02"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yrhuh",
+                          "name": "Strip Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YmojW",
+                              "name": "Strip Title",
+                              "fill": "#141414",
+                              "fontFamily": "Archivo Black",
+                              "fontSize": 19,
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.3,
+                              "content": "NEW ARTICLE"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Gw26Q",
+                              "name": "Strip Sub",
+                              "width": "fill_container",
+                              "fill": "#5E5E5E",
+                              "fontFamily": "Hanken Grotesk",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Next.js → Astro 7 on Workers · 6 min read",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "n1jYm",
+                              "name": "Strip URL",
+                              "fill": "#00865A",
+                              "fontFamily": "Space Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 0.4,
+                              "content": "/articles/astro-7"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "yf860",
+                          "name": "Strip Arrow",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "arrow-up-right",
+                          "fill": "#141414"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BbiLP",
+                  "name": "Strip Wrap 03",
+                  "width": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#00000000",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n6oMFB",
+                      "name": "Strip — Projects",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JkfEc",
+                          "name": "Strip No",
+                          "fill": "#FF4F2E",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "03"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PsDy0",
+                          "name": "Strip Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "fnNsK",
+                              "name": "Strip Title",
+                              "fill": "#141414",
+                              "fontFamily": "Archivo Black",
+                              "fontSize": 19,
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.3,
+                              "content": "PROJECTS"
+                            },
+                            {
+                              "type": "text",
+                              "id": "xvPXE",
+                              "name": "Strip Sub",
+                              "width": "fill_container",
+                              "fill": "#5E5E5E",
+                              "fontFamily": "Hanken Grotesk",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "12 shipped builds & case studies",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "n7mA5C",
+                              "name": "Strip URL",
+                              "fill": "#00865A",
+                              "fontFamily": "Space Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 0.4,
+                              "content": "/projects"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "sKk9h",
+                          "name": "Strip Arrow",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "arrow-up-right",
+                          "fill": "#141414"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eeoA3",
+                  "name": "Strip Wrap 04",
+                  "width": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#00000000",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "l5bj1",
+                      "name": "Strip — Experiments",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Y8yup",
+                          "name": "Strip No",
+                          "fill": "#FF4F2E",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "04"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "J3lpt",
+                          "name": "Strip Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "RYgcq",
+                              "name": "Strip Title",
+                              "fill": "#141414",
+                              "fontFamily": "Archivo Black",
+                              "fontSize": 19,
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.3,
+                              "content": "EXPERIMENTS"
+                            },
+                            {
+                              "type": "text",
+                              "id": "BPV4W",
+                              "name": "Strip Sub",
+                              "width": "fill_container",
+                              "fill": "#5E5E5E",
+                              "fontFamily": "Hanken Grotesk",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "31 CodePen & shader sketches",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "na74r",
+                              "name": "Strip URL",
+                              "fill": "#00865A",
+                              "fontFamily": "Space Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 0.4,
+                              "content": "/experiments"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "OYuZN",
+                          "name": "Strip Arrow",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "arrow-up-right",
+                          "fill": "#141414"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IsHsr",
+                  "name": "Strip Wrap 05",
+                  "width": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#00000000",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jyYOr",
+                      "name": "Strip — Résumé",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u3ngMN",
+                          "name": "Strip No",
+                          "fill": "#FF4F2E",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "05"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F0Yni",
+                          "name": "Strip Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SQ0BQ",
+                              "name": "Strip Title",
+                              "fill": "#141414",
+                              "fontFamily": "Archivo Black",
+                              "fontSize": 19,
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.3,
+                              "content": "RÉSUMÉ"
+                            },
+                            {
+                              "type": "text",
+                              "id": "NLqts",
+                              "name": "Strip Sub",
+                              "width": "fill_container",
+                              "fill": "#5E5E5E",
+                              "fontFamily": "Hanken Grotesk",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "10 years of front-end work",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "xz7bC",
+                              "name": "Strip URL",
+                              "fill": "#00865A",
+                              "fontFamily": "Space Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 0.4,
+                              "content": "/experience"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "DwA0c",
+                          "name": "Strip Arrow",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "arrow-up-right",
+                          "fill": "#141414"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Lyv0i",
+                  "name": "Strip Wrap 06",
+                  "width": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#00000000",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "O91jTq",
+                      "name": "Strip — Work with me",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "gap": 14,
+                      "padding": [
+                        14,
+                        18
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KUXof",
+                          "name": "Strip No",
+                          "fill": "#FF4F2E",
+                          "fontFamily": "Space Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700",
+                          "content": "06"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s0Q0A",
+                          "name": "Strip Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jxol3",
+                              "name": "Strip Title",
+                              "fill": "#141414",
+                              "fontFamily": "Archivo Black",
+                              "fontSize": 19,
+                              "fontWeight": "normal",
+                              "letterSpacing": -0.3,
+                              "content": "WORK WITH ME"
+                            },
+                            {
+                              "type": "text",
+                              "id": "eyGeS",
+                              "name": "Strip Sub",
+                              "width": "fill_container",
+                              "fill": "#5E5E5E",
+                              "fontFamily": "Hanken Grotesk",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "Booking Q1 2027 projects",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YNklA",
+                              "name": "Strip URL",
+                              "fill": "#00865A",
+                              "fontFamily": "Space Mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 0.4,
+                              "content": "/contact"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "zkscx",
+                          "name": "Strip Arrow",
+                          "width": 22,
+                          "height": 22,
+                          "library": "lucide",
+                          "icon": "arrow-up-right",
+                          "fill": "#141414"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "C7KRTo",
+              "name": "Fringe",
+              "context": "social links as the flyer's tear-off tabs · the missing tab = already taken",
+              "width": "fill_container",
+              "height": 150,
+              "stroke": "#141414",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeDash": [
+                3,
+                4
+              ],
+              "padding": [
+                0,
+                10
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FbXJ2",
+                  "name": "Tab GITHUB",
+                  "width": 52,
+                  "height": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "right": 1,
+                    "left": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x4IyA4",
+                      "name": "Tab Label",
+                      "rotation": 90,
+                      "fill": "#FF4F2E",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1,
+                      "content": "GITHUB"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VZI7R",
+                  "name": "Tab LINKEDIN",
+                  "width": 52,
+                  "height": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "right": 1,
+                    "left": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "K9pCb",
+                      "name": "Tab Label",
+                      "rotation": 90,
+                      "fill": "#00865A",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1,
+                      "content": "LINKEDIN"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P9TIEB",
+                  "name": "Tab CODEPEN",
+                  "width": 52,
+                  "height": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "right": 1,
+                    "left": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XHv47",
+                      "name": "Tab Label",
+                      "rotation": 90,
+                      "fill": "#FF4F2E",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1,
+                      "content": "CODEPEN"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "biMDY",
+                  "name": "Tab Taken",
+                  "width": 52,
+                  "height": "fill_container",
+                  "stroke": "#00000000",
+                  "strokeWidth": {
+                    "right": 1,
+                    "left": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#00000000",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "paCbd",
+                      "name": "Taken Label",
+                      "fill": "#B0B0B0",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 0.4,
+                      "content": "gone"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "F3f2MK",
+                  "name": "Tab RSS",
+                  "width": 52,
+                  "height": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "right": 1,
+                    "left": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dxvNT",
+                      "name": "Tab Label",
+                      "rotation": 90,
+                      "fill": "#FF4F2E",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1,
+                      "content": "RSS"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "n36QQe",
+                  "name": "Tab EMAIL",
+                  "width": 52,
+                  "height": "fill_container",
+                  "stroke": "#141414",
+                  "strokeWidth": {
+                    "right": 1,
+                    "left": 1
+                  },
+                  "strokeDash": [
+                    3,
+                    4
+                  ],
+                  "fill": "#FFFFFF",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vy0Yj",
+                      "name": "Tab Label",
+                      "rotation": 90,
+                      "fill": "#00865A",
+                      "fontFamily": "Space Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "letterSpacing": 1,
+                      "content": "EMAIL"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hAhRY",
+              "name": "Colophon",
+              "width": "fill_container",
+              "stroke": "#141414",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                12,
+                18,
+                18,
+                18
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lKYBt",
+                  "name": "Colophon L",
+                  "fill": "#5E5E5E",
+                  "fontFamily": "Space Mono",
+                  "fontSize": 9.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.4,
+                  "content": "PRINTED IN CORAL + GREEN"
+                },
+                {
+                  "type": "text",
+                  "id": "b7vvE9",
+                  "name": "Colophon R",
+                  "fill": "#5E5E5E",
+                  "fontFamily": "Space Mono",
+                  "fontSize": 9.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.4,
+                  "content": "© 2027 KYLE ROSS"
                 }
               ]
             }

@@ -23,7 +23,7 @@ import {
   experienceForChatQuery,
   experienceQuery,
 } from "./experience.ts";
-import { experimentsForChatQuery, experimentsQuery } from "./experiments.ts";
+import { experimentsForChatQuery, experimentsQuery, latestExperimentQuery } from "./experiments.ts";
 import { golfPageQuery, golfScoresForChatQuery } from "./golf.ts";
 import { projectsForChatQuery, projectsQuery } from "./projects.ts";
 import { settingsForChatQuery, settingsQuery } from "./settings.ts";
@@ -53,6 +53,7 @@ export const browseQueries = {
   projects: projectsQuery,
   articles: articlesQuery,
   experiments: experimentsQuery,
+  latestExperiment: latestExperimentQuery,
   skills: skillsQuery,
   testimonials: testimonialsQuery,
   bookmarks: bookmarksQuery,

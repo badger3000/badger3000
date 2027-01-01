@@ -9,9 +9,12 @@
 export { default as AvailabilityPill } from "./src/AvailabilityPill.astro";
 export { default as Avatar, type AvatarSize } from "./src/Avatar.astro";
 export { default as AvatarUser } from "./src/AvatarUser.astro";
+export { default as BrandIcon } from "./src/BrandIcon.astro";
+export { brandFor, type Brand } from "./src/brands.ts";
 export { default as Button } from "./src/Button.astro";
 export { default as Card } from "./src/Card.astro";
 export { default as ContentCard } from "./src/ContentCard.astro";
+export { default as CoverWindow } from "./src/CoverWindow.astro";
 export { default as CountBadge } from "./src/CountBadge.astro";
 export { default as CountsPill } from "./src/CountsPill.astro";
 export { default as CourseCard } from "./src/CourseCard.astro";

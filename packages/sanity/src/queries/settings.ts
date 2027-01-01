@@ -19,9 +19,16 @@ export const settingsQuery = defineQuery(`*[_type == "settings"][0] {
     "testimonials": testimonials ${IMAGE},
     "bookmarks": bookmarks ${IMAGE},
     "golf": golf ${IMAGE},
-    "contact": contact ${IMAGE}
+    "contact": contact ${IMAGE},
+    "links": links ${IMAGE}
   },
-  "links": links[]->{ siteName, webUrl }
+  "links": links[]->{ siteName, webUrl },
+  "linkPage": linkPage {
+    handle,
+    bio,
+    showLatestExperiment,
+    "links": links[defined(title) && defined(href)] { _key, title, subtitle, href, icon, count, featured }
+  }
 }`);
 
 /** Chat — the agent's `about` intent. */

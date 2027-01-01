@@ -68,6 +68,7 @@ export const {
   projects: getProjects,
   articles: getArticles,
   experiments: getExperiments,
+  latestExperiment: getLatestExperiment,
   skills: getSkills,
   testimonials: getTestimonials,
   bookmarks: getBookmarks,

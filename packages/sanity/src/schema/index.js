@@ -4,6 +4,7 @@ import articles from "./parts/articles";
 import projects from "./parts/projects";
 import settings from "./parts/settings";
 import socialLinks from "./parts/socialLinks";
+import linkPageLink from "./parts/linkPageLink";
 import golfScore from "./parts/golfScores";
 import postCategories from "./parts/categories";
 import hero from "./customTypes/hero";
@@ -30,6 +31,7 @@ export const schemaTypes = [
   blockContent,
   settings,
   socialLinks,
+  linkPageLink,
   golfScore,
   postCategories,
   codepen,

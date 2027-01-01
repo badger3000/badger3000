@@ -417,6 +417,32 @@ export type BlockContent = Array<
     }
 >;
 
+export type LinkPageLink = {
+  _type: "linkPageLink";
+  title: string;
+  subtitle?: string;
+  href?: string;
+  icon:
+    | "bot"
+    | "file-text"
+    | "newspaper"
+    | "flask-conical"
+    | "code-xml"
+    | "briefcase"
+    | "mail"
+    | "calendar"
+    | "sparkles"
+    | "quote"
+    | "bookmark"
+    | "flag"
+    | "download"
+    | "video"
+    | "mic"
+    | "link";
+  count?: "articles" | "experiments";
+  featured?: boolean;
+};
+
 export type SocialLinks = {
   _id: string;
   _type: "socialLinks";
@@ -455,6 +481,16 @@ export type Settings = {
       _key: string;
     } & SocialLinksReference
   >;
+  linkPage?: {
+    handle?: string;
+    bio?: string;
+    showLatestExperiment?: boolean;
+    links?: Array<
+      {
+        _key: string;
+      } & LinkPageLink
+    >;
+  };
   avatar_image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -530,6 +566,14 @@ export type Settings = {
       _type: "image";
     };
     contact?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: "image";
+    };
+    links?: {
       asset?: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
@@ -926,6 +970,7 @@ export type AllSanitySchemaTypes =
   | GolfScores
   | GolfCourse
   | BlockContent
+  | LinkPageLink
   | SocialLinks
   | SocialLinksReference
   | Settings
@@ -1348,6 +1393,16 @@ export type ExperimentsQueryResult = Array<{
 }>;
 
 // Source: src/queries/experiments.ts
+// Variable: latestExperimentQuery
+// Query: *[_type == "codepen" && defined(slug.current)] | order(_createdAt desc) [0] {  title,  "slug": slug.current,  "topic": topic->title,  "createdAt": _createdAt}
+export type LatestExperimentQueryResult = {
+  title: string;
+  slug: string;
+  topic: string | null;
+  createdAt: string;
+} | null;
+
+// Source: src/queries/experiments.ts
 // Variable: experimentsForChatQuery
 // Query: {  "total": count(*[_type == "codepen" && defined(slug.current)]),  "matched": count(*[_type == "codepen" && defined(slug.current)    && (count($q) == 0 || count($q[[^.title, ^.topic->title, ^.excerpt] match @]) > 0)]),  "rows": *[_type == "codepen" && defined(slug.current)    && (count($q) == 0 || count($q[[^.title, ^.topic->title, ^.excerpt] match @]) > 0)]    | order(_createdAt desc) [0...$limit] {    title, "slug": slug.current, "excerpt": coalesce(excerpt, ""), "url": penUrl, "topic": topic->title  }}
 export type ExperimentsForChatQueryResult = {
@@ -1542,7 +1597,7 @@ export type SearchTextQueryResult = Array<{
 
 // Source: src/queries/settings.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings"][0] {  name,  title,  location,  occupation,  description,  availability{ status, label },  "avatarImage": avatar_image {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},  "shareImage": share_image {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},  "pageShareImages": page_share_images {    "articles": articles {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "experiments": experiments {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "experience": experience {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "skills": skills {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "testimonials": testimonials {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "bookmarks": bookmarks {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "golf": golf {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "contact": contact {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }}  },  "links": links[]->{ siteName, webUrl }}
+// Query: *[_type == "settings"][0] {  name,  title,  location,  occupation,  description,  availability{ status, label },  "avatarImage": avatar_image {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},  "shareImage": share_image {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},  "pageShareImages": page_share_images {    "articles": articles {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "experiments": experiments {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "experience": experience {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "skills": skills {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "testimonials": testimonials {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "bookmarks": bookmarks {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "golf": golf {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "contact": contact {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }},    "links": links {  alt,  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }}  },  "links": links[]->{ siteName, webUrl },  "linkPage": linkPage {    handle,    bio,    showLatestExperiment,    "links": links[defined(title) && defined(href)] { _key, title, subtitle, href, icon, count, featured }  }}
 export type SettingsQueryResult = {
   name: string | null;
   title: string | null;
@@ -1694,11 +1749,55 @@ export type SettingsQueryResult = {
         } | null;
       } | null;
     } | null;
+    links: {
+      alt: string | null;
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          dimensions: {
+            width: number;
+            height: number;
+            aspectRatio: number;
+          } | null;
+        } | null;
+      } | null;
+    } | null;
   } | null;
   links: Array<{
     siteName: string | null;
     webUrl: string | null;
   }> | null;
+  linkPage: {
+    handle: string | null;
+    bio: string | null;
+    showLatestExperiment: boolean | null;
+    links: Array<{
+      _key: string;
+      title: string;
+      subtitle: string | null;
+      href: string | null;
+      icon:
+        | "bookmark"
+        | "bot"
+        | "briefcase"
+        | "calendar"
+        | "code-xml"
+        | "download"
+        | "file-text"
+        | "flag"
+        | "flask-conical"
+        | "link"
+        | "mail"
+        | "mic"
+        | "newspaper"
+        | "quote"
+        | "sparkles"
+        | "video";
+      count: "articles" | "experiments" | null;
+      featured: boolean | null;
+    }> | null;
+  } | null;
 } | null;
 
 // Source: src/queries/settings.ts
@@ -1813,6 +1912,7 @@ declare global {
     '{\n  "total": count(*[_type == "experience"]),\n  "matched": count(*[_type == "experience"\n    && (count($q) == 0 || count($q[[^.title, ^.company, ^.location, ^.description] match @]) > 0)]),\n  "rows": *[_type == "experience"\n    && (count($q) == 0 || count($q[[^.title, ^.company, ^.location, ^.description] match @]) > 0)]\n    | order(coalesce(order, 9999) asc, startDate desc) [0...$limit] {\n    title, "org": company, "loc": location, startDate, endDate, description, "url": companyUrl\n  }\n}': ExperienceForChatQueryResult;
     '{\n  "total": count(*[_type == "education"]),\n  "matched": count(*[_type == "education"\n    && (count($q) == 0 || count($q[[^.degree, ^.institution] match @]) > 0)]),\n  "rows": *[_type == "education"\n    && (count($q) == 0 || count($q[[^.degree, ^.institution] match @]) > 0)]\n    | order(coalesce(order, 9999) asc, startDate desc) [0...$limit] {\n    "title": degree, "org": institution, startDate, endDate, description, "url": institutionUrl\n  }\n}': EducationForChatQueryResult;
     '*[_type == "codepen" && defined(slug.current)] | order(_createdAt desc) {\n  "id": _id,\n  title,\n  "slug": slug.current,\n  "excerpt": coalesce(excerpt, description[0].children[0].text, "Read more..."),\n  "topic": topic->title,\n  penUrl,\n  cardLayout,\n  "createdAt": _createdAt,\n  "thumbnail": thumbnail {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n}\n}': ExperimentsQueryResult;
+    '*[_type == "codepen" && defined(slug.current)] | order(_createdAt desc) [0] {\n  title,\n  "slug": slug.current,\n  "topic": topic->title,\n  "createdAt": _createdAt\n}': LatestExperimentQueryResult;
     '{\n  "total": count(*[_type == "codepen" && defined(slug.current)]),\n  "matched": count(*[_type == "codepen" && defined(slug.current)\n    && (count($q) == 0 || count($q[[^.title, ^.topic->title, ^.excerpt] match @]) > 0)]),\n  "rows": *[_type == "codepen" && defined(slug.current)\n    && (count($q) == 0 || count($q[[^.title, ^.topic->title, ^.excerpt] match @]) > 0)]\n    | order(_createdAt desc) [0...$limit] {\n    title, "slug": slug.current, "excerpt": coalesce(excerpt, ""), "url": penUrl, "topic": topic->title\n  }\n}': ExperimentsForChatQueryResult;
     '*[_type in ["articles", "codepen"] && defined(slug.current) && !(_id in path("drafts.**"))] | order(_createdAt desc) [0...10] {\n  "type": _type,\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  "publishedAt": _createdAt\n}': FeedQueryResult;
     '{\n  "rounds": *[_type == "golfScores" && defined(score) && defined(date)] | order(date asc, _id asc) {\n    _id,\n    date,\n    score,\n    holes,\n    nine,\n    excluded,\n    differential,\n    tee { teeKey, name, color, customColor, gender, par, yardage, rating, slope },\n    "course": course->{ name, "slug": slug.current }\n  },\n  "courses": *[_type == "golfCourse"] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    facility,\n    location,\n    access,\n    holes,\n    par,\n    image {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "description": pt::text(description[0]),\n    website,\n    tees[] { _key, name, color, customColor, gender, par, yardage, rating, slope }\n  },\n  "profile": *[_type == "golfProfile"][0] { ghinIndex, ghinIndexDate }\n}': GolfPageQueryResult;
@@ -1820,7 +1920,7 @@ declare global {
     '*[_type == "projects" && defined(slug.current)] | order(order asc, title asc) {\n  "id": _id,\n  title,\n  "slug": slug.current,\n  // No monogram here: title[0] is null in GROQ (strings are not indexable).\n  // The pen binds the monogram to project.title[0]; the card takes\n  // title.charAt(0) instead.\n  "topic": topic->title,\n  "topicSlug": topic->slug.current,\n  "tech": tech[],\n  "webUrl": web_url,\n  cardLayout,\n  order,\n  // The pen binds "project.excerpt" but the schema declares no such field. The\n  // live documents carry a project_description (portable text) field instead,\n  // so the first block\'s text is the excerpt. Add a real excerpt field to the\n  // schema and this can go back to coalescing.\n  "excerpt": project_description[0].children[0].text,\n  "createdAt": _createdAt,\n  // project_image exists on every document but the pen\'s card is a gradient;\n  // kept out of the projection until the pen allows a cover image.\n  "coverImage": null\n}': ProjectsQueryResult;
     '{\n  "total": count(*[_type == "projects" && defined(slug.current)]),\n  "matched": count(*[_type == "projects" && defined(slug.current)\n    && (count($q) == 0 || count($q[[^.title, ^.topic->title, ...coalesce(^.tech, [])] match @]) > 0)]),\n  "rows": *[_type == "projects" && defined(slug.current)\n    && (count($q) == 0 || count($q[[^.title, ^.topic->title, ...coalesce(^.tech, [])] match @]) > 0)]\n    | order(order asc) [0...$limit] {\n    "title": coalesce(title, "Untitled"), "topic": topic->title, "tech": coalesce(tech, []), "url": web_url\n  }\n}': ProjectsForChatQueryResult;
     '*[_type in ["articles", "codepen", "projects"] && defined(slug.current)] {\n  "id": _id,\n  "text": pt::text(select(\n    _type == "articles" => content,\n    _type == "codepen" => description,\n    project_description\n  ))\n}': SearchTextQueryResult;
-    '*[_type == "settings"][0] {\n  name,\n  title,\n  location,\n  occupation,\n  description,\n  availability{ status, label },\n  "avatarImage": avatar_image {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n  "shareImage": share_image {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n  "pageShareImages": page_share_images {\n    "articles": articles {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "experiments": experiments {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "experience": experience {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "skills": skills {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "testimonials": testimonials {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "bookmarks": bookmarks {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "golf": golf {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "contact": contact {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n}\n  },\n  "links": links[]->{ siteName, webUrl }\n}': SettingsQueryResult;
+    '*[_type == "settings"][0] {\n  name,\n  title,\n  location,\n  occupation,\n  description,\n  availability{ status, label },\n  "avatarImage": avatar_image {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n  "shareImage": share_image {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n  "pageShareImages": page_share_images {\n    "articles": articles {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "experiments": experiments {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "experience": experience {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "skills": skills {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "testimonials": testimonials {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "bookmarks": bookmarks {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "golf": golf {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "contact": contact {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n},\n    "links": links {\n  alt,\n  "asset": asset->{ _id, url, metadata { dimensions { width, height, aspectRatio } } }\n}\n  },\n  "links": links[]->{ siteName, webUrl },\n  "linkPage": linkPage {\n    handle,\n    bio,\n    showLatestExperiment,\n    "links": links[defined(title) && defined(href)] { _key, title, subtitle, href, icon, count, featured }\n  }\n}': SettingsQueryResult;
     '*[_type == "settings"][0] {\n  name, title, location, occupation, description\n}': SettingsForChatQueryResult;
     '*[_type == "skillCategory"] | order(order asc) {\n  name,\n  order,\n  "skills": skills[] {\n    name,\n    badgeType,\n    badgeLabel,\n    "badgeColor": select(\n      badgeColor == null => null,\n      string::startsWith(badgeColor, "#") => badgeColor,\n      true => "#" + badgeColor\n    )\n  }\n}': SkillsQueryResult;
     '{\n  "total": count(*[_type == "skillCategory"]),\n  "matched": count(*[_type == "skillCategory"\n    && (count($q) == 0 || count($q[[^.name, ...coalesce(^.skills[].name, []), ...coalesce(^.skills[].badgeLabel, [])] match @]) > 0)]),\n  "rows": *[_type == "skillCategory"\n    && (count($q) == 0 || count($q[[^.name, ...coalesce(^.skills[].name, []), ...coalesce(^.skills[].badgeLabel, [])] match @]) > 0)]\n    | order(order asc) [0...$limit] {\n    "name": coalesce(name, ""), "skills": coalesce(skills[] { "name": coalesce(name, ""), badgeLabel }, [])\n  }\n}': SkillsForChatQueryResult;
