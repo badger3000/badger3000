@@ -14,6 +14,14 @@ export const experimentsQuery = defineQuery(`*[_type == "codepen" && defined(slu
   "thumbnail": thumbnail ${IMAGE}
 }`);
 
+/** The /links page's latest-experiment card (pen `DO4Hj`): the newest pen, or null. */
+export const latestExperimentQuery = defineQuery(`*[_type == "codepen" && defined(slug.current)] | order(_createdAt desc) [0] {
+  title,
+  "slug": slug.current,
+  "topic": topic->title,
+  "createdAt": _createdAt
+}`);
+
 /** Chat — the agent's `experiments` intent: the newest pens, matched on title, topic and excerpt. */
 export const experimentsForChatQuery = defineQuery(`{
   "total": count(*[_type == "codepen" && defined(slug.current)]),
