@@ -28,3 +28,6 @@ sanityConfig.js
 .claude
 .turbo/
 .wrangler/
+
+# Licensed fonts pulled in by pen.dev page imports (not redistributable)
+design/fonts/codepen.io/
