@@ -1,0 +1,13 @@
+{
+  "source": "badger3000v2.pen → page \"Accounts & Socials\"",
+  "note": "Each entry is an export node. scale = size / node size. Export to _raw/<scale>/<node>.png, then run: node scripts/place-account-exports.mjs",
+  "assets": [
+    { "node": "HUHBT", "file": "github/avatar.png",        "width": 500,  "height": 500, "scale": 1.25 },
+    { "node": "HMQNl", "file": "github/readme-banner.png", "width": 1280, "height": 320, "scale": 0.8081 },
+    { "node": "yTd8Z", "file": "linkedin/avatar.png",      "width": 400,  "height": 400, "scale": 1 },
+    { "node": "ojKSb", "file": "linkedin/banner.png",      "width": 1584, "height": 396, "scale": 1 },
+    { "node": "zD8yT", "file": "instagram/avatar.png",     "width": 1080, "height": 1080, "scale": 2.7 },
+    { "node": "Wlq2I", "file": "slack/avatar.png",         "width": 512,  "height": 512, "scale": 1.28 },
+    { "node": "AsNBI", "file": "codepen/avatar.png",       "width": 400,  "height": 400, "scale": 1 }
+  ]
+}
